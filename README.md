@@ -4,7 +4,7 @@
 ![Modbus](https://img.shields.io/badge/Modbus-RTU%20Safe%20Control-00A8A8?style=flat-square)
 ![Status](https://img.shields.io/badge/status-local%20production%20service-FF6B6B?style=flat-square)
 
-MUST Power Desk is a self-hosted, local-first solar inverter monitoring and opt-in safe control dashboard for MUST inverter families that expose the supported Modbus RTU register map. It reads live PV, battery, grid, AC output, load, temperature, and accumulated-energy telemetry through a USB serial adapter, stores time-series history and configuration audit trails in SQLite, streams live updates over Server-Sent Events (SSE), and supports optional Telegram alerts. The responsive UI supports Ukrainian and English (`UKR | ENG`) as well as Dark/Light themes.
+MUST Power Desk is a self-hosted, local-first solar inverter monitoring and opt-in safe control dashboard for MUST inverter families that expose the supported Modbus RTU register map. It reads live PV, battery, grid, AC output, load, temperature, and accumulated-energy telemetry through a USB serial adapter, stores time-series history and configuration audit trails in SQLite, streams live updates over Server-Sent Events (SSE), and supports optional Telegram alerts. The responsive UI supports Ukrainian and English (`UKR | ENG`) as well as 3 distinct UI styles (`CLASSIC`, `PRISM`, `STUDIO`), each with Dark and Light modes.
 
 It is built for home energy monitoring, solar PV visibility, off-grid and backup-power diagnostics, and safe operation of MUST inverter systems. By default (`MUST_ENABLE_WRITE=false`), the application remains strictly read-only. When write control is explicitly enabled in `.env`, changes are restricted to an allowlisted parameter table with UI unlock timers, Before→After diff previews, Hold-to-Confirm interlocks, EEPROM no-op/cooldown protection, and read-after-write verification.
 
@@ -12,7 +12,7 @@ The live-validated device for this release is a **MUST PV18-3224 VPM II**, ident
 
 ## Dashboard Screenshots
 
-The gallery shows the live-validated MUST PV18-3224 VPM II / PV1800 dashboard (`v0.3.0`) with real-time power flow, grid outage tracking, diagnostics, and the locked-by-default opt-in safe control panel.
+The gallery shows the live-validated MUST PV18-3224 VPM II / PV1800 dashboard (`v0.3.1`) with real-time power flow, grid outage tracking, diagnostics, and the locked-by-default opt-in safe control panel.
 
 <table>
   <tr>
@@ -146,7 +146,7 @@ Open `http://127.0.0.1:8090` in a browser. The default `.env` keeps the service 
 On Debian or Ubuntu, this command installs the OS prerequisites, clones the pinned release, creates the isolated Python environment, installs `pyserial`, creates the non-root service account, enables systemd, runs the tests, and waits for `/healthz`:
 
 ```bash
-sudo apt-get update && sudo apt-get install -y ca-certificates curl && curl -fsSL https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/v0.3.0/install.sh | sudo bash
+sudo apt-get update && sudo apt-get install -y ca-certificates curl && curl -fsSL https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/v0.3.1/install.sh | sudo bash
 ```
 
 The installer places the application in `/opt/must-inverter-dashboard`, creates the `mustdash` account with serial access through `dialout`, and starts `must-inverter-dashboard.service`. If a `/dev/serial/by-id/` adapter is present, its first device is selected automatically; otherwise edit `/opt/must-inverter-dashboard/.env` before starting the service. The installer is intended for a clean or previously installer-managed directory and refuses to overwrite a checkout with local changes.
@@ -321,11 +321,11 @@ node --check public/app.js
 curl -fsS http://127.0.0.1:8090/healthz
 ```
 
-The test suite (29 mocked unit tests) covers signed register decoding, decimal energy counters, enum/bitmask flag decoding, battery autonomy estimation, CRC and Modbus Function `03`/`06` handling, Tier 1/Tier 2 control validation, bitmask RMW and rollback, SQLite migration, history/summary/outage/audit queries, Telegram alert debounce/hysteresis, and HTTP CSRF/unlock/readiness/security headers. Browser verification should also check the live power-flow schematic, pointer/touch chart tooltips, Dark/Light theme toggle, and Hold-to-Confirm preview modal.
+The test suite (30 mocked unit tests) covers signed register decoding, decimal energy counters, enum/bitmask flag decoding, battery autonomy estimation, CRC and Modbus Function `03`/`06` handling, Tier 1/Tier 2 control validation, bitmask RMW and rollback, SQLite migration, history/summary/outage/audit queries, Telegram alert debounce/hysteresis, and HTTP CSRF/unlock/readiness/security headers. Browser verification should also check the live power-flow schematic, pointer/touch chart tooltips, style/mode switchers (`CLASSIC`/`PRISM`/`STUDIO` × `DARK`/`LIGHT`), and Hold-to-Confirm preview modal.
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for the release history (`v0.3.0`, `v0.2.1`, `v0.2.0`, `v0.1.1`).
+See [CHANGELOG.md](CHANGELOG.md) for the release history (`v0.3.1`, `v0.3.0`, `v0.2.1`, `v0.2.0`, `v0.1.1`).
 
 ## Contributing
 

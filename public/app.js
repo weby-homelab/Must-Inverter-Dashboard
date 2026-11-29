@@ -6,7 +6,18 @@
       "page.title": "MUST Power Desk",
       "page.description": "Локальний моніторинг та безпечне керування MUST PV18-3224 VPM II",
       "language.label": "Мова",
-      "theme.toggle": "Змінити тему",
+      "style.switcher": "Стиль інтерфейсу",
+      "style.classic": "CLASSIC",
+      "style.prism": "PRISM",
+      "style.studio": "STUDIO",
+      "style.classic_desc": "Класичний · MUST Power Desk",
+      "style.prism_desc": "Prism 2026 · Spatial Bento Glass",
+      "style.studio_desc": "Studio 2026 · Swiss Command Rail",
+      "mode.switcher": "Колірний режим",
+      "mode.dark": "DARK",
+      "mode.light": "LIGHT",
+      "mode.dark_desc": "Темна тема",
+      "mode.light_desc": "Світла тема",
       "common.refresh": "Оновити дані",
       "common.waiting": "очікування...",
       "common.source_usb": "USB serial",
@@ -270,7 +281,18 @@
       "page.title": "MUST Power Desk",
       "page.description": "Local monitoring and safe control for MUST PV18-3224 VPM II",
       "language.label": "Language",
-      "theme.toggle": "Toggle theme",
+      "style.switcher": "Interface style",
+      "style.classic": "CLASSIC",
+      "style.prism": "PRISM",
+      "style.studio": "STUDIO",
+      "style.classic_desc": "Classic · MUST Power Desk",
+      "style.prism_desc": "Prism 2026 · Spatial Bento Glass",
+      "style.studio_desc": "Studio 2026 · Swiss Command Rail",
+      "mode.switcher": "Color mode",
+      "mode.dark": "DARK",
+      "mode.light": "LIGHT",
+      "mode.dark_desc": "Dark mode",
+      "mode.light_desc": "Light mode",
       "common.refresh": "Refresh data",
       "common.waiting": "waiting...",
       "common.source_usb": "USB serial",
@@ -567,13 +589,109 @@
     },
   };
 
+  const REFRESH_INTERVAL_MS = 10_000;
+  const LIVE_BUFFER_MS = 6 * 60 * 60 * 1000;
+  const MAX_OPERATIONAL_POINTS = 2400;
+
+  const VALID_STYLES = ["classic", "prism", "studio"];
+  const VALID_MODES = ["dark", "light"];
+  const THEME_META_COLORS = {
+    "classic:dark": "#0b0f14",
+    "classic:light": "#f3f6f9",
+    "prism:dark": "#050714",
+    "prism:light": "#eef2fb",
+    "studio:dark": "#111214",
+    "studio:light": "#f2ede3",
+  };
+  const THEME_PALETTES = {
+    "classic:dark": {
+      cyan: "#56d8db",
+      amber: "#efb35b",
+      green: "#71d39a",
+      red: "#ef7272",
+      blue: "#91a8ff",
+      purple: "#c18bff",
+      grid: "rgba(173, 194, 208, .10)",
+      axis: "#647482",
+      zero: "rgba(232, 237, 240, .26)",
+      fillAlpha: 0.24,
+      lineWidth: 2,
+    },
+    "classic:light": {
+      cyan: "#0b8a94",
+      amber: "#b86e00",
+      green: "#198754",
+      red: "#c93b3b",
+      blue: "#3f5bd9",
+      purple: "#7c3aed",
+      grid: "rgba(24, 42, 58, .12)",
+      axis: "#4b5d6b",
+      zero: "rgba(20, 32, 43, .28)",
+      fillAlpha: 0.20,
+      lineWidth: 2,
+    },
+    "prism:dark": {
+      cyan: "#3df5e6",
+      amber: "#ffaa5c",
+      green: "#4af2a1",
+      red: "#ff6b8b",
+      blue: "#7aa2ff",
+      purple: "#c490ff",
+      grid: "rgba(164, 192, 255, .11)",
+      axis: "#8d9fc9",
+      zero: "rgba(242, 246, 255, .30)",
+      fillAlpha: 0.28,
+      lineWidth: 2.2,
+    },
+    "prism:light": {
+      cyan: "#0077b6",
+      amber: "#d45b00",
+      green: "#0d8a55",
+      red: "#d62858",
+      blue: "#3b5bdb",
+      purple: "#6d38e8",
+      grid: "rgba(36, 58, 120, .11)",
+      axis: "#465475",
+      zero: "rgba(16, 24, 45, .28)",
+      fillAlpha: 0.22,
+      lineWidth: 2.2,
+    },
+    "studio:dark": {
+      cyan: "#2de2c6",
+      amber: "#ff6b2b",
+      green: "#5ce67a",
+      red: "#ff5468",
+      blue: "#66a3ff",
+      purple: "#c28cff",
+      grid: "rgba(242, 239, 232, .10)",
+      axis: "#a19d94",
+      zero: "rgba(242, 239, 232, .32)",
+      fillAlpha: 0.18,
+      lineWidth: 2,
+    },
+    "studio:light": {
+      cyan: "#1e4fd6",
+      amber: "#d44e12",
+      green: "#127846",
+      red: "#c62828",
+      blue: "#0d7490",
+      purple: "#6b3cd4",
+      grid: "rgba(22, 20, 17, .11)",
+      axis: "#50493e",
+      zero: "rgba(22, 20, 17, .38)",
+      fillAlpha: 0.16,
+      lineWidth: 2,
+    },
+  };
+
   const state = {
     range: "24h",
     period: "30m",
     outageRange: "7d",
     metric: "load_power_w",
     language: readLanguage(),
-    theme: readTheme(),
+    style: readStyle(),
+    mode: readMode(),
     current: null,
     health: null,
     history: null,
@@ -596,31 +714,27 @@
     holdRaf: null,
   };
 
-  const REFRESH_INTERVAL_MS = 10_000;
-  const LIVE_BUFFER_MS = 6 * 60 * 60 * 1000;
-  const MAX_OPERATIONAL_POINTS = 2400;
-
   const metricMeta = {
-    load_power_w: { labelKey: "metric.load.label", unit: "W", color: "#efb35b", decimals: 0 },
-    pv_power_w: { labelKey: "metric.pv.label", unit: "W", color: "#56d8db", decimals: 0 },
-    inverter_power_w: { labelKey: "metric.inverter.label", unit: "W", color: "#c18bff", decimals: 0 },
-    grid_power_w: { labelKey: "metric.grid.label", unit: "W", color: "#91a8ff", decimals: 0 },
-    battery_power_w: { labelKey: "metric.battery.label", unit: "W", color: "#71d39a", decimals: 0 },
-    pv_voltage_v: { labelKey: "telemetry.pv_voltage", unit: "V", color: "#56d8db", decimals: 1 },
-    battery_voltage_v: { labelKey: "metric.battery.label", unit: "V", color: "#71d39a", decimals: 2 },
-    inverter_voltage_v: { labelKey: "telemetry.ac", unit: "V", color: "#91a8ff", decimals: 1 },
-    grid_voltage_v: { labelKey: "metric.grid.label", unit: "V", color: "#91a8ff", decimals: 1 },
-    bus_voltage_v: { labelKey: "telemetry.dc", unit: "V", color: "#c18bff", decimals: 1 },
-    pv_current_a: { labelKey: "telemetry.pv_current", unit: "A", color: "#56d8db", decimals: 1 },
-    inverter_current_a: { labelKey: "telemetry.ac", unit: "A", color: "#91a8ff", decimals: 1 },
-    grid_current_a: { labelKey: "metric.grid.label", unit: "A", color: "#91a8ff", decimals: 1 },
-    load_current_a: { labelKey: "metric.load.label", unit: "A", color: "#efb35b", decimals: 1 },
-    inverter_frequency_hz: { labelKey: "telemetry.frequency", unit: "Hz", color: "#c18bff", decimals: 2 },
-    grid_frequency_hz: { labelKey: "telemetry.frequency", unit: "Hz", color: "#c18bff", decimals: 2 },
-    load_percent: { labelKey: "metric.load.label", unit: "%", color: "#efb35b", decimals: 0 },
-    ac_radiator_temperature_c: { labelKey: "telemetry.ac_radiator", unit: "°C", color: "#efb35b", decimals: 0 },
-    transformer_temperature_c: { labelKey: "telemetry.transformer", unit: "°C", color: "#efb35b", decimals: 0 },
-    dc_radiator_temperature_c: { labelKey: "telemetry.dc_radiator", unit: "°C", color: "#efb35b", decimals: 0 },
+    load_power_w: { labelKey: "metric.load.label", unit: "W", colorKey: "amber", decimals: 0 },
+    pv_power_w: { labelKey: "metric.pv.label", unit: "W", colorKey: "cyan", decimals: 0 },
+    inverter_power_w: { labelKey: "metric.inverter.label", unit: "W", colorKey: "purple", decimals: 0 },
+    grid_power_w: { labelKey: "metric.grid.label", unit: "W", colorKey: "blue", decimals: 0 },
+    battery_power_w: { labelKey: "metric.battery.label", unit: "W", colorKey: "green", decimals: 0 },
+    pv_voltage_v: { labelKey: "telemetry.pv_voltage", unit: "V", colorKey: "cyan", decimals: 1 },
+    battery_voltage_v: { labelKey: "metric.battery.label", unit: "V", colorKey: "green", decimals: 2 },
+    inverter_voltage_v: { labelKey: "telemetry.ac", unit: "V", colorKey: "blue", decimals: 1 },
+    grid_voltage_v: { labelKey: "metric.grid.label", unit: "V", colorKey: "blue", decimals: 1 },
+    bus_voltage_v: { labelKey: "telemetry.dc", unit: "V", colorKey: "purple", decimals: 1 },
+    pv_current_a: { labelKey: "telemetry.pv_current", unit: "A", colorKey: "cyan", decimals: 1 },
+    inverter_current_a: { labelKey: "telemetry.ac", unit: "A", colorKey: "blue", decimals: 1 },
+    grid_current_a: { labelKey: "metric.grid.label", unit: "A", colorKey: "blue", decimals: 1 },
+    load_current_a: { labelKey: "metric.load.label", unit: "A", colorKey: "amber", decimals: 1 },
+    inverter_frequency_hz: { labelKey: "telemetry.frequency", unit: "Hz", colorKey: "purple", decimals: 2 },
+    grid_frequency_hz: { labelKey: "telemetry.frequency", unit: "Hz", colorKey: "purple", decimals: 2 },
+    load_percent: { labelKey: "metric.load.label", unit: "%", colorKey: "amber", decimals: 0 },
+    ac_radiator_temperature_c: { labelKey: "telemetry.ac_radiator", unit: "°C", colorKey: "amber", decimals: 0 },
+    transformer_temperature_c: { labelKey: "telemetry.transformer", unit: "°C", colorKey: "amber", decimals: 0 },
+    dc_radiator_temperature_c: { labelKey: "telemetry.dc_radiator", unit: "°C", colorKey: "amber", decimals: 0 },
   };
 
   const operationalChartSpecs = [
@@ -631,11 +745,11 @@
       decimals: 0,
       zeroLine: true,
       series: [
-        { metric: "pv_power_w", labelKey: "operations.legend.pv", color: "#56d8db" },
-        { metric: "load_power_w", labelKey: "operations.legend.load", color: "#efb35b" },
-        { metric: "inverter_power_w", labelKey: "operations.legend.inverter", color: "#c18bff" },
-        { metric: "grid_power_w", labelKey: "operations.legend.grid", color: "#91a8ff" },
-        { metric: "battery_power_w", labelKey: "operations.legend.battery", color: "#71d39a" },
+        { metric: "pv_power_w", labelKey: "operations.legend.pv", colorKey: "cyan" },
+        { metric: "load_power_w", labelKey: "operations.legend.load", colorKey: "amber" },
+        { metric: "inverter_power_w", labelKey: "operations.legend.inverter", colorKey: "purple" },
+        { metric: "grid_power_w", labelKey: "operations.legend.grid", colorKey: "blue" },
+        { metric: "battery_power_w", labelKey: "operations.legend.battery", colorKey: "green" },
       ],
     },
     {
@@ -645,7 +759,7 @@
       decimals: 2,
       references: "battery",
       series: [
-        { metric: "battery_voltage_v", labelKey: "metric.battery.label", color: "#71d39a" },
+        { metric: "battery_voltage_v", labelKey: "metric.battery.label", colorKey: "green" },
       ],
     },
     {
@@ -654,9 +768,9 @@
       unit: "°C",
       decimals: 0,
       series: [
-        { metric: "ac_radiator_temperature_c", labelKey: "operations.legend.ac", color: "#efb35b" },
-        { metric: "transformer_temperature_c", labelKey: "operations.legend.transformer", color: "#ef7272" },
-        { metric: "dc_radiator_temperature_c", labelKey: "operations.legend.dc", color: "#c18bff" },
+        { metric: "ac_radiator_temperature_c", labelKey: "operations.legend.ac", colorKey: "amber" },
+        { metric: "transformer_temperature_c", labelKey: "operations.legend.transformer", colorKey: "red" },
+        { metric: "dc_radiator_temperature_c", labelKey: "operations.legend.dc", colorKey: "purple" },
       ],
     },
   ];
@@ -673,9 +787,25 @@
     }
   }
 
-  function readTheme() {
+  function readStyle() {
     try {
-      return localStorage.getItem("must-power-desk-theme") === "light" ? "light" : "dark";
+      const saved = localStorage.getItem("must-power-desk-style");
+      if (VALID_STYLES.includes(saved)) return saved;
+      const legacy = localStorage.getItem("must-power-desk-theme");
+      if (legacy === "prism" || legacy === "studio") return legacy;
+      return "classic";
+    } catch (error) {
+      return "classic";
+    }
+  }
+
+  function readMode() {
+    try {
+      const saved = localStorage.getItem("must-power-desk-mode");
+      if (VALID_MODES.includes(saved)) return saved;
+      const legacy = localStorage.getItem("must-power-desk-theme");
+      if (legacy === "light" || legacy === "studio") return "light";
+      return "dark";
     } catch (error) {
       return "dark";
     }
@@ -697,12 +827,32 @@
     } catch (error) { /* ignore */ }
   }
 
-  function applyTheme() {
-    if (state.theme === "light") document.documentElement.dataset.theme = "light";
-    else delete document.documentElement.dataset.theme;
-    setText("themeToggleLabel", state.theme === "light" ? "LIGHT" : "DARK");
+  function applyAppearance() {
+    const style = VALID_STYLES.includes(state.style) ? state.style : "classic";
+    const mode = VALID_MODES.includes(state.mode) ? state.mode : "dark";
+    state.style = style;
+    state.mode = mode;
+    document.documentElement.dataset.style = style;
+    document.documentElement.dataset.mode = mode;
+    delete document.documentElement.dataset.theme;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.content = THEME_META_COLORS[`${style}:${mode}`] || THEME_META_COLORS["classic:dark"];
+    document.querySelectorAll("[data-style-choice]").forEach((button) => {
+      const active = button.dataset.styleChoice === style;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll("[data-mode-choice]").forEach((button) => {
+      const active = button.dataset.modeChoice === mode;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
     renderChart();
     renderOperationalCharts();
+    window.requestAnimationFrame(() => {
+      renderChart();
+      renderOperationalCharts();
+    });
   }
 
   function t(key) {
@@ -1756,18 +1906,12 @@
   }
 
   function chartPalette() {
-    if (state.theme === "light") {
-      return {
-        grid: "rgba(24, 42, 58, .12)",
-        axis: "#4b5d6b",
-        zero: "rgba(20, 32, 43, .28)",
-      };
-    }
-    return {
-      grid: "rgba(173, 194, 208, .10)",
-      axis: "#647482",
-      zero: "rgba(232, 237, 240, .26)",
-    };
+    return THEME_PALETTES[`${state.style}:${state.mode}`] || THEME_PALETTES["classic:dark"];
+  }
+
+  function themeColor(colorKey) {
+    const pal = chartPalette();
+    return pal[colorKey] || pal.cyan;
   }
 
   function renderChart() {
@@ -1776,6 +1920,10 @@
     if (!canvas) return;
     state.chartModels.delete(canvas.id);
     hideChartTooltip(canvas.id);
+    const meta = metricMeta[state.metric] || metricMeta.load_power_w;
+    const seriesColor = themeColor(meta.colorKey);
+    const legendSwatch = document.querySelector(".chart-legend i");
+    if (legendSwatch) legendSwatch.style.background = seriesColor;
     const points = (state.history && state.history.points) || [];
     if (!points.length) {
       if (empty) empty.classList.remove("is-hidden");
@@ -1795,7 +1943,6 @@
     const padding = { top: 18, right: 12, bottom: 31, left: 46 };
     const chartWidth = width - padding.left - padding.right;
     const chartHeight = height - padding.top - padding.bottom;
-    const meta = metricMeta[state.metric] || metricMeta.load_power_w;
     const values = points.map((point) => point[state.metric]).filter(safeNumber);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (!values.length) {
@@ -1823,8 +1970,8 @@
     const segments = lineSegments(points, state.metric, x, y);
     if (!segments.length) return;
     const gradient = ctx.createLinearGradient(0, padding.top, 0, height - padding.bottom);
-    gradient.addColorStop(0, hexToRgba(meta.color, .24));
-    gradient.addColorStop(1, hexToRgba(meta.color, 0));
+    gradient.addColorStop(0, hexToRgba(seriesColor, pal.fillAlpha));
+    gradient.addColorStop(1, hexToRgba(seriesColor, 0));
     segments.forEach((segment) => {
       ctx.beginPath();
       ctx.moveTo(segment[0][0], height - padding.bottom);
@@ -1833,7 +1980,7 @@
       ctx.closePath(); ctx.fillStyle = gradient; ctx.fill();
       ctx.beginPath();
       segment.forEach(([pointX, pointY], index) => index ? ctx.lineTo(pointX, pointY) : ctx.moveTo(pointX, pointY));
-      ctx.strokeStyle = meta.color; ctx.lineWidth = 2; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
+      ctx.strokeStyle = seriesColor; ctx.lineWidth = pal.lineWidth; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
     });
     ctx.fillStyle = pal.axis;
     const labels = Math.min(5, points.length);
@@ -1844,7 +1991,7 @@
     state.chartModels.set(canvas.id, {
       canvasId: canvas.id,
       points,
-      series: [{ metric: state.metric, label: t(meta.labelKey), unit: meta.unit, decimals: meta.decimals, color: meta.color }],
+      series: [{ metric: state.metric, label: t(meta.labelKey), unit: meta.unit, decimals: meta.decimals, color: seriesColor }],
       x,
       y,
       padding,
@@ -1901,8 +2048,8 @@
       ? inverter.battery_high_voltage_v
       : charger && charger.battery_high_voltage_v;
     return [
-      safeNumber(low) ? { value: low, label: t("operations.battery.low"), color: "#ef7272" } : null,
-      safeNumber(high) ? { value: high, label: t("operations.battery.high"), color: "#56d8db" } : null,
+      safeNumber(low) ? { value: low, label: t("operations.battery.low"), color: themeColor("red") } : null,
+      safeNumber(high) ? { value: high, label: t("operations.battery.high"), color: themeColor("cyan") } : null,
     ].filter(Boolean);
   }
 
@@ -1992,19 +2139,20 @@
     });
 
     spec.series.forEach((series) => {
+      const seriesColor = themeColor(series.colorKey);
       let lastPoint = null;
       lineSegments(points, series.metric, x, y).forEach((segment) => {
         ctx.beginPath();
         segment.forEach(([pointX, pointY], index) => index ? ctx.lineTo(pointX, pointY) : ctx.moveTo(pointX, pointY));
-        ctx.strokeStyle = series.color;
-        ctx.lineWidth = 1.7;
+        ctx.strokeStyle = seriesColor;
+        ctx.lineWidth = Math.max(1.7, pal.lineWidth - 0.2);
         ctx.lineJoin = "round";
         ctx.lineCap = "round";
         ctx.stroke();
         lastPoint = segment[segment.length - 1];
       });
       if (lastPoint) {
-        ctx.fillStyle = series.color;
+        ctx.fillStyle = seriesColor;
         ctx.beginPath();
         ctx.arc(lastPoint[0], lastPoint[1], 2.5, 0, Math.PI * 2);
         ctx.fill();
@@ -2025,7 +2173,7 @@
         label: t(series.labelKey),
         unit: spec.unit,
         decimals: spec.decimals,
-        color: series.color,
+        color: themeColor(series.colorKey),
       })),
       x,
       y,
@@ -2173,14 +2321,21 @@
       applyLanguage();
     }));
 
-    const themeBtn = $("themeToggle");
-    if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
-        state.theme = state.theme === "light" ? "dark" : "light";
-        try { localStorage.setItem("must-power-desk-theme", state.theme); } catch (error) { /* ignore */ }
-        applyTheme();
-      });
-    }
+    document.querySelectorAll("[data-style-choice]").forEach((button) => button.addEventListener("click", () => {
+      const choice = button.dataset.styleChoice;
+      if (!VALID_STYLES.includes(choice)) return;
+      state.style = choice;
+      try { localStorage.setItem("must-power-desk-style", state.style); } catch (error) { /* ignore */ }
+      applyAppearance();
+    }));
+
+    document.querySelectorAll("[data-mode-choice]").forEach((button) => button.addEventListener("click", () => {
+      const choice = button.dataset.modeChoice;
+      if (!VALID_MODES.includes(choice)) return;
+      state.mode = choice;
+      try { localStorage.setItem("must-power-desk-mode", state.mode); } catch (error) { /* ignore */ }
+      applyAppearance();
+    }));
 
     const defaultPeriods = { "1h": "minute", "6h": "minute", "24h": "30m", "7d": "day", "30d": "day", "1y": "month", all: "month" };
     document.querySelectorAll("[data-range]").forEach((button) => button.addEventListener("click", () => {
@@ -2251,7 +2406,7 @@
   }
 
   async function boot() {
-    applyTheme();
+    applyAppearance();
     applyLanguage();
     bindControls();
     await Promise.all([

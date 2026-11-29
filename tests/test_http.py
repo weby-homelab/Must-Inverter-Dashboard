@@ -228,6 +228,73 @@ class HttpTests(unittest.TestCase):
                 server.server_close()
                 thread.join(timeout=3)
 
+    def test_static_assets_expose_three_styles_two_modes_and_csp(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base_dir = Path(__file__).resolve().parents[1]
+            settings = Settings(
+                base_dir=base_dir,
+                public_dir=base_dir / "public",
+                db_path=Path(directory) / "themes.sqlite3",
+                host="127.0.0.1",
+                port=0,
+                serial_port="fake",
+                slave_id=4,
+                baudrate=19200,
+                poll_interval=15,
+                sample_interval=60,
+                config_interval=300,
+                serial_timeout=0.2,
+                inter_request_delay=0,
+                retention_days=1,
+            )
+            server = DashboardServer(("127.0.0.1", 0), AppContext(settings, Storage(settings.db_path), FakePoller()))
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            url = f"http://127.0.0.1:{server.server_address[1]}"
+            try:
+                with urllib.request.urlopen(f"{url}/", timeout=3) as response:
+                    self.assertEqual(response.status, 200)
+                    self.assertIn("style-src 'self'", response.headers.get("Content-Security-Policy", ""))
+                    html = response.read().decode("utf-8")
+                self.assertIn('id="styleSwitcher"', html)
+                self.assertIn('id="modeSwitcher"', html)
+                self.assertNotIn(" style=", html)
+                for style in ("classic", "prism", "studio"):
+                    self.assertIn(f'data-style-choice="{style}"', html)
+                for mode in ("dark", "light"):
+                    self.assertIn(f'data-mode-choice="{mode}"', html)
+
+                with urllib.request.urlopen(f"{url}/assets/styles.css", timeout=3) as response:
+                    self.assertEqual(response.status, 200)
+                    css = response.read().decode("utf-8")
+                for selector in (
+                    ':root[data-style="classic"][data-mode="light"]',
+                    ':root[data-style="prism"][data-mode="dark"]',
+                    ':root[data-style="prism"][data-mode="light"]',
+                    ':root[data-style="studio"][data-mode="dark"]',
+                    ':root[data-style="studio"][data-mode="light"]',
+                ):
+                    self.assertIn(selector, css)
+
+                with urllib.request.urlopen(f"{url}/assets/app.js", timeout=3) as response:
+                    self.assertEqual(response.status, 200)
+                    js = response.read().decode("utf-8")
+                self.assertIn("VALID_STYLES", js)
+                self.assertIn("VALID_MODES", js)
+                for combo in (
+                    "classic:dark",
+                    "classic:light",
+                    "prism:dark",
+                    "prism:light",
+                    "studio:dark",
+                    "studio:light",
+                ):
+                    self.assertIn(f'"{combo}"', js)
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join(timeout=3)
+
 
 if __name__ == "__main__":
     unittest.main()

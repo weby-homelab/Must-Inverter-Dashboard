@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-style="classic" data-mode="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d1117">
+  <meta name="theme-color" content="#0b0f14">
   <meta name="description" content="Локальний моніторинг та безпечне керування MUST PV18-3224 VPM II">
   <title>MUST Power Desk</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -23,16 +23,26 @@
         <div class="language-switcher" role="group" data-i18n-aria-label="language.label">
           <button type="button" data-lang="uk" aria-pressed="true">UKR</button><span>|</span><button type="button" data-lang="en" aria-pressed="false">ENG</button>
         </div>
-        <button class="theme-toggle" id="themeToggle" type="button" data-i18n-title="theme.toggle" data-i18n-aria-label="theme.toggle" title="Змінити тему" aria-label="Змінити тему">
-          <span id="themeToggleLabel">DARK</span>
-        </button>
-        <div class="connection-badge" id="connectionBadge" data-state="starting" aria-live="polite">
-          <span class="status-dot"></span>
-          <span id="connectionLabel" data-i18n="system.starting">Запуск сервісу</span>
+        <div class="appearance-controls">
+          <div class="style-switcher" id="styleSwitcher" role="group" data-i18n-aria-label="style.switcher" aria-label="Стиль інтерфейсу">
+            <button type="button" class="style-option is-active" data-style-choice="classic" data-i18n-title="style.classic_desc" title="Класичний · MUST Power Desk" aria-pressed="true"><span class="style-dot style-dot-classic" aria-hidden="true"></span><span class="style-option-label" data-i18n="style.classic">CLASSIC</span></button>
+            <button type="button" class="style-option" data-style-choice="prism" data-i18n-title="style.prism_desc" title="Prism 2026 · Spatial Bento Glass" aria-pressed="false"><span class="style-dot style-dot-prism" aria-hidden="true"></span><span class="style-option-label" data-i18n="style.prism">PRISM</span></button>
+            <button type="button" class="style-option" data-style-choice="studio" data-i18n-title="style.studio_desc" title="Studio 2026 · Swiss Command Rail" aria-pressed="false"><span class="style-dot style-dot-studio" aria-hidden="true"></span><span class="style-option-label" data-i18n="style.studio">STUDIO</span></button>
+          </div>
+          <div class="mode-switcher" id="modeSwitcher" role="group" data-i18n-aria-label="mode.switcher" aria-label="Колірний режим">
+            <button type="button" class="mode-option is-active" data-mode-choice="dark" data-i18n-title="mode.dark_desc" title="Темна тема" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6 10.2A5.5 5.5 0 0 1 5.8 3.4a5.5 5.5 0 1 0 6.8 6.8Z"/></svg><span class="mode-option-label" data-i18n="mode.dark">DARK</span></button>
+            <button type="button" class="mode-option" data-mode-choice="light" data-i18n-title="mode.light_desc" title="Світла тема" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.7M8 12.8v1.7M1.5 8h1.7M12.8 8h1.7M3.4 3.4l1.2 1.2M11.4 11.4l1.2 1.2M12.6 3.4l-1.2 1.2M4.6 11.4l-1.2 1.2"/></svg><span class="mode-option-label" data-i18n="mode.light">LIGHT</span></button>
+          </div>
         </div>
-        <button class="icon-button" id="refreshButton" type="button" data-i18n-title="common.refresh" data-i18n-aria-label="common.refresh" title="Оновити дані" aria-label="Оновити дані">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 5v4h4M4 13a8 8 0 0 0 14.9 3M20 19v-4h-4"/></svg>
-        </button>
+        <div class="topbar-status-row">
+          <div class="connection-badge" id="connectionBadge" data-state="starting" aria-live="polite">
+            <span class="status-dot"></span>
+            <span id="connectionLabel" data-i18n="system.starting">Запуск сервісу</span>
+          </div>
+          <button class="icon-button" id="refreshButton" type="button" data-i18n-title="common.refresh" data-i18n-aria-label="common.refresh" title="Оновити дані" aria-label="Оновити дані">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 5v4h4M4 13a8 8 0 0 0 14.9 3M20 19v-4h-4"/></svg>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -92,7 +102,7 @@
         </div>
       </section>
 
-      <section class="section-heading reveal">
+      <section class="section-heading now-heading reveal">
         <div>
           <p class="section-kicker" data-i18n="section.now">01 / ЗАРАЗ</p>
           <h2 data-i18n="section.flow">Потік енергії</h2>
@@ -131,7 +141,7 @@
         </article>
       </section>
 
-      <section class="section-heading reveal">
+      <section class="section-heading ops-heading reveal">
         <div><p class="section-kicker" data-i18n="operations.kicker">02 / ОПЕРАТИВНО</p><h2 data-i18n="operations.title">Оперативні графіки</h2></div>
         <p class="section-note" id="operationalNote" data-i18n="operations.note">Вибраний період · live-дані кожні 10 секунд</p>
       </section>
@@ -393,7 +403,7 @@
       </section>
     </main>
 
-    <footer class="footer"><span>MUST POWER DESK <b>v0.3.0</b></span><span data-i18n="footer">Local service · Modbus RTU · UTC storage</span></footer>
+    <footer class="footer"><span>MUST POWER DESK <b>v0.3.1</b></span><span data-i18n="footer">Local service · Modbus RTU · UTC storage</span></footer>
   </div>
 
   <div class="modal-backdrop hidden" id="controlModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">

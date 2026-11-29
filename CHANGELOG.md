@@ -2,6 +2,13 @@
 
 All notable changes to **MUST Power Desk** are documented in this file.
 
+## [v0.3.1] - 2026-11-29
+
+- Added two new distinct late-2026 dashboard styles (`PRISM` Spatial Bento Liquid Glass and `STUDIO` Swiss Command Rail & Hairline Instrument) alongside `CLASSIC`, each with independent `DARK` and `LIGHT` modes (6 full combinations).
+- Replaced the single theme toggle with independent `#styleSwitcher` (`CLASSIC | PRISM | STUDIO`) and `#modeSwitcher` (`DARK | LIGHT`) controls with `localStorage` persistence (`must-power-desk-style`, `must-power-desk-mode`, plus migration from legacy `must-power-desk-theme`).
+- Made all Canvas operational and history charts, legends, tooltips, and `<meta name="theme-color">` dynamically adapt across all 6 style×mode palettes with crisp `requestAnimationFrame` resize redraws on layout switches.
+- Added HTTP static-asset test coverage (`test_static_assets_expose_three_styles_two_modes_and_csp`) verifying all styles, modes, and strict CSP compliance (`style-src 'self'`).
+
 ## [v0.3.0] - 2026-11-26
 
 - Added opt-in safe inverter control (`MUST_ENABLE_WRITE=false` by default) using Modbus Function `06` with allowlisted Tier 1/Tier 2 parameters, 24V threshold cross-validation, EEPROM no-op skipping, cooldown/hourly limits, and read-after-write verification.
