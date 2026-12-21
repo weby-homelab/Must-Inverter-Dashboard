@@ -1,6 +1,14 @@
 import unittest
 
-from must_dashboard.decode import decode_snapshot, signed16, version
+from must_dashboard.decode import (
+    decode_charger_config,
+    decode_charger_status,
+    decode_inverter_config,
+    decode_inverter_status,
+    decode_snapshot,
+    signed16,
+    version,
+)
 
 
 class DecodeTests(unittest.TestCase):
@@ -123,6 +131,7 @@ class DecodeTests(unittest.TestCase):
         self.assertEqual(chg_flags[0]["severity"], "info")
 
         inv_cfg = snapshot["configuration"]["inverter"]
+        self.assertEqual(snapshot["configuration"]["charger"]["battery_type_label"], "USE")
         self.assertEqual(inv_cfg["energy_use_mode_label"], "UTI")
         self.assertEqual(inv_cfg["grid_protect_standard_label"], "UPS")
         self.assertEqual(inv_cfg["charger_source_priority_label"], "SNU")
@@ -135,6 +144,136 @@ class DecodeTests(unittest.TestCase):
         self.assertTrue(autonomy["discharging"])
         self.assertIsNotNone(autonomy["estimated_minutes"])
         self.assertGreater(autonomy["estimated_minutes"], 0)
+
+    def test_battery_type_register_10110_mapping(self):
+        expected = {
+            0: None,
+            1: "USE",
+            2: "LI",
+            3: "SLD",
+            4: "AGM",
+            5: "GEL",
+            6: "FLD",
+            99: None,
+        }
+        for code, label in expected.items():
+            charger_cfg = [0] * 24
+            charger_cfg[9] = code
+            decoded = decode_charger_config(charger_cfg)
+            self.assertIsNotNone(decoded)
+            self.assertEqual(decoded["battery_type_code"], code)
+            self.assertEqual(decoded["battery_type_label"], label)
+
+    def test_grid_protect_standard_register_20111_mapping(self):
+        expected_grid = {
+            0: "VDE4105",
+            1: "UPS",
+            2: "APL",
+            3: "GEN",
+            99: None,
+        }
+        for code, label in expected_grid.items():
+            inv_cfg = [0] * 44
+            inv_cfg[10] = code
+            decoded = decode_inverter_config(inv_cfg)
+            self.assertIsNotNone(decoded)
+            self.assertEqual(decoded["grid_protect_standard_code"], code)
+            self.assertEqual(decoded["grid_protect_standard_label"], label)
+
+        inv_cfg = [0] * 44
+        inv_cfg[11] = 0
+        inv_cfg[43] = 0
+        decoded_0 = decode_inverter_config(inv_cfg)
+        self.assertEqual(decoded_0["solar_use_aim_label"], "LBU")
+        self.assertEqual(decoded_0["solar_power_balance_label"], "SBD")
+
+        inv_cfg[11] = 1
+        inv_cfg[43] = 1
+        decoded_1 = decode_inverter_config(inv_cfg)
+        self.assertEqual(decoded_1["solar_use_aim_label"], "BLU")
+        self.assertEqual(decoded_1["solar_power_balance_label"], "SBE")
+
+    def test_work_state_and_charger_state_mappings(self):
+        expected_inv = {
+            0: "PowerOn",
+            1: "SelfTest",
+            2: "OffGrid",
+            3: "Grid-Tie",
+            4: "ByPass",
+            5: "Stop",
+            6: "GridCharging",
+            99: None,
+        }
+        for code, label in expected_inv.items():
+            inverter = [0] * 79
+            inverter[0] = code
+            decoded = decode_inverter_status(inverter)
+            self.assertIsNotNone(decoded)
+            self.assertEqual(decoded["work_state_code"], code)
+            self.assertEqual(decoded["work_state_label"], label)
+
+        charger = [0] * 21
+        charger[0] = 2
+        charger[1] = 1
+        charger[2] = 3
+        decoded_chg = decode_charger_status(charger)
+        self.assertEqual(decoded_chg["work_state_label"], "Work")
+        self.assertEqual(decoded_chg["mppt_state_label"], "MPPT")
+        self.assertEqual(decoded_chg["charging_state_label"], "Equalization")
+
+    def test_error_and_warning_bitmasks_match_protocol_1_4_15(self):
+        charger = [0] * 21
+        charger[13] = 1 << 0
+        decoded_chg = decode_charger_status(charger)
+        self.assertEqual([f["code"] for f in decoded_chg["warning_flags"]], ["fan_error"])
+
+        inverter = [0] * 79
+        inverter[60] = (
+            (1 << 10)
+            | (1 << 11)
+            | (1 << 12)
+            | (1 << 13)
+            | (1 << 14)
+            | (1 << 15)
+        )
+        inverter[61] = (1 << 0) | (1 << 4) | (1 << 8) | (1 << 11) | (1 << 12) | (1 << 14)
+        inverter[64] = sum(1 << bit for bit in range(11))
+        decoded_inv = decode_inverter_status(inverter)
+
+        err_codes = {f["code"] for f in decoded_inv["error_flags"]}
+        self.assertTrue(
+            {
+                "inverter_output_voltage_sensor_error",
+                "grid_voltage_sensor_error",
+                "inverter_output_current_sensor_error",
+                "grid_current_sensor_error",
+                "load_current_sensor_error",
+                "grid_over_current",
+                "radiator_over_temperature",
+                "grid_voltage_low",
+                "inverter_over_current",
+                "dc_offset_high",
+                "battery_open",
+                "inverter_voltage_low",
+            }.issubset(err_codes)
+        )
+        warn_codes = [f["code"] for f in decoded_inv["warning_flags"]]
+        self.assertEqual(
+            warn_codes,
+            [
+                "fan_warning",
+                "fan2_warning",
+                "battery_overcharged",
+                "battery_low_warning",
+                "overload_warning",
+                "output_power_derating",
+                "solar_charger_stop_low_battery",
+                "solar_charger_stop_high_pv",
+                "solar_charger_stop_overload",
+                "solar_charger_over_temperature",
+                "pv_charger_comm_error",
+            ],
+        )
 
 
 if __name__ == "__main__":

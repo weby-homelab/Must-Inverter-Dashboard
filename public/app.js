@@ -660,10 +660,46 @@
       battery_voltage_low: "Низька напруга АКБ",
       current_uncontrollable: "Некерований струм",
       parameter_error: "Помилка параметрів",
+      fan_error: "Помилка вентилятора зарядного",
       fan_locked: "Блокування вентилятора",
       output_short: "Коротке замикання виходу",
+      inverter_voltage_high: "Висока вихідна напруга інвертора",
       overload_timeout: "Перевантаження (таймаут)",
       bus_voltage_high: "Висока напруга шини DC",
+      bus_soft_start_fail: "Збій плавного старту шини DC",
+      main_relay_fail: "Несправність головного реле",
+      inverter_output_voltage_sensor_error: "Помилка датчика вихідної напруги",
+      grid_voltage_sensor_error: "Помилка датчика напруги мережі",
+      inverter_output_current_sensor_error: "Помилка датчика вихідного струму",
+      grid_current_sensor_error: "Помилка датчика струму мережі",
+      load_current_sensor_error: "Помилка датчика струму навантаження",
+      grid_over_current: "Перевищення струму мережі",
+      radiator_over_temperature: "Перегрів радіатора інвертора",
+      solar_charger_battery_voltage_class_error: "Невідповідність класу напруги АКБ зарядного",
+      solar_charger_current_sensor_error: "Помилка датчика струму зарядного",
+      solar_charger_current_uncontrollable: "Некерований струм зарядного",
+      grid_voltage_low: "Низька напруга мережі",
+      grid_voltage_high: "Висока напруга мережі",
+      grid_under_frequency: "Низька частота мережі",
+      grid_over_frequency: "Висока частота мережі",
+      inverter_over_current: "Захист від перевантаження струмом інвертора",
+      bus_voltage_low: "Низька напруга шини DC",
+      inverter_soft_start_fail: "Збій плавного старту інвертора",
+      dc_offset_high: "Висока DC-складова на виході AC",
+      battery_open: "АКБ відключена (обрив)",
+      control_current_sensor_error: "Помилка датчика струму керування",
+      inverter_voltage_low: "Низька вихідна напруга інвертора",
+      fan_warning: "Попередження вентилятора",
+      fan2_warning: "Попередження вентилятора 2",
+      battery_overcharged: "Перезаряд АКБ",
+      battery_low_warning: "Низький заряд АКБ",
+      overload_warning: "Попередження про перевантаження",
+      output_power_derating: "Зниження вихідної потужності",
+      solar_charger_stop_low_battery: "Зарядне зупинено (низька АКБ)",
+      solar_charger_stop_high_pv: "Зарядне зупинено (висока напруга PV)",
+      solar_charger_stop_overload: "Зарядне зупинено (перевантаження)",
+      solar_charger_over_temperature: "Перегрів сонячного зарядного",
+      pv_charger_comm_error: "Помилка зв'язку із сонячним зарядним",
     },
     en: {
       pv_voltage_low: "PV voltage too low (no solar)",
@@ -676,10 +712,46 @@
       battery_voltage_low: "Battery voltage too low",
       current_uncontrollable: "Uncontrollable current",
       parameter_error: "Parameter error",
+      fan_error: "Charger fan error",
       fan_locked: "Fan locked",
       output_short: "Output short circuit",
+      inverter_voltage_high: "Inverter output voltage high",
       overload_timeout: "Overload timeout",
       bus_voltage_high: "DC bus over-voltage",
+      bus_soft_start_fail: "DC bus soft-start failed",
+      main_relay_fail: "Main relay failed",
+      inverter_output_voltage_sensor_error: "Inverter output voltage sensor error",
+      grid_voltage_sensor_error: "Grid voltage sensor error",
+      inverter_output_current_sensor_error: "Inverter output current sensor error",
+      grid_current_sensor_error: "Grid current sensor error",
+      load_current_sensor_error: "Load current sensor error",
+      grid_over_current: "Grid over-current",
+      radiator_over_temperature: "Inverter radiator over-temperature",
+      solar_charger_battery_voltage_class_error: "Solar charger battery voltage class error",
+      solar_charger_current_sensor_error: "Solar charger current sensor error",
+      solar_charger_current_uncontrollable: "Solar charger current uncontrollable",
+      grid_voltage_low: "Grid voltage low",
+      grid_voltage_high: "Grid voltage high",
+      grid_under_frequency: "Grid under-frequency",
+      grid_over_frequency: "Grid over-frequency",
+      inverter_over_current: "Inverter over-current protection",
+      bus_voltage_low: "DC bus voltage low",
+      inverter_soft_start_fail: "Inverter soft-start failed",
+      dc_offset_high: "High DC offset on AC output",
+      battery_open: "Battery connection open",
+      control_current_sensor_error: "Control current sensor error",
+      inverter_voltage_low: "Inverter output voltage low",
+      fan_warning: "Fan warning",
+      fan2_warning: "Fan 2 warning",
+      battery_overcharged: "Battery over-charged",
+      battery_low_warning: "Low battery warning",
+      overload_warning: "Overload warning",
+      output_power_derating: "Output power derating",
+      solar_charger_stop_low_battery: "Solar charger stopped (low battery)",
+      solar_charger_stop_high_pv: "Solar charger stopped (high PV voltage)",
+      solar_charger_stop_overload: "Solar charger stopped (overload)",
+      solar_charger_over_temperature: "Solar charger over-temperature",
+      pv_charger_comm_error: "PV charger communication error",
     },
   };
 
@@ -1250,7 +1322,7 @@
     setText("ratedPower", safeNumber(metrics.rated_power_w) ? `${number(metrics.rated_power_w, 0)} W` : "--");
     setText("identitySerial", identity.serial_number || inverter.serial_number || "--");
     setText("identityFirmware", [identity.hardware_version, identity.software_version].filter(Boolean).join(" / ") || "--");
-    setText("workState", inverter.work_state_code == null ? "--" : `CODE ${inverter.work_state_code}`);
+    setText("workState", inverter.work_state_code == null ? "--" : labelWithCode(inverter.work_state_label, inverter.work_state_code));
     setText("inverterVoltage", valueWithUnit(metrics.inverter_voltage_v, "V", 1));
     setText("inverterCurrent", valueWithUnit(metrics.inverter_current_a, "A", 1));
     setText("inverterFrequency", valueWithUnit(metrics.inverter_frequency_hz, "Hz", 2));
@@ -1279,10 +1351,13 @@
   function stateLabel(code) {
     if (code == null) return t("common.not_available");
     const labels = {
-      0: state.language === "en" ? "standby" : "очікування",
-      1: state.language === "en" ? "charging" : "заряджання",
-      2: state.language === "en" ? "inverting" : "інвертування",
-      3: state.language === "en" ? "fault" : "помилка",
+      0: state.language === "en" ? "PowerOn" : "Увімкнення",
+      1: state.language === "en" ? "SelfTest" : "Самотест",
+      2: state.language === "en" ? "OffGrid" : "Від АКБ (OffGrid)",
+      3: state.language === "en" ? "Grid-Tie" : "Мережевий (Grid-Tie)",
+      4: state.language === "en" ? "ByPass" : "Байпас (мережа)",
+      5: state.language === "en" ? "Stop" : "Зупинено",
+      6: state.language === "en" ? "Grid charging" : "Заряд від мережі",
     };
     return labels[code] || `${t("common.code")} ${code}`;
   }
@@ -1405,6 +1480,11 @@
       ? chargerFlags.map((f) => flagText(f)).join("; ")
       : code(charger.error_code);
 
+    const chargerWarnFlags = charger.warning_flags || [];
+    const chargerWarnSummary = chargerWarnFlags.length
+      ? chargerWarnFlags.map((f) => flagText(f)).join("; ")
+      : code(charger.warning_code);
+
     const telegramStatus = alerts.enabled
       ? (alerts.configured ? (alerts.last_error ? `${t("common.error")}: ${alerts.last_error}` : "ON") : "NO TOKEN")
       : "OFF";
@@ -1413,7 +1493,7 @@
       [t("diagnostics.channel"), connection.status || t("common.not_available")],
       [t("diagnostics.latency"), valueWithUnit(connection.latency_ms, "ms", 0)],
       [t("diagnostics.charger_error"), chargerErrSummary],
-      [t("diagnostics.charger_warning"), code(charger.warning_code)],
+      [t("diagnostics.charger_warning"), chargerWarnSummary],
       [t("diagnostics.telegram"), telegramStatus],
       [t("diagnostics.frames"), `${Object.keys(raw).length} / ${Object.keys(raw).length + Object.keys(errors).length}`],
       [t("diagnostics.section_errors"), Object.keys(errors).length ? Object.keys(errors).join(", ") : t("common.none")],

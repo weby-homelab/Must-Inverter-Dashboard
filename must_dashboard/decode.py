@@ -17,16 +17,59 @@ CHARGER_SOURCE_PRIORITIES: dict[int, str] = {
 }
 
 GRID_PROTECT_STANDARDS: dict[int, str] = {
-    0: "APL",
+    0: "VDE4105",
     1: "UPS",
+    2: "APL",
+    3: "GEN",
 }
 
 BATTERY_TYPES: dict[int, str] = {
-    0: "USE",
-    1: "AGM",
-    2: "FLD",
-    3: "GEL",
-    4: "LI",
+    1: "USE",
+    2: "LI",
+    3: "SLD",
+    4: "AGM",
+    5: "GEL",
+    6: "FLD",
+}
+
+SOLAR_USE_AIMS: dict[int, str] = {
+    0: "LBU",
+    1: "BLU",
+}
+
+SOLAR_POWER_BALANCES: dict[int, str] = {
+    0: "SBD",
+    1: "SBE",
+}
+
+CHARGER_WORK_STATES: dict[int, str] = {
+    0: "Init",
+    1: "SelfTest",
+    2: "Work",
+    3: "Stop",
+}
+
+MPPT_STATES: dict[int, str] = {
+    0: "Stop",
+    1: "MPPT",
+    2: "CurrentLimiting",
+}
+
+CHARGING_STATES: dict[int, str] = {
+    0: "Stop",
+    1: "Absorb",
+    2: "Float",
+    3: "Equalization",
+}
+
+INVERTER_WORK_STATES: dict[int, str] = {
+    0: "PowerOn",
+    1: "SelfTest",
+    2: "OffGrid",
+    3: "Grid-Tie",
+    4: "ByPass",
+    5: "Stop",
+    6: "GridCharging",
 }
 
 SYSTEM_SETTING_BITS: dict[int, str] = {
@@ -53,6 +96,10 @@ CHARGER_ERROR_BITS: dict[int, str] = {
     9: "parameter_error",
 }
 
+CHARGER_WARNING_BITS: dict[int, str] = {
+    0: "fan_error",
+}
+
 INVERTER_ERROR_1_BITS: dict[int, str] = {
     0: "fan_locked",
     1: "over_temperature",
@@ -64,19 +111,44 @@ INVERTER_ERROR_1_BITS: dict[int, str] = {
     7: "bus_voltage_high",
     8: "bus_soft_start_fail",
     9: "main_relay_fail",
-    10: "inverter_voltage_low",
-    11: "grid_voltage_error",
-    12: "hardware_over_current",
-    13: "dc_offset_high",
-    14: "software_over_current",
-    15: "over_temperature_2",
+    10: "inverter_output_voltage_sensor_error",
+    11: "grid_voltage_sensor_error",
+    12: "inverter_output_current_sensor_error",
+    13: "grid_current_sensor_error",
+    14: "load_current_sensor_error",
+    15: "grid_over_current",
+}
+
+INVERTER_ERROR_2_BITS: dict[int, str] = {
+    0: "radiator_over_temperature",
+    1: "solar_charger_battery_voltage_class_error",
+    2: "solar_charger_current_sensor_error",
+    3: "solar_charger_current_uncontrollable",
+    4: "grid_voltage_low",
+    5: "grid_voltage_high",
+    6: "grid_under_frequency",
+    7: "grid_over_frequency",
+    8: "inverter_over_current",
+    9: "bus_voltage_low",
+    10: "inverter_soft_start_fail",
+    11: "dc_offset_high",
+    12: "battery_open",
+    13: "control_current_sensor_error",
+    14: "inverter_voltage_low",
 }
 
 INVERTER_WARNING_1_BITS: dict[int, str] = {
     0: "fan_warning",
-    1: "overload_warning",
-    2: "battery_low_warning",
-    3: "eeprom_fault",
+    1: "fan2_warning",
+    2: "battery_overcharged",
+    3: "battery_low_warning",
+    4: "overload_warning",
+    5: "output_power_derating",
+    6: "solar_charger_stop_low_battery",
+    7: "solar_charger_stop_high_pv",
+    8: "solar_charger_stop_overload",
+    9: "solar_charger_over_temperature",
+    10: "pv_charger_comm_error",
 }
 
 
@@ -172,14 +244,20 @@ def decode_identity(registers: list[int] | None) -> dict[str, Any] | None:
 def decode_charger_status(registers: list[int] | None) -> dict[str, Any] | None:
     if not registers:
         return None
+    work_state_code = value(registers, 0)
+    mppt_state_code = value(registers, 1)
+    charging_state_code = value(registers, 2)
     pv_voltage_v = scaled(registers, 4, 0.1)
     error_code = value(registers, 12, signed=False)
     warning_code = value(registers, 13, signed=False)
     info_codes = {"pv_voltage_low"} if (pv_voltage_v is None or pv_voltage_v <= 0) else None
     return {
-        "work_state_code": value(registers, 0),
-        "mppt_state_code": value(registers, 1),
-        "charging_state_code": value(registers, 2),
+        "work_state_code": work_state_code,
+        "work_state_label": CHARGER_WORK_STATES.get(work_state_code) if work_state_code is not None else None,
+        "mppt_state_code": mppt_state_code,
+        "mppt_state_label": MPPT_STATES.get(mppt_state_code) if mppt_state_code is not None else None,
+        "charging_state_code": charging_state_code,
+        "charging_state_label": CHARGING_STATES.get(charging_state_code) if charging_state_code is not None else None,
         "pv_voltage_v": pv_voltage_v,
         "battery_voltage_v": scaled(registers, 5, 0.1),
         "charger_current_a": scaled(registers, 6, 0.1),
@@ -199,7 +277,7 @@ def decode_charger_status(registers: list[int] | None) -> dict[str, Any] | None:
         ),
         "warning_flags": _decode_bit_flags(
             warning_code,
-            {},
+            CHARGER_WARNING_BITS,
             prefix="charger_warning",
             severity="warning",
         ),
@@ -213,6 +291,7 @@ def decode_charger_status(registers: list[int] | None) -> dict[str, Any] | None:
 def decode_inverter_status(registers: list[int] | None) -> dict[str, Any] | None:
     if not registers:
         return None
+    work_state_code = value(registers, 0)
     error_1 = value(registers, 60, signed=False)
     error_2 = value(registers, 61, signed=False)
     error_3 = value(registers, 62, signed=False)
@@ -220,7 +299,7 @@ def decode_inverter_status(registers: list[int] | None) -> dict[str, Any] | None
     warning_2 = value(registers, 65, signed=False)
     inverter_error_flags = (
         _decode_bit_flags(error_1, INVERTER_ERROR_1_BITS, prefix="inverter_error_1", severity="error")
-        + _decode_bit_flags(error_2, {}, prefix="inverter_error_2", severity="error")
+        + _decode_bit_flags(error_2, INVERTER_ERROR_2_BITS, prefix="inverter_error_2", severity="error")
         + _decode_bit_flags(error_3, {}, prefix="inverter_error_3", severity="error")
     )
     inverter_warning_flags = (
@@ -228,7 +307,8 @@ def decode_inverter_status(registers: list[int] | None) -> dict[str, Any] | None
         + _decode_bit_flags(warning_2, {}, prefix="inverter_warning_2", severity="warning")
     )
     return {
-        "work_state_code": value(registers, 0),
+        "work_state_code": work_state_code,
+        "work_state_label": INVERTER_WORK_STATES.get(work_state_code) if work_state_code is not None else None,
         "ac_voltage_grade_code": value(registers, 1),
         "rated_power_w": value(registers, 2),
         "battery_voltage_v": scaled(registers, 4, 0.1),
@@ -321,8 +401,10 @@ def decode_inverter_config(registers: list[int] | None) -> dict[str, Any] | None
         return None
     energy_use_mode_code = value(registers, 8)
     grid_protect_standard_code = value(registers, 10)
+    solar_use_aim_code = value(registers, 11)
     system_setting_code = value(registers, 41, signed=False)
     charger_source_priority_code = value(registers, 42)
+    solar_power_balance_code = value(registers, 43)
     return {
         "offgrid_work_enabled": bool(value(registers, 0)),
         "output_voltage_v": scaled(registers, 1, 0.1),
@@ -335,7 +417,8 @@ def decode_inverter_config(registers: list[int] | None) -> dict[str, Any] | None
         "grid_protect_standard_label": (
             GRID_PROTECT_STANDARDS.get(grid_protect_standard_code) if grid_protect_standard_code is not None else None
         ),
-        "solar_use_aim_code": value(registers, 11),
+        "solar_use_aim_code": solar_use_aim_code,
+        "solar_use_aim_label": SOLAR_USE_AIMS.get(solar_use_aim_code) if solar_use_aim_code is not None else None,
         "max_discharger_current_a": scaled(registers, 12, 0.1),
         "normal_voltage_point_v": scaled(registers, 17, 0.1),
         "start_sell_voltage_point_v": scaled(registers, 18, 0.1),
@@ -351,7 +434,10 @@ def decode_inverter_config(registers: list[int] | None) -> dict[str, Any] | None
             if charger_source_priority_code is not None
             else None
         ),
-        "solar_power_balance_code": value(registers, 43),
+        "solar_power_balance_code": solar_power_balance_code,
+        "solar_power_balance_label": (
+            SOLAR_POWER_BALANCES.get(solar_power_balance_code) if solar_power_balance_code is not None else None
+        ),
         "raw_register_count": len(registers),
     }
 
