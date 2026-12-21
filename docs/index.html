@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUST Power Desk — Self-Hosted MUST Solar Inverter Dashboard (PV1800, PV18-3224, Modbus RTU)</title>
+  <meta name="description" content="Open-source self-hosted MUST solar inverter monitoring and password-protected safe control dashboard for PV1800 / PV18-3224 VPM II, PH1800, PC1600, PH3000, PV3500 via USB CH340 Modbus RTU. SQLite history, SSE live updates, Telegram outage alerts, OWASP scrypt auth, UKR/ENG UI.">
+  <meta name="keywords" content="MUST inverter dashboard, PV18-3224 VPM II, MUST PV1800, Modbus RTU, solar inverter monitoring, USB CH340, self-hosted, home energy monitoring, Raspberry Pi, Docker, Proxmox LXC, Telegram outage alerts, моніторинг інвертора MUST">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://weby-homelab.github.io/Must-Inverter-Dashboard/">
+  <link rel="alternate" type="text/plain" href="https://weby-homelab.github.io/Must-Inverter-Dashboard/llms.txt" title="LLM Context">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MUST Power Desk — Self-Hosted MUST Solar Inverter Dashboard">
+  <meta property="og:description" content="Local-first Modbus RTU monitoring &amp; OWASP scrypt password-protected safe control for MUST PV1800 / PV18-3224 VPM II inverters. SQLite history, SSE, Telegram alerts, UKR/ENG UI, 3 styles × 2 modes.">
+  <meta property="og:url" content="https://weby-homelab.github.io/Must-Inverter-Dashboard/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/main/screenshots/Screenshot_MUST_Power_Desk-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MUST Power Desk — Self-Hosted MUST Solar Inverter Dashboard">
+  <meta name="twitter:description" content="Monitor &amp; safely control MUST PV1800 / PV18-3224 solar inverters over USB CH340 Modbus RTU with Python, SQLite, SSE, Telegram alerts, and AI-agent install guides.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/main/screenshots/Screenshot_MUST_Power_Desk-1.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "MUST Power Desk",
+        "alternateName": "Must-Inverter-Dashboard",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Linux, Debian, Ubuntu, Raspberry Pi OS, Docker, Proxmox LXC",
+        "softwareVersion": "0.4.1",
+        "url": "https://weby-homelab.github.io/Must-Inverter-Dashboard/",
+        "downloadUrl": "https://github.com/weby-homelab/Must-Inverter-Dashboard/releases/tag/v0.4.1",
+        "codeRepository": "https://github.com/weby-homelab/Must-Inverter-Dashboard",
+        "description": "Self-hosted solar inverter monitoring and password-protected safe control dashboard for MUST inverters (PV1800 / PV18-3224 VPM II, PH1800, PC1600, PH3000, PV3500) over USB CH340 / RS485 Modbus RTU.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Live PV, battery, grid, load, and temperature telemetry via Modbus RTU Function 03",
+          "Password-protected safe write control (Function 06) with OWASP scrypt hashing and 30m/24h brute-force lockout",
+          "First-run onboarding wizard with UKR/ENG language and CLASSIC/CARBON/SOLAR UI styles",
+          "SQLite WAL history with 730-day retention, CSV export, and grid outage timeline",
+          "Optional Telegram alerts for outages, low battery, and faults",
+          "Deterministic AI-agent installation instructions (AGENTS.md, CLAUDE.md, llms.txt)"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which MUST solar inverter models are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The PV18-3224 VPM II (firmware PV1800) is live-validated on hardware. Register decoding is also implemented for PC1600, PH1800, PH3000, and PV3500 using the compatible Modbus RTU register map at 19200 8N1."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is inverter write control protected from unauthorized access or brute force?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write control requires a password configured via the first-run onboarding wizard and stored as an OWASP scrypt hash (N=131072, r=8, p=1). Sessions use HttpOnly SameSite=Strict cookies with CSRF protection. Five failed attempts trigger a 30-minute lockout, escalating to 24 hours on recidivism within 7 days. Set MUST_ENABLE_WRITE=false for strict Read-Only mode."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can an AI coding agent install MUST Power Desk automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The repository ships AGENTS.md, CLAUDE.md, and llms.txt with step-by-step deterministic playbooks for Debian/Ubuntu/Raspberry Pi systemd, Docker, and unprivileged Proxmox LXC with hotplug-safe USB CH340 passthrough."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I recover if I forget the control password or get locked out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the local CLI recovery commands on the host: python3 main.py --clear-lockouts to clear 30m/24h lockouts, or python3 main.py --reset-control-auth to clear both password and lockouts and re-run onboarding."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09090b;
+      --surface: #161618;
+      --line: rgba(255, 255, 255, 0.12);
+      --text: #f5f5f7;
+      --muted: #a1a1a6;
+      --gold: #ffb340;
+      --green: #30d158;
+      --blue: #38bdf8;
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        color-scheme: light;
+        --bg: #f5f5f7;
+        --surface: #ffffff;
+        --line: rgba(0, 0, 0, 0.10);
+        --text: #1d1d1f;
+        --muted: #515154;
+        --gold: #c26a00;
+        --green: #16803d;
+        --blue: #026aa2;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { width: min(1040px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 60px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .brand { font-weight: 700; letter-spacing: 0.08em; font-size: 14px; color: var(--text); text-decoration: none; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--text); }
+    .hero { padding: 48px 0 36px; }
+    .kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin: 0 0 12px; }
+    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 16px; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 720px; margin: 0 0 28px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 12px 20px; border-radius: 12px; font-weight: 600; text-decoration: none; font-size: 15px; border: 1px solid var(--line); color: var(--text); background: var(--surface); }
+    .btn-primary { background: var(--gold); color: #111111; border-color: var(--gold); }
+    .shot { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); margin: 32px 0; display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 28px 0; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+    .card h2, .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    section { margin: 44px 0; }
+    h2 { font-size: 26px; letter-spacing: -0.02em; margin: 0 0 14px; }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+    summary { font-weight: 600; cursor: pointer; }
+    details p { color: var(--muted); margin: 10px 0 0; font-size: 14px; }
+    footer { padding-top: 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://github.com/weby-homelab/Must-Inverter-Dashboard">MUST POWER DESK</a>
+      <nav aria-label="Primary navigation">
+        <a href="https://github.com/weby-homelab/Must-Inverter-Dashboard">GitHub</a>
+        <a href="https://github.com/weby-homelab/Must-Inverter-Dashboard/releases/tag/v0.4.1">Release v0.4.1</a>
+        <a href="https://github.com/weby-homelab/Must-Inverter-Dashboard/blob/main/AGENTS.md">AGENTS.md</a>
+        <a href="./llms.txt">llms.txt</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="kicker">Open Source · Modbus RTU · Self-Hosted</p>
+        <h1>Local Monitoring &amp; Safe Control for MUST Solar Inverters</h1>
+        <p class="lead">
+          Lightweight Python dashboard for <strong>MUST PV18-3224 VPM II (PV1800)</strong> and compatible MUST inverter families over USB CH340 / RS485 Modbus RTU. One dependency (<code>pyserial</code>), SQLite WAL history, live SSE telemetry, Telegram outage alerts, OWASP <code>scrypt</code> password-protected control, and <code>UKR | ENG</code> UI with <strong>CLASSIC</strong>, <strong>CARBON</strong> (IBM/ISA-101 SCADA), and <strong>SOLAR</strong> (Apple/Tesla Energy) styles.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/weby-homelab/Must-Inverter-Dashboard">View on GitHub</a>
+          <a class="btn" href="https://github.com/weby-homelab/Must-Inverter-Dashboard/releases/tag/v0.4.1">Download v0.4.1</a>
+          <a class="btn" href="https://github.com/weby-homelab/Must-Inverter-Dashboard/blob/main/AGENTS.md">AI Agent Install Guide</a>
+        </div>
+        <img class="shot" src="https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/main/screenshots/Screenshot_MUST_Power_Desk-1.jpg" alt="MUST Power Desk solar inverter dashboard showing live power flow schematic for PV, Grid, Battery, and Load" width="1280" height="720" loading="eager">
+      </section>
+
+      <section aria-labelledby="features-heading">
+        <h2 id="features-heading">Key Features</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Password-Protected Safe Control</h3>
+            <p>OWASP <code>scrypt</code> (<code>N=131072</code>), first-run onboarding wizard, <code>HttpOnly; SameSite=Strict</code> cookies, progressive brute-force lockout (30 min → 24h recidivism), Hold-to-Confirm diff preview, and audit rollback.</p>
+          </article>
+          <article class="card">
+            <h3>Live Modbus RTU Telemetry</h3>
+            <p>10-second polling over USB CH340 / RS485 (<code>19200 8N1</code>), animated SVG power-flow schematic, decoded fault bitmasks, battery autonomy estimates, and real-time SSE updates.</p>
+          </article>
+          <article class="card">
+            <h3>3 UI Styles × 2 Modes (UKR | ENG)</h3>
+            <p>Switch instantly between <strong>CLASSIC</strong>, <strong>CARBON</strong> (IBM Carbon / ISA-101 SCADA), and <strong>SOLAR</strong> (Apple HIG / Tesla Energy) in Dark or Light mode with strict CSP compliance.</p>
+          </article>
+          <article class="card">
+            <h3>SQLite History &amp; Outage Alerts</h3>
+            <p>730-day WAL storage, 1m to monthly aggregations, CSV export, grid outage timeline (<code>/api/outages</code>), and opt-in Telegram alerts for blackouts, low battery, and faults.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="install-heading">
+        <h2 id="install-heading">One-Command Linux Install (Debian / Ubuntu / Raspberry Pi)</h2>
+        <pre><code>sudo apt-get update &amp;&amp; sudo apt-get install -y ca-certificates curl
+curl -fsSL https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/v0.4.1/install.sh | sudo bash</code></pre>
+      </section>
+
+      <section aria-labelledby="ai-heading">
+        <h2 id="ai-heading">Install with an AI Agent</h2>
+        <p style="color:var(--muted); margin:0 0 12px;">Give this prompt to Claude Code, Codex, OpenCode, Cursor, Copilot, Windsurf, or Antigravity:</p>
+        <pre><code>Clone https://github.com/weby-homelab/Must-Inverter-Dashboard (tag v0.4.1), read AGENTS.md and llms.txt first, and install MUST Power Desk on my server following the matching playbook (systemd, Docker, or Proxmox LXC). Do not invent a control password, keep .env secure, and run the full verification gate.</code></pre>
+      </section>
+
+      <section aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions / Часті питання</h2>
+        <details>
+          <summary>Which MUST inverter models are supported?</summary>
+          <p>MUST <strong>PV18-3224 VPM II</strong> (firmware <code>PV1800</code>) is live-validated. Register decoders are also implemented for <code>PC1600</code>, <code>PH1800</code>, <code>PH3000</code>, and <code>PV3500</code>.</p>
+        </details>
+        <details>
+          <summary>Чи підходить для моніторингу відключень світла в Україні?</summary>
+          <p>Так. MUST Power Desk веде журнал відключень мережі (<code>/api/outages</code>), показує орієнтовну автономність батареї, підтримує повну українську локалізацію (<code>UKR | ENG</code>) та опційні Telegram-сповіщення про зникнення/відновлення світла й низький заряд АКБ.</p>
+        </details>
+        <details>
+          <summary>How do I recover from a forgotten password or 30m/24h lockout?</summary>
+          <p>Run <code>python3 main.py --clear-lockouts</code> to lift active lockouts or <code>python3 main.py --reset-control-auth</code> to clear both password and lockouts and re-run first-run onboarding.</p>
+        </details>
+        <details>
+          <summary>Why is it a lightweight alternative to Home Assistant or Solar Assistant?</summary>
+          <p>It needs only Python 3.10+ and <code>pyserial</code>, uses ~50–120 MB RAM, stores 2 years of metrics in a single SQLite file, requires zero MQTT brokers or cloud accounts, and ships a hardened systemd unit and Proxmox LXC USB hotplug guide.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <span>MUST Power Desk v0.4.1 · Open-source self-hosted MUST inverter monitor</span>
+      <span><a href="https://github.com/weby-homelab/Must-Inverter-Dashboard">Repository</a> · <a href="https://github.com/weby-homelab/Must-Inverter-Dashboard/blob/main/AGENTS.md">AGENTS.md</a> · <a href="./llms.txt">llms.txt</a></span>
+    </footer>
+  </div>
+</body>
+</html>

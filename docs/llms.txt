@@ -1,0 +1,36 @@
+# MUST Power Desk (Must-Inverter-Dashboard)
+
+> Self-hosted, local-first solar inverter monitoring and password-protected safe control dashboard for MUST inverters (live-validated on MUST PV18-3224 VPM II / PV1800, decoder support for PC1600, PH1800, PV1800, PH3000, PV3500) over USB CH340 / RS485 Modbus RTU. Python 3.10+, single dependency (`pyserial>=3.5`), SQLite WAL history, SSE live updates, optional Telegram outage alerts, bilingual Ukrainian/English (`UKR | ENG`) UI, and 3 styles (`CLASSIC`, `CARBON`, `SOLAR`) × 2 modes (`DARK`, `LIGHT`).
+
+## Quick Facts
+
+- Repository: https://github.com/weby-homelab/Must-Inverter-Dashboard
+- Website / Landing Page: https://weby-homelab.github.io/Must-Inverter-Dashboard/
+- Latest release: `v0.4.1` (https://github.com/weby-homelab/Must-Inverter-Dashboard/releases/tag/v0.4.1)
+- Runtime: Python 3.10+ stdlib HTTP server, SQLite WAL, `hashlib.scrypt` (`N=131072, r=8, p=1`), `pyserial>=3.5`
+- Default bind: `127.0.0.1:8090` (Tailscale `100.x.y.z` supported; avoid public `0.0.0.0`)
+- Default control mode: `MUST_ENABLE_WRITE=true` (locked until first-run onboarding password setup; set `MUST_ENABLE_WRITE=false` for hard Read-Only)
+- Brute-force protection: 5 failures / 15m per IP (or 15 globally) → 30 min lockout (`HTTP 429` + `Retry-After`); recidivism within 7d → 24h lockout
+- Local recovery CLI: `python3 main.py --clear-lockouts`, `--reset-control-auth`, `--hash-password`
+
+## Documentation & Agent Playbooks
+
+- [AI Agent Installation & Operations Guide (AGENTS.md)](https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/main/AGENTS.md): Deterministic playbooks for systemd, Raspberry Pi, Docker, and unprivileged Proxmox LXC (CH340 hotplug udev), USB troubleshooting, security rules, and verification gate.
+- [Claude Code Instructions (CLAUDE.md)](https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/main/CLAUDE.md): Concise pointer and invariants for Claude Code.
+- [Full README (EN + UA FAQ)](https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/main/README.md): Features, Modbus register map, REST/SSE API, security model, configuration table, and FAQ.
+- [Changelog](https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/main/CHANGELOG.md): Release history (`v0.4.1`, `v0.4.0`, `v0.3.1`, `v0.3.0`, `v0.2.1`, `v0.2.0`, `v0.1.1`).
+
+## Deployment Artifacts
+
+- [One-Command Installer (install.sh)](https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/v0.4.1/install.sh): Debian / Ubuntu / Raspberry Pi OS automated installer pinned to `v0.4.1`.
+- [Environment Template (.env.example)](https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/main/.env.example): All runtime, control, auth/lockout, and Telegram alert variables.
+- [Hardened systemd Unit](https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/main/deploy/must-inverter-dashboard.service): Non-root `mustdash` user with `dialout` group and strict sandboxing.
+
+## Core Source Modules
+
+- [main.py](https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/main/main.py): Entrypoint and local recovery CLI flags.
+- [must_dashboard/auth.py](https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/main/must_dashboard/auth.py): OWASP `scrypt` password hashing, NIST SP 800-63B validation, SHA-256 session tokens, 30m/24h SQLite lockout.
+- [must_dashboard/control.py](https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/main/must_dashboard/control.py): Allowlisted Tier 1/Tier 2 Modbus `Function 06` safe writes, 24V threshold invariants, cooldown, audit rollback.
+- [must_dashboard/decode.py](https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/main/must_dashboard/decode.py): Register decoders for PC1600, PH1800, PV1800, PH3000, PV3500.
+- [must_dashboard/modbus.py](https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/main/must_dashboard/modbus.py): CRC-16 Modbus RTU transport.
+- [must_dashboard/http.py](https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/main/must_dashboard/http.py): HTTP/SSE API, `HttpOnly; SameSite=Strict` cookies, CSRF & CSP headers.
