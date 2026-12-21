@@ -1,15 +1,35 @@
-# MUST Power Desk | Solar Inverter Dashboard
+# MUST Power Desk — Self-Hosted MUST Solar Inverter Dashboard (PV1800 / PV18-3224, Modbus RTU)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Modbus](https://img.shields.io/badge/Modbus-RTU%20Safe%20Control-00A8A8?style=flat-square)
 ![Auth](https://img.shields.io/badge/Auth-scrypt%20%2B%20Lockout-7C3AED?style=flat-square)
 ![Status](https://img.shields.io/badge/status-local%20production%20service-FF6B6B?style=flat-square)
+[![Docs](https://img.shields.io/badge/Docs-GitHub%20Pages-0F62FE?style=flat-square)](https://weby-homelab.github.io/Must-Inverter-Dashboard/)
 
-MUST Power Desk is a self-hosted, local-first solar inverter monitoring and password-protected safe control dashboard for MUST inverter families that expose the supported Modbus RTU register map. It reads live PV, battery, grid, AC output, load, temperature, and accumulated-energy telemetry through a USB serial adapter, stores time-series history and configuration audit trails in SQLite, streams live updates over Server-Sent Events (SSE), and supports optional Telegram alerts. The responsive UI supports Ukrainian and English (`UKR | ENG`) as well as 3 distinct UI styles (`CLASSIC`, `CARBON`, `SOLAR`), each with Dark and Light modes.
+**MUST Power Desk** is a lightweight, self-hosted, local-first solar inverter monitoring and password-protected safe control dashboard for **MUST inverters** (`PV18-3224 VPM II` / `PV1800`, `PH1800`, `PC1600`, `PH3000`, `PV3500`) connected via **USB CH340 / RS485 Modbus RTU** on **Linux, Raspberry Pi, Docker, or Proxmox LXC**. It requires only Python 3.10+ and `pyserial>=3.5`, reads live PV, battery, grid, AC output, load, temperature, and accumulated-energy telemetry every 10 seconds, stores time-series history and configuration audit trails in SQLite WAL, streams live updates over Server-Sent Events (SSE), and sends optional Telegram outage alerts. The responsive UI supports Ukrainian and English (`UKR | ENG`) plus 3 distinct UI styles (`CLASSIC`, `CARBON` — IBM/ISA-101 SCADA, `SOLAR` — Apple HIG/Tesla Energy), each with Dark and Light modes.
 
 It is built for home energy monitoring, solar PV visibility, off-grid and backup-power diagnostics, and safe operation of MUST inverter systems. By default (`MUST_ENABLE_WRITE=true`), inverter writes remain locked until you complete the lightweight first-run onboarding wizard to set a control password (OWASP `scrypt`), and every write session is protected by progressive brute-force lockout (30 minutes after 5 failed attempts, escalating to 24 hours on recidivism within 7 days). Setting `MUST_ENABLE_WRITE=false` forces a hard server-side Read-Only mode. When unlocked, changes are restricted to an allowlisted parameter table with UI unlock timers, Before→After diff previews, Hold-to-Confirm interlocks, EEPROM no-op/cooldown protection, and read-after-write verification.
 
 The live-validated device for this release is a **MUST PV18-3224 VPM II**, identified by the firmware as **PV1800**.
+
+> **Українською:** **MUST Power Desk** — легка self-hosted веб-панель для локального моніторингу та захищеного паролем керування сонячними інверторами **MUST PV18-3224 VPM II (`PV1800`)**, `PH1800`, `PC1600`, `PH3000`, `PV3500` через USB CH340 / RS485 (Modbus RTU) на Linux, Raspberry Pi, Docker та Proxmox LXC. Включає графіки в реальному часі (SSE), журнал відключень світла (`/api/outages`), опційні **Telegram-сповіщення** про зникнення/відновлення мережі й низьку напругу АКБ, онбордінг при першому запуску, OWASP `scrypt`-пароль із блокуванням брутфорсингу (30 хв → 24 год при рецидиві) та 3 стилі інтерфейсу (`CLASSIC`, `CARBON`, `SOLAR`) у темному/світлому режимах.
+
+## Table of Contents
+
+- [Dashboard Screenshots](#dashboard-screenshots)
+- [Highlights](#highlights)
+- [Architecture](#architecture)
+- [Supported Inverter Models](#supported-inverter-models)
+- [Quick Start & AI-Agent Installation](#quick-start)
+- [Configuration](#configuration)
+- [Modbus Register Map](#modbus-register-map)
+- [History Resolutions](#history-resolutions)
+- [API](#api)
+- [systemd Deployment & Tailscale](#systemd-deployment)
+- [Security Model](#security-model)
+- [Frequently Asked Questions (FAQ)](#frequently-asked-questions--часті-питання)
+- [Development and Verification](#development-and-verification)
+- [Changelog](#changelog)
 
 ## Dashboard Screenshots
 
@@ -153,6 +173,14 @@ sudo apt-get update && sudo apt-get install -y ca-certificates curl && curl -fsS
 ```
 
 The installer places the application in `/opt/must-inverter-dashboard`, creates the `mustdash` account with serial access through `dialout`, and starts `must-inverter-dashboard.service`. If a `/dev/serial/by-id/` adapter is present, its first device is selected automatically; otherwise edit `/opt/must-inverter-dashboard/.env` before starting the service. The installer is intended for a clean or previously installer-managed directory and refuses to overwrite a checkout with local changes.
+
+### Install with an AI Agent (Claude Code, Codex, OpenCode, Cursor, Copilot, Antigravity)
+
+This repository ships machine-readable installation and safety playbooks in [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), and [`llms.txt`](llms.txt) (covering systemd, Raspberry Pi, hardened Docker, and unprivileged Proxmox LXC USB CH340 passthrough). Paste this prompt into your AI agent:
+
+```text
+Clone https://github.com/weby-homelab/Must-Inverter-Dashboard (tag v0.4.1), read AGENTS.md and llms.txt first, and install MUST Power Desk on my host following the matching playbook (systemd, Docker, or Proxmox LXC). Do not invent a control password, never send live Modbus Function 06 writes, keep .env chmod 0600/0640, and run the full verification gate.
+```
 
 ## Configuration
 
@@ -332,6 +360,32 @@ The environment file must be readable by the service account. The unit loads ove
 - Responses include CSP (`style-src 'self'`), frame, MIME-sniffing, referrer, permissions, and cross-origin policy headers.
 - `.env`, SQLite databases, logs, and Python caches are excluded by `.gitignore`.
 - Keep credentials outside the repository and never place tokens in README, source, issues, or release notes.
+
+## Frequently Asked Questions / Часті питання
+
+### Which MUST solar inverter models work with MUST Power Desk?
+The **MUST PV18-3224 VPM II** (firmware `PV1800`, 24V, `19200 8N1`, slave ID `4`) is live-validated on hardware. Register decoders are also implemented for `PC1600`, `PH1800`, `PH3000`, and `PV3500` using the same Modbus RTU register map.
+
+### How do I fix USB CH340 (`1a86:7523`) disappearing on Ubuntu or Raspberry Pi?
+On Ubuntu, the `brltty` braille daemon sometimes grabs CH340 USB-serial adapters. Check with `sudo journalctl -k | grep -i brltty` and remove `brltty` if unused. Always prefer `/dev/serial/by-id/...` over `/dev/ttyUSB0`, and ensure the service user belongs to the `dialout` group.
+
+### Can I run this in Docker or an unprivileged Proxmox LXC?
+Yes. See [`AGENTS.md`](AGENTS.md) Playbook 3 for a hardened non-root `Dockerfile`, `docker-compose.yml` (`read_only: true`, `cap_drop: [ALL]`, `device_cgroup_rules: ["c 188:* rmw"]`, `memory: 256M+` for OWASP `scrypt`), and a hotplug-safe Proxmox LXC udev + bind-mount pattern for CH340 adapters (safer than static `dev0:`).
+
+### How do I recover from a forgotten control password or a 30-minute / 24-hour lockout?
+Use the local CLI recovery flags directly on the host (never exposed over HTTP):
+- `python3 main.py --clear-lockouts` — lifts all active 30m/24h brute-force lockouts from SQLite.
+- `python3 main.py --reset-control-auth` — clears both password hash and lockouts so first-run onboarding runs again.
+- `python3 main.py --hash-password` — generates a `MUST_CONTROL_PASSWORD_HASH=scrypt$...` string for declarative `.env` provisioning.
+
+### Is remote access over Tailscale supported?
+Yes. Bind `MUST_DASH_HOST` to the host's Tailscale IPv4 address (`100.x.y.z`) instead of `0.0.0.0`, keeping the dashboard private to your tailnet without opening firewall ports to the Internet.
+
+### How does it compare to Home Assistant or Solar Assistant?
+MUST Power Desk requires only Python 3.10+ and `pyserial`, uses zero MQTT brokers or cloud accounts, keeps 2 years of metrics in one SQLite WAL file, and stays lightweight enough for small homelab LXC containers or Raspberry Pi boards.
+
+### Чи підтримує панель українську мову та сповіщення про відключення світла?
+Так. Інтерфейс повністю локалізований (`UKR | ENG`), відстежує історію та тривалість відключень електроенергії (`/api/outages`), оцінює автономність батареї та підтримує опційні Telegram-сповіщення (`MUST_TELEGRAM_ENABLED=true`) про зникнення/відновлення світла, низьку напругу АКБ і критичні помилки інвертора.
 
 ## Development and Verification
 

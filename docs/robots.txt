@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://weby-homelab.github.io/Must-Inverter-Dashboard/sitemap.xml
