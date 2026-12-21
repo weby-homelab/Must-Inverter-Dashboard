@@ -142,6 +142,17 @@ class ControlTests(unittest.TestCase):
             with self.assertRaises(ControlError):
                 ctrl.preview({"normal_voltage_point_v": 25.0, "start_sell_voltage_point_v": 24.5})
 
+    def test_grid_protect_standard_accepts_all_protocol_values(self):
+        with tempfile.TemporaryDirectory() as directory:
+            storage = Storage(Path(directory) / "ctrl.sqlite3")
+            ctrl = make_control(storage, MockPoller())
+            for valid_code in (0, 1, 2, 3):
+                preview = ctrl.preview({"grid_protect_standard": valid_code})
+                self.assertEqual(preview["items"][0]["target_value"], valid_code)
+            for invalid_code in (4, -1):
+                with self.assertRaises(ControlError):
+                    ctrl.preview({"grid_protect_standard": invalid_code})
+
     def test_bitmask_rmw_and_rollback(self):
         with tempfile.TemporaryDirectory() as directory:
             storage = Storage(Path(directory) / "ctrl.sqlite3")
