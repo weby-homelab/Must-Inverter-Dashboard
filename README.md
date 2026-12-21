@@ -5,7 +5,7 @@
 ![Auth](https://img.shields.io/badge/Auth-scrypt%20%2B%20Lockout-7C3AED?style=flat-square)
 ![Status](https://img.shields.io/badge/status-local%20production%20service-FF6B6B?style=flat-square)
 
-MUST Power Desk is a self-hosted, local-first solar inverter monitoring and password-protected safe control dashboard for MUST inverter families that expose the supported Modbus RTU register map. It reads live PV, battery, grid, AC output, load, temperature, and accumulated-energy telemetry through a USB serial adapter, stores time-series history and configuration audit trails in SQLite, streams live updates over Server-Sent Events (SSE), and supports optional Telegram alerts. The responsive UI supports Ukrainian and English (`UKR | ENG`) as well as 3 distinct UI styles (`CLASSIC`, `PRISM`, `STUDIO`), each with Dark and Light modes.
+MUST Power Desk is a self-hosted, local-first solar inverter monitoring and password-protected safe control dashboard for MUST inverter families that expose the supported Modbus RTU register map. It reads live PV, battery, grid, AC output, load, temperature, and accumulated-energy telemetry through a USB serial adapter, stores time-series history and configuration audit trails in SQLite, streams live updates over Server-Sent Events (SSE), and supports optional Telegram alerts. The responsive UI supports Ukrainian and English (`UKR | ENG`) as well as 3 distinct UI styles (`CLASSIC`, `CARBON`, `SOLAR`), each with Dark and Light modes.
 
 It is built for home energy monitoring, solar PV visibility, off-grid and backup-power diagnostics, and safe operation of MUST inverter systems. By default (`MUST_ENABLE_WRITE=true`), inverter writes remain locked until you complete the lightweight first-run onboarding wizard to set a control password (OWASP `scrypt`), and every write session is protected by progressive brute-force lockout (30 minutes after 5 failed attempts, escalating to 24 hours on recidivism within 7 days). Setting `MUST_ENABLE_WRITE=false` forces a hard server-side Read-Only mode. When unlocked, changes are restricted to an allowlisted parameter table with UI unlock timers, Before→After diff previews, Hold-to-Confirm interlocks, EEPROM no-op/cooldown protection, and read-after-write verification.
 
@@ -53,7 +53,7 @@ The gallery shows the live-validated MUST PV18-3224 VPM II / PV1800 dashboard UI
 ## Highlights
 
 - Modbus RTU polling (`Function 03`) with password-protected allowlisted safe write control (`Function 06`, locked until password setup & unlock; set `MUST_ENABLE_WRITE=false` for hard Read-Only mode).
-- Lightweight first-run onboarding wizard: quick language (`UKR | ENG`) and style/mode selection (`CLASSIC`, `PRISM`, `STUDIO` × `DARK`/`LIGHT`), plus atomic one-time password creation with optional `MUST_SETUP_TOKEN`.
+- Lightweight first-run onboarding wizard: quick language (`UKR | ENG`) and style/mode selection (`CLASSIC`, `CARBON`, `SOLAR` × `DARK`/`LIGHT`), plus atomic one-time password creation with optional `MUST_SETUP_TOKEN`.
 - OWASP `scrypt` password storage (`N=131072, r=8, p=1`), NIST SP 800-63B passphrase-friendly validation, and SQLite-persisted progressive brute-force lockout (**30 min** after 5 failures / 15 min per IP or 15 globally, **24 h** on recidivism within 7 days).
 - Multi-layered control safety: `HttpOnly; SameSite=Strict` session cookie, UI unlock timer, Before→After diff preview, Hold-to-Confirm interlock, Tier 1/Tier 2 guardrails (24V voltage invariants), EEPROM no-op/cooldown/hourly-budget protection, read-after-write verification, SQLite audit log, and one-click rollback.
 - Animated SVG power-flow schematic, human-readable `UKR | ENG` decoding of modes and error/warning bitmasks, battery autonomy estimate, and grid outage timeline (`/api/outages`).
@@ -62,7 +62,7 @@ The gallery shows the live-validated MUST PV18-3224 VPM II / PV1800 dashboard UI
 - Operational power-flow, battery-voltage, and temperature charts with a six-hour live browser buffer and touch/pointer tooltips.
 - Selected-range summary with estimated energy, extrema, grid availability, and data-gap visibility.
 - CSV export and a streaming `/api/events` endpoint.
-- Responsive UI with `UKR | ENG` language switching and 3 styles (`CLASSIC`, `PRISM`, `STUDIO`) × 2 modes (`DARK`, `LIGHT`).
+- Responsive UI with `UKR | ENG` language switching and 3 styles (`CLASSIC`, `CARBON` — IBM/ISA-101 SCADA, `SOLAR` — Apple HIG/Tesla Energy) × 2 modes (`DARK`, `LIGHT`).
 - Optional Telegram alerts (`MUST_TELEGRAM_ENABLED`) for grid outages/restoration, low battery voltage, critical faults, and telemetry loss.
 - SQLite WAL persistence with a 730-day default retention policy.
 - Localhost binding by default, with documented Tailscale-only deployment, and defensive HTTP/systemd security headers.
@@ -149,7 +149,7 @@ Open `http://127.0.0.1:8090` in a browser. The default `.env` keeps the service 
 On Debian or Ubuntu, this command installs the OS prerequisites, clones the pinned release, creates the isolated Python environment, installs `pyserial`, creates the non-root service account, enables systemd, runs the tests, and waits for `/healthz`:
 
 ```bash
-sudo apt-get update && sudo apt-get install -y ca-certificates curl && curl -fsSL https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/v0.4.0/install.sh | sudo bash
+sudo apt-get update && sudo apt-get install -y ca-certificates curl && curl -fsSL https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/v0.4.1/install.sh | sudo bash
 ```
 
 The installer places the application in `/opt/must-inverter-dashboard`, creates the `mustdash` account with serial access through `dialout`, and starts `must-inverter-dashboard.service`. If a `/dev/serial/by-id/` adapter is present, its first device is selected automatically; otherwise edit `/opt/must-inverter-dashboard/.env` before starting the service. The installer is intended for a clean or previously installer-managed directory and refuses to overwrite a checkout with local changes.
@@ -342,11 +342,11 @@ node --check public/app.js
 curl -fsS http://127.0.0.1:8090/healthz
 ```
 
-The test suite (37 mocked unit and HTTP tests) covers signed register decoding, decimal energy counters, enum/bitmask flag decoding, battery autonomy estimation, CRC and Modbus Function `03`/`06` handling, OWASP `scrypt` hashing and NIST password validation, atomic onboarding setup, progressive 30m/24h brute-force lockout (per-IP, global, and persistence), password change and session rotation, Tier 1/Tier 2 control validation, bitmask RMW and rollback, SQLite migration, history/summary/outage/audit queries, Telegram alert debounce/hysteresis, and HTTP CSRF (`X-Requested-With` / `Sec-Fetch-Site`), `HttpOnly` cookie sessions, `429 Retry-After`, readiness, and security headers. Browser verification should also check the live power-flow schematic, pointer/touch chart tooltips, style/mode switchers (`CLASSIC`/`PRISM`/`STUDIO` × `DARK`/`LIGHT`), first-run onboarding modal, password unlock modal with lockout countdown, and Hold-to-Confirm preview modal.
+The test suite (37 mocked unit and HTTP tests) covers signed register decoding, decimal energy counters, enum/bitmask flag decoding, battery autonomy estimation, CRC and Modbus Function `03`/`06` handling, OWASP `scrypt` hashing and NIST password validation, atomic onboarding setup, progressive 30m/24h brute-force lockout (per-IP, global, and persistence), password change and session rotation, Tier 1/Tier 2 control validation, bitmask RMW and rollback, SQLite migration, history/summary/outage/audit queries, Telegram alert debounce/hysteresis, and HTTP CSRF (`X-Requested-With` / `Sec-Fetch-Site`), `HttpOnly` cookie sessions, `429 Retry-After`, readiness, and security headers. Browser verification should also check the live power-flow schematic, pointer/touch chart tooltips, style/mode switchers (`CLASSIC`/`CARBON`/`SOLAR` × `DARK`/`LIGHT`), first-run onboarding modal, password unlock modal with lockout countdown, and Hold-to-Confirm preview modal.
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for the release history (`v0.4.0`, `v0.3.1`, `v0.3.0`, `v0.2.1`, `v0.2.0`, `v0.1.1`).
+See [CHANGELOG.md](CHANGELOG.md) for the release history (`v0.4.1`, `v0.4.0`, `v0.3.1`, `v0.3.0`, `v0.2.1`, `v0.2.0`, `v0.1.1`).
 
 ## Contributing
 
