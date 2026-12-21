@@ -3,24 +3,28 @@
 
   const translations = {
     uk: {
-      "page.title": "MUST Power Desk",
-      "page.description": "Локальний моніторинг та безпечне керування MUST PV18-3224 VPM II",
+      "page.title": "MUST Енергопанель",
+      "page.description": "Локальний моніторинг та безпечне керування PV18-3224 VPM II",
+      "brand.subtitle": "ЕНЕРГОПАНЕЛЬ",
+      "footer.version": "в. 0.4.1",
       "language.label": "Мова",
+      "language.uk": "УКР",
+      "language.en": "АНГЛ",
       "style.switcher": "Стиль інтерфейсу",
-      "style.classic": "CLASSIC",
-      "style.carbon": "CARBON",
-      "style.solar": "SOLAR",
-      "style.classic_desc": "Класичний · MUST Power Desk",
-      "style.carbon_desc": "Carbon · IBM SCADA Телеметрія",
-      "style.solar_desc": "Solar · Apple / Tesla Energy",
+      "style.classic": "КЛАСИКА",
+      "style.carbon": "КАРБОН",
+      "style.solar": "СОНЦЕ",
+      "style.classic_desc": "Класичний · Панель MUST",
+      "style.carbon_desc": "Карбон · Промислова телеметрія",
+      "style.solar_desc": "Сонце · Енергетичний стиль",
       "mode.switcher": "Колірний режим",
-      "mode.dark": "DARK",
-      "mode.light": "LIGHT",
+      "mode.dark": "ТЕМНА",
+      "mode.light": "СВІТЛА",
       "mode.dark_desc": "Темна тема",
       "mode.light_desc": "Світла тема",
       "common.refresh": "Оновити дані",
       "common.waiting": "очікування...",
-      "common.source_usb": "USB serial",
+      "common.source_usb": "Послідовний порт",
       "common.error": "Помилка",
       "common.code": "код",
       "common.none": "немає",
@@ -28,77 +32,85 @@
       "common.state": "стан",
       "common.not_available": "--",
       "hero.device": "PV18-3224 VPM II",
-      "hero.live": "LIVE TELEMETRY",
+      "hero.live": "ТЕЛЕМЕТРІЯ НАЖИВО",
       "hero.title": "Енергія",
       "hero.title2": "під контролем.",
-      "hero.description": "Локальний моніторинг та захищене керування інвертором через ваш USB Modbus-канал.",
+      "hero.description": "Локальний моніторинг та захищене керування інвертором через локальний послідовний канал.",
       "hero.last": "Останній знімок",
       "hero.source": "Джерело",
+      "hero.address": "адреса",
       "hero.mode": "Режим",
+      "schematic.aria": "Схема потоку енергії",
+      "schematic.pv": "СОНЦЕ",
+      "schematic.grid": "МЕРЕЖА",
+      "schematic.load": "СПОЖИВАННЯ",
+      "schematic.battery": "БАТАРЕЯ",
+      "schematic.inverter_fallback": "Інвертор",
       "snapshot.note": "Дані оновлюються автоматично кожні 10 секунд",
       "section.now": "01 / ЗАРАЗ",
       "section.flow": "Потік енергії",
-      "metric.pv.label": "PV input",
+      "metric.pv.label": "Сонячний вхід",
       "metric.pv.unit": "сонячна генерація",
       "metric.inverter.label": "Інвертор",
       "metric.load.label": "Навантаження",
       "metric.load.unit": "поточне навантаження",
-      "metric.grid.label": "Grid",
+      "metric.grid.label": "Мережа",
       "metric.grid.unit": "потік мережі",
       "metric.grid.outage": "Мережа відсутня",
-      "metric.grid.outage_badge": "OUTAGE",
-      "metric.battery.label": "Battery",
+      "metric.grid.outage_badge": "ВІДКЛЮЧЕННЯ",
+      "metric.battery.label": "Батарея",
       "metric.battery.unit": "напруга батареї",
-      "metric.live": "LIVE",
+      "metric.battery.track_title": "Оцінка за напругою в робочому діапазоні, не точний заряд батареї",
+      "metric.live": "НАЖИВО",
       "metric.group_power": "Потік потужності",
       "metric.group_voltage": "Напруга",
       "metric.group_current": "Струм / частота",
       "metric.group_temperature": "Температура",
-      "metric.option_load_power": "Навантаження, W",
-      "metric.option_pv_power": "PV генерація, W",
-      "metric.option_inverter_power": "Потужність інвертора, W",
-      "metric.option_grid_power": "Потік мережі, W",
-      "metric.option_battery_power": "Потужність батареї, W",
+      "metric.option_load_power": "Навантаження, Вт",
+      "metric.option_pv_power": "Сонячна генерація, Вт",
+      "metric.option_inverter_power": "Потужність інвертора, Вт",
+      "metric.option_grid_power": "Потік мережі, Вт",
+      "metric.option_battery_power": "Потужність батареї, Вт",
       "metric.option_load_percent": "Навантаження, %",
-      "metric.option_battery_voltage": "Батарея, V",
-      "metric.option_pv_voltage": "PV voltage, V",
-      "metric.option_inverter_voltage": "AC output, V",
-      "metric.option_grid_voltage": "Grid, V",
-      "metric.option_bus_voltage": "DC bus, V",
-      "metric.option_pv_current": "PV current, A",
-      "metric.option_inverter_current": "AC output current, A",
-      "metric.option_grid_current": "Grid current, A",
-      "metric.option_load_current": "Load current, A",
-      "metric.option_inverter_frequency": "Inverter frequency, Hz",
-      "metric.option_grid_frequency": "Grid frequency, Hz",
-      "metric.option_ac_temp": "AC radiator, °C",
-      "metric.option_transformer_temp": "Transformer, °C",
-      "metric.option_dc_temp": "DC radiator, °C",
+      "metric.option_battery_voltage": "Батарея, В",
+      "metric.option_pv_voltage": "Напруга сонця, В",
+      "metric.option_inverter_voltage": "Вихід змін. струму, В",
+      "metric.option_grid_voltage": "Мережа, В",
+      "metric.option_bus_voltage": "Шина пост. струму, В",
+      "metric.option_pv_current": "Струм сонця, А",
+      "metric.option_inverter_current": "Вихідний струм, А",
+      "metric.option_grid_current": "Струм мережі, А",
+      "metric.option_load_current": "Струм навантаження, А",
+      "metric.option_inverter_frequency": "Частота інвертора, Гц",
+      "metric.option_grid_frequency": "Частота мережі, Гц",
+      "metric.option_ac_temp": "Радіатор змін. струму, °C",
+      "metric.option_transformer_temp": "Трансформатор, °C",
+      "metric.option_dc_temp": "Радіатор пост. струму, °C",
       "operations.kicker": "02 / ОПЕРАТИВНО",
       "operations.title": "Оперативні графіки",
-      "operations.note": "Вибраний період · live-дані кожні 10 секунд",
+      "operations.note": "Вибраний період · дані наживо кожні 10 секунд",
       "operations.aria_label": "Оперативні графіки моніторингу",
-      "operations.live": "LIVE · 10 S",
-      "operations.power.kicker": "POWER FLOW",
+      "operations.live": "НАЖИВО · 10 С",
+      "operations.power.kicker": "ПОТІК ПОТУЖНОСТІ",
       "operations.power.title": "Потік потужності",
       "operations.power.aria_label": "Графік потоку потужності",
-      "operations.battery.kicker": "BATTERY",
+      "operations.battery.kicker": "БАТАРЕЯ",
       "operations.battery.title": "Напруга батареї",
       "operations.battery.aria_label": "Графік напруги батареї",
       "operations.battery.caption": "Порогові значення з конфігурації",
-      "operations.battery.low": "MIN",
-      "operations.battery.high": "MAX",
-      "operations.thermal.kicker": "THERMAL",
+      "operations.battery.low": "МІН",
+      "operations.battery.high": "МАКС",
+      "operations.thermal.kicker": "ТЕМПЕРАТУРА",
       "operations.thermal.title": "Температури",
       "operations.thermal.aria_label": "Графік температур",
-      "operations.legend.pv": "PV",
+      "operations.legend.pv": "Сонце",
       "operations.legend.load": "Навантаження",
       "operations.legend.inverter": "Інвертор",
-      "operations.legend.grid": "Grid",
-      "operations.legend.battery": "Battery",
-      "operations.legend.ac": "AC radiator",
-      "operations.legend.transformer": "Transformer",
-      "operations.legend.dc": "DC radiator",
+      "operations.legend.grid": "Мережа",
+      "operations.legend.battery": "Батарея",
+      "operations.legend.ac": "Радіатор змін. струму",
+      "operations.legend.transformer": "Трансформатор",
+      "operations.legend.dc": "Радіатор пост. струму",
       "history.kicker": "03 / ІСТОРІЯ",
       "history.title": "Поведінка системи",
       "history.range_aria": "Період історії",
@@ -118,13 +130,13 @@
       "period.day": "День",
       "period.week": "Тиждень",
       "period.month": "Місяць",
-      "period.raw": "Raw samples",
-      "history.export": "CSV export",
-      "history.empty": "Історія з'явиться після перших збережених samples",
+      "period.raw": "Сирі виміри",
+      "history.export": "Експорт таблиці",
+      "history.empty": "Історія з'явиться після перших збережених записів",
       "history.no_data": "Немає збережених даних",
       "history.points_one": "точка",
       "history.points_many": "точок",
-      "history.shown_limit": "показано ліміт raw points",
+      "history.shown_limit": "показано ліміт сирих точок",
       "history.summary_kicker": "ПІДСУМОК ПЕРІОДУ",
       "history.load_energy": "Спожито (оцінка)",
       "history.grid_import": "Мережа (оцінка)",
@@ -136,7 +148,7 @@
       "history.samples": "записів",
       "history.gaps": "розривів",
       "history.longest_gap": "найдовший",
-      "history.no_pv": "PV-сигнал відсутній у вибраному періоді",
+      "history.no_pv": "Сонячний сигнал відсутній у вибраному періоді",
       "history.grid_unavailable": "Мережа недоступна у",
       "history.intervals": "інтервалах",
       "history.energy_estimate": "Енергія оцінена за потужністю; довгі розриви виключені.",
@@ -144,9 +156,9 @@
       "status.title": "Система",
       "status.model": "Модель",
       "status.nominal": "Номінал",
-      "status.serial": "Serial number",
-      "status.firmware": "Firmware",
-      "status.poll": "Останній poll",
+      "status.serial": "Серійний номер",
+      "status.firmware": "Прошивка",
+      "status.poll": "Останнє опитування",
       "system.waiting": "Очікування",
       "system.connecting": "Підключення до інвертора",
       "system.connected": "Підключено",
@@ -158,108 +170,128 @@
       "system.offline": "Немає зв'язку",
       "system.offline_detail": "Очікування відповіді від порту",
       "system.starting": "Запуск сервісу",
-      "system.starting_detail": "Перший poll ще не завершено",
+      "system.starting_detail": "Перше опитування ще не завершено",
       "system.stale": "Дані застаріли",
-      "system.stale_detail": "Останній sample надто старий",
+      "system.stale_detail": "Останній запис надто старий",
+      "system.sse_lost": "Втрачено з'єднання потоку подій",
       "health.active": "Канал активний",
-      "health.stale_age": "Останній sample",
-      "outages.kicker": "04B / МЕРЕЖА",
+      "health.stale_age": "Останній запис",
+      "outages.kicker": "04Б / МЕРЕЖА",
       "outages.title": "Відключення",
+      "outages.range_aria": "Період відключень",
+      "outages.range_24h": "24 год",
+      "outages.range_7d": "7 дн",
+      "outages.range_30d": "30 дн",
       "outages.count": "Подій",
       "outages.duration": "Без світла",
       "outages.autonomy": "Автономність",
       "outages.none": "Відключень мережі за період не зафіксовано",
       "outages.ongoing": "Триває зараз",
-      "outages.min_batt": "мін АКБ",
+      "outages.min_batt": "мін. АКБ",
       "outages.peak": "пік",
       "outages.est_prefix": "оцінка",
-      "telemetry.kicker": "05 / TELEMETRY",
+      "telemetry.kicker": "05 / ТЕЛЕМЕТРІЯ",
       "telemetry.title": "Деталі сигналу",
-      "telemetry.ac": "AC output",
-      "telemetry.dc": "DC / bus",
+      "telemetry.glyph_ac": "~",
+      "telemetry.glyph_dc": "⎓",
+      "telemetry.ac": "Вихід змінного струму",
+      "telemetry.dc": "Шина постійного струму",
       "telemetry.temperatures": "Температури",
       "telemetry.accumulated": "Накопичене навантаження",
       "telemetry.current": "Струм",
       "telemetry.frequency": "Частота",
-      "telemetry.reactive": "Reactive",
-      "telemetry.battery_current": "Battery current",
-      "telemetry.pv_voltage": "PV voltage",
-      "telemetry.pv_current": "PV current",
-      "telemetry.ac_radiator": "AC radiator",
-      "telemetry.dc_radiator": "DC radiator",
-      "telemetry.transformer": "Transformer",
-      "telemetry.charger_radiator": "Charger radiator",
+      "telemetry.reactive": "Реактивна",
+      "telemetry.battery_current": "Струм батареї",
+      "telemetry.pv_voltage": "Напруга сонця",
+      "telemetry.pv_current": "Струм сонця",
+      "telemetry.ac_radiator": "Радіатор змін. струму",
+      "telemetry.dc_radiator": "Радіатор пост. струму",
+      "telemetry.transformer": "Трансформатор",
+      "telemetry.charger_radiator": "Радіатор зарядного",
       "telemetry.charged": "Заряд батареї",
       "telemetry.discharged": "Розряд батареї",
       "telemetry.uptime": "Час роботи зарядного (д:г:хв)",
-      "config.kicker": "06 / CONFIG & CONTROL",
+      "config.kicker": "06 / НАЛАШТУВАННЯ ТА КЕРУВАННЯ",
       "config.title": "Параметри та керування",
-      "config.readonly": "READ ONLY",
+      "config.readonly": "ЛИШЕ ЧИТАННЯ",
       "config.setup_required": "ПОТРІБЕН ПАРОЛЬ",
       "config.locked": "ЗАБЛОКОВАНО",
       "config.locked_out": "БЛОК ВХОДУ",
       "config.unlocked": "РОЗБЛОКОВАНО",
       "config.charger": "Зарядний контур",
       "config.inverter": "Інверторний контур",
-      "config.charger_work": "Charger",
-      "config.absorb_voltage": "Absorb voltage",
-      "config.float_voltage": "Float voltage",
-      "config.battery_low": "Battery low",
-      "config.battery_high": "Battery high",
-      "config.max_current": "Max current",
-      "config.capacity": "Battery capacity",
+      "config.charger_work": "Зарядний пристрій",
+      "config.absorb_voltage": "Напруга насичення",
+      "config.float_voltage": "Напруга підтримки",
+      "config.battery_low": "Нижня межа батареї",
+      "config.battery_high": "Верхня межа батареї",
+      "config.max_current": "Макс. струм зарядки",
+      "config.capacity": "Ємність батареї",
       "config.battery_type": "Тип батареї",
-      "config.equalization": "Equalization",
-      "config.offgrid": "Off-grid",
-      "config.output": "Output",
-      "config.frequency": "Frequency",
-      "config.search_mode": "Search mode",
+      "config.equalization": "Вирівнювання",
+      "config.offgrid": "Автономний режим",
+      "config.output": "Вихідна напруга",
+      "config.frequency": "Частота",
+      "config.search_mode": "Режим пошуку",
       "config.energy_mode": "Режим роботи",
-      "config.grid_standard": "Діапазон входу AC",
-      "config.max_discharge": "Max discharge",
+      "config.grid_standard": "Діапазон входу мережі",
+      "config.max_discharge": "Макс. струм розряду",
       "config.grid_charge": "Струм зарядки від мережі",
       "config.max_combine_current": "Макс. сумарний струм",
       "config.source_priority": "Пріоритет зарядки",
+      "opt.energy.1": "1 · Сонце–АКБ–Мережа",
+      "opt.energy.2": "2 · Сонце–Мережа–АКБ",
+      "opt.energy.3": "3 · Пріоритет мережі",
+      "opt.energy.4": "4 · Лише сонце",
+      "opt.priority.0": "0 · Спочатку сонце",
+      "opt.priority.2": "2 · Сонце + мережа",
+      "opt.priority.3": "3 · Лише сонце",
+      "opt.grid.0": "0 · Стандарт (184–253 В)",
+      "opt.grid.1": "1 · ДБЖ (170–280 В)",
+      "opt.grid.2": "2 · Побутовий (90–280 В)",
+      "opt.grid.3": "3 · Генератор",
       "control.setup": "Налаштувати пароль",
       "control.unlock": "Розблокувати",
       "control.lock": "Заблокувати",
       "control.change_password": "Змінити пароль",
       "control.presets": "Швидкі пресети",
-      "control.tier1_title": "Tier 1 · Оперативні налаштування",
+      "control.tier1_title": "Рівень 1 · Оперативні налаштування",
       "control.preview_tier1": "Перевірити зміни",
-      "control.tier2_title": "Tier 2 · Пороги напруг батареї 24V (підвищений ризик)",
-      "control.tier2_hint": "Інваріант 24V: відсічка < перехід на мережу < повернення на батарею <= float <= bulk <= high limit.",
+      "control.tier2_title": "Рівень 2 · Пороги напруг батареї 24 В (підвищений ризик)",
+      "control.tier2_hint": "Правило для 24 В: відсічка < перехід на мережу < повернення на батарею ≤ підтримка ≤ насичення ≤ верхня межа.",
       "control.cutoff_v": "Відсічка розряду (20127)",
       "control.back_to_grid_v": "Перехід на мережу (20118)",
       "control.back_to_batt_v": "Повернення на АКБ (20119)",
-      "control.float_v": "Float напруга (10103)",
-      "control.bulk_v": "Bulk / Absorb (10104)",
-      "control.preview_tier2": "Перевірити пороги (Tier 2)",
+      "control.float_v": "Напруга підтримки (10103)",
+      "control.bulk_v": "Напруга насичення (10104)",
+      "control.preview_tier2": "Перевірити пороги (Рівень 2)",
       "control.audit_title": "Журнал змін конфігурації",
       "control.audit_empty": "Зміни конфігурації ще не виконувались",
-      "control.rollback": "Відкатити",
-      "control.banner_readonly": "Сервер у режимі Read-Only (MUST_ENABLE_WRITE=false). Керування заблоковано на рівні конфігурації.",
+      "control.rollback": "Відкотити",
+      "control.banner_readonly": "Сервер у режимі лише читання. Керування вимкнено на рівні конфігурації.",
       "control.banner_setup": "Перший запуск: задайте пароль для захисту керування інвертором. Моніторинг доступний без пароля.",
       "control.banner_interlock": "Керування тимчасово заблоковано: телеметрія недоступна або застаріла.",
       "control.banner_locked": "Запис захищений паролем. Натисніть «Розблокувати» для безпечного редагування (автоблокування через {min} хв).",
       "control.banner_lockout": "Вхід тимчасово заблоковано через невдалі спроби. Повторна спроба через {time}.",
       "control.banner_lockout_recidivism": "Виявлено рецидив підбору пароля — керування заблоковано на 24 год. Залишилось: {time}.",
-      "control.banner_unlocked": "Режим редагування активний. Усі зміни проходять передперегляд та Hold-to-Confirm.",
-      "control.no_changes": "Значення не змінилися — запис в EEPROM не потрібен.",
+      "control.banner_unlocked": "Режим редагування активний. Усі зміни проходять передперегляд та підтвердження утриманням.",
+      "control.no_changes": "Значення не змінилися — запис у пам'ять інвертора не потрібен.",
       "control.budget": "Ліміт записів",
+      "control.per_hour": "за год",
+      "control.reg_short": "рег.",
       "onboarding.kicker": "ПЕРШИЙ ЗАПУСК",
-      "onboarding.title": "Ласкаво просимо до MUST Power Desk",
+      "onboarding.title": "Ласкаво просимо до енергопанелі MUST",
       "onboarding.step1": "1 · Вигляд",
       "onboarding.step2": "2 · Пароль",
       "onboarding.intro": "Оберіть мову та стиль панелі, а потім створіть пароль захисту для керування інвертором. Моніторинг завжди залишається доступним без пароля.",
-      "onboarding.password_intro": "Встановіть пароль для керування інвертором (зберігається як захищений scrypt-хеш). Після 5 невдалих спроб вхід блокується на 30 хв, при рецидиві — на 24 год.",
-      "onboarding.setup_token": "Setup token (MUST_SETUP_TOKEN)",
+      "onboarding.password_intro": "Встановіть пароль для керування інвертором (зберігається у захищеному хешованому вигляді). Після 5 невдалих спроб вхід блокується на 30 хв, при рецидиві — на 24 год.",
+      "onboarding.setup_token": "Токен первинного налаштування",
       "onboarding.setup_token_placeholder": "Введіть токен первинного налаштування",
       "onboarding.skip": "Пропустити (лише перегляд)",
       "onboarding.next": "Далі · Задати пароль",
       "onboarding.back": "Назад",
       "onboarding.submit": "Зберегти та увійти",
-      "auth.kicker": "CONTROL AUTHENTICATION",
+      "auth.kicker": "АВТОРИЗАЦІЯ КЕРУВАННЯ",
       "auth.unlock_title": "Розблокувати керування",
       "auth.unlock_intro": "Введіть пароль керування, щоб тимчасово дозволити безпечний запис параметрів в інвертор.",
       "auth.change_title": "Змінити пароль керування",
@@ -287,47 +319,58 @@
       "auth.error_password_too_simple": "Пароль має містити щонайменше два різні символи.",
       "auth.error_password_unchanged": "Новий пароль має відрізнятися від поточного.",
       "modal.close": "Закрити",
-      "preset.fast_charge": "Швидка зарядка (30A)",
-      "preset.gentle_charge": "Щадна зарядка (15A)",
-      "preset.ups_utility": "UPS · Мережа (UTI)",
-      "preset.solar_first": "Пріоритет сонця (SBU)",
+      "preset.fast_charge": "Швидка зарядка (30 А)",
+      "preset.gentle_charge": "Щадна зарядка (15 А)",
+      "preset.ups_utility": "ДБЖ · Пріоритет мережі",
+      "preset.solar_first": "Пріоритет сонця",
       "flag.buzz": "Звуковий зумер",
       "flag.grid_buzz": "Сигнал зникнення мережі",
-      "flag.lcd_light": "Підсвітка екрана LCD",
+      "flag.lcd_light": "Підсвітка дисплея",
       "flag.overload_restart": "Автоперезапуск (перевантаж.)",
       "flag.overtemp_restart": "Автоперезапуск (перегрів)",
       "flag.overload_bypass": "Байпас на мережу при перевантаж.",
-      "flag.auto_page": "Автопрокрутка сторінок LCD",
-      "modal.kicker": "SAFE WRITE INTERLOCK",
+      "flag.auto_page": "Автопрокрутка сторінок дисплея",
+      "modal.kicker": "ЗАХИЩЕНИЙ ЗАПИС",
       "modal.title": "Підтвердження запису в інвертор",
       "modal.param": "Параметр",
       "modal.before": "Було",
       "modal.after": "Стане",
-      "modal.tier2_check": "Я перевірив(ла) специфікацію 24V батареї та розумію ризик зміни порогів.",
+      "modal.tier2_check": "Я перевірив(ла) специфікацію 24 В батареї та розумію ризик зміни порогів.",
       "modal.cancel": "Скасувати",
       "modal.hold": "Утримуйте для запису",
       "modal.hold_progress": "Утримуйте...",
-      "modal.sending": "Запис у Modbus...",
-      "modal.warn_tier2": "Увага: зміна порогів напруги батареї (Tier 2) впливає на захист та ресурс АКБ.",
+      "modal.sending": "Запис в інвертор...",
+      "modal.warn_tier2": "Увага: зміна порогів напруги батареї (Рівень 2) впливає на захист та ресурс АКБ.",
       "modal.warn_mode": "Зміна режиму роботи може перемкнути джерело живлення навантаження.",
-      "diagnostics.kicker": "07 / DIAGNOSTICS",
+      "diagnostics.kicker": "07 / ДІАГНОСТИКА",
       "diagnostics.title": "Діагностика",
-      "diagnostics.nominal": "NOMINAL",
-      "diagnostics.channel": "Serial channel",
-      "diagnostics.latency": "Response latency",
+      "diagnostics.nominal": "НОРМА",
+      "diagnostics.status_degraded": "ДЕГРАДАЦІЯ",
+      "diagnostics.status_offline": "НЕМАЄ ЗВ'ЯЗКУ",
+      "diagnostics.status_starting": "ЗАПУСК",
+      "diagnostics.status_stale": "ЗАСТАРІЛО",
+      "diagnostics.channel": "Послідовний канал",
+      "diagnostics.latency": "Затримка відповіді",
       "diagnostics.charger_error": "Помилки зарядного",
       "diagnostics.charger_warning": "Попередження зарядного",
-      "diagnostics.telegram": "Telegram-сповіщення",
-      "diagnostics.frames": "Frames",
-      "diagnostics.section_errors": "Section errors",
-      "diagnostics.raw": "Raw register frames",
+      "diagnostics.telegram": "Сповіщення Телеграм",
+      "diagnostics.telegram_on": "УВІМК.",
+      "diagnostics.telegram_off": "ВИМК.",
+      "diagnostics.telegram_no_token": "БЕЗ ТОКЕНА",
+      "diagnostics.frames": "Кадри",
+      "diagnostics.section_errors": "Помилки секцій",
+      "diagnostics.raw": "Сирі кадри регістрів",
       "diagnostics.expand": "розгорнути",
-      "footer": "Local service · Modbus RTU · UTC storage",
+      "footer": "Локальний сервіс · протокол обміну · архів часу",
     },
     en: {
       "page.title": "MUST Power Desk",
       "page.description": "Local monitoring and safe control for MUST PV18-3224 VPM II",
+      "brand.subtitle": "POWER DESK",
+      "footer.version": "v0.4.1",
       "language.label": "Language",
+      "language.uk": "UKR",
+      "language.en": "ENG",
       "style.switcher": "Interface style",
       "style.classic": "CLASSIC",
       "style.carbon": "CARBON",
@@ -356,7 +399,14 @@
       "hero.description": "Local inverter monitoring and write-protected control over your USB Modbus channel.",
       "hero.last": "Last snapshot",
       "hero.source": "Source",
+      "hero.address": "ID",
       "hero.mode": "Mode",
+      "schematic.aria": "Power flow schematic",
+      "schematic.pv": "PV SOLAR",
+      "schematic.grid": "GRID",
+      "schematic.load": "LOAD",
+      "schematic.battery": "BATTERY",
+      "schematic.inverter_fallback": "PV1800",
       "snapshot.note": "Data refresh automatically every 10 seconds",
       "section.now": "01 / NOW",
       "section.flow": "Energy flow",
@@ -371,6 +421,7 @@
       "metric.grid.outage_badge": "OUTAGE",
       "metric.battery.label": "Battery",
       "metric.battery.unit": "battery voltage",
+      "metric.battery.track_title": "Voltage position within operating range, not exact BMS SOC",
       "metric.live": "LIVE",
       "metric.group_power": "Power flow",
       "metric.group_voltage": "Voltage",
@@ -483,10 +534,15 @@
       "system.starting_detail": "First poll is not complete",
       "system.stale": "Data is stale",
       "system.stale_detail": "The last sample is too old",
+      "system.sse_lost": "SSE connection lost",
       "health.active": "Channel active",
       "health.stale_age": "Last sample",
       "outages.kicker": "04B / GRID",
       "outages.title": "Outages",
+      "outages.range_aria": "Outages range",
+      "outages.range_24h": "24h",
+      "outages.range_7d": "7d",
+      "outages.range_30d": "30d",
       "outages.count": "Events",
       "outages.duration": "Downtime",
       "outages.autonomy": "Autonomy",
@@ -497,6 +553,8 @@
       "outages.est_prefix": "est.",
       "telemetry.kicker": "05 / TELEMETRY",
       "telemetry.title": "Signal details",
+      "telemetry.glyph_ac": "AC",
+      "telemetry.glyph_dc": "DC",
       "telemetry.ac": "AC output",
       "telemetry.dc": "DC / bus",
       "telemetry.temperatures": "Temperatures",
@@ -542,6 +600,17 @@
       "config.grid_charge": "Grid charge current",
       "config.max_combine_current": "Max combine current",
       "config.source_priority": "Charger priority",
+      "opt.energy.1": "1 · SBU (Solar-Batt-Grid)",
+      "opt.energy.2": "2 · SUB (Solar-Grid-Batt)",
+      "opt.energy.3": "3 · UTI (Utility first)",
+      "opt.energy.4": "4 · SOL (Solar only)",
+      "opt.priority.0": "0 · CSO (Solar first)",
+      "opt.priority.2": "2 · SNU (Solar + Grid)",
+      "opt.priority.3": "3 · OSO (Solar only)",
+      "opt.grid.0": "0 · VDE4105 (184–253V)",
+      "opt.grid.1": "1 · UPS (170–280V)",
+      "opt.grid.2": "2 · APL (90–280V)",
+      "opt.grid.3": "3 · GEN (Generator)",
       "control.setup": "Set password",
       "control.unlock": "Unlock",
       "control.lock": "Lock",
@@ -569,6 +638,8 @@
       "control.banner_unlocked": "Edit session unlocked. Changes require Before→After preview and Hold-to-Confirm.",
       "control.no_changes": "No values changed — skipping EEPROM write.",
       "control.budget": "Write budget",
+      "control.per_hour": "/h",
+      "control.reg_short": "reg",
       "onboarding.kicker": "FIRST RUN",
       "onboarding.title": "Welcome to MUST Power Desk",
       "onboarding.step1": "1 · Appearance",
@@ -635,11 +706,18 @@
       "diagnostics.kicker": "07 / DIAGNOSTICS",
       "diagnostics.title": "Diagnostics",
       "diagnostics.nominal": "NOMINAL",
+      "diagnostics.status_degraded": "DEGRADED",
+      "diagnostics.status_offline": "OFFLINE",
+      "diagnostics.status_starting": "STARTING",
+      "diagnostics.status_stale": "STALE",
       "diagnostics.channel": "Serial channel",
       "diagnostics.latency": "Response latency",
       "diagnostics.charger_error": "Charger errors",
       "diagnostics.charger_warning": "Charger warnings",
       "diagnostics.telegram": "Telegram alerts",
+      "diagnostics.telegram_on": "ON",
+      "diagnostics.telegram_off": "OFF",
+      "diagnostics.telegram_no_token": "NO TOKEN",
       "diagnostics.frames": "Frames",
       "diagnostics.section_errors": "Section errors",
       "diagnostics.raw": "Raw register frames",
@@ -650,8 +728,8 @@
 
   const flagLabels = {
     uk: {
-      pv_voltage_low: "Низька напруга PV (немає сонця)",
-      pv_voltage_high: "Зависока напруга PV",
+      pv_voltage_low: "Низька напруга сонця (немає генерації)",
+      pv_voltage_high: "Зависока напруга сонця",
       hardware_protection: "Апаратний захист зарядного",
       over_current: "Перевищення струму",
       current_sensor_error: "Помилка датчика струму",
@@ -665,8 +743,8 @@
       output_short: "Коротке замикання виходу",
       inverter_voltage_high: "Висока вихідна напруга інвертора",
       overload_timeout: "Перевантаження (таймаут)",
-      bus_voltage_high: "Висока напруга шини DC",
-      bus_soft_start_fail: "Збій плавного старту шини DC",
+      bus_voltage_high: "Висока напруга шини пост. струму",
+      bus_soft_start_fail: "Збій плавного старту шини пост. струму",
       main_relay_fail: "Несправність головного реле",
       inverter_output_voltage_sensor_error: "Помилка датчика вихідної напруги",
       grid_voltage_sensor_error: "Помилка датчика напруги мережі",
@@ -683,9 +761,9 @@
       grid_under_frequency: "Низька частота мережі",
       grid_over_frequency: "Висока частота мережі",
       inverter_over_current: "Захист від перевантаження струмом інвертора",
-      bus_voltage_low: "Низька напруга шини DC",
+      bus_voltage_low: "Низька напруга шини пост. струму",
       inverter_soft_start_fail: "Збій плавного старту інвертора",
-      dc_offset_high: "Висока DC-складова на виході AC",
+      dc_offset_high: "Висока постійна складова на виході",
       battery_open: "АКБ відключена (обрив)",
       control_current_sensor_error: "Помилка датчика струму керування",
       inverter_voltage_low: "Низька вихідна напруга інвертора",
@@ -696,7 +774,7 @@
       overload_warning: "Попередження про перевантаження",
       output_power_derating: "Зниження вихідної потужності",
       solar_charger_stop_low_battery: "Зарядне зупинено (низька АКБ)",
-      solar_charger_stop_high_pv: "Зарядне зупинено (висока напруга PV)",
+      solar_charger_stop_high_pv: "Зарядне зупинено (висока напруга сонця)",
       solar_charger_stop_overload: "Зарядне зупинено (перевантаження)",
       solar_charger_over_temperature: "Перегрів сонячного зарядного",
       pv_charger_comm_error: "Помилка зв'язку із сонячним зарядним",
@@ -1068,6 +1146,25 @@
 
   function locale() { return state.language === "en" ? "en-GB" : "uk-UA"; }
 
+  function unitLabel(unit) {
+    if (state.language === "en" || !unit) return unit;
+    return {
+      W: "Вт",
+      kW: "кВт",
+      kWh: "кВт·год",
+      V: "В",
+      A: "А",
+      Ah: "А·год",
+      Hz: "Гц",
+      var: "вар",
+      ms: "мс",
+      s: "с",
+      raw: "од.",
+      "°C": "°C",
+      "%": "%",
+    }[unit] || unit;
+  }
+
   function number(value, decimals = 0) {
     if (!safeNumber(value)) return "--";
     return new Intl.NumberFormat(locale(), { maximumFractionDigits: decimals, minimumFractionDigits: decimals }).format(value);
@@ -1076,11 +1173,14 @@
   function power(value) {
     if (!safeNumber(value)) return "--";
     const absolute = Math.abs(value);
-    return absolute >= 1000 ? `${number(value / 1000, 2)} kW` : `${number(value, 0)} W`;
+    return absolute >= 1000
+      ? `${number(value / 1000, 2)} ${unitLabel("kW")}`
+      : `${number(value, 0)} ${unitLabel("W")}`;
   }
 
   function valueWithUnit(value, unit, decimals = 1) {
-    return safeNumber(value) ? `${number(value, decimals)} ${unit}` : `-- ${unit}`;
+    const localizedUnit = unitLabel(unit);
+    return safeNumber(value) ? `${number(value, decimals)} ${localizedUnit}` : `-- ${localizedUnit}`;
   }
 
   function timeLabel(iso) {
@@ -1185,6 +1285,38 @@
     return hrs ? `~${hrs}г ${mins}хв` : `~${mins}хв`;
   }
 
+  function diagnosticBadgeLabel(status) {
+    if (status === "online") return t("diagnostics.nominal");
+    return {
+      degraded: t("diagnostics.status_degraded"),
+      offline: t("diagnostics.status_offline"),
+      starting: t("diagnostics.status_starting"),
+      stale: t("diagnostics.status_stale"),
+    }[status] || String(status || "").toUpperCase();
+  }
+
+  function connectionStatusLabel(status) {
+    if (state.language === "en") return status || t("common.not_available");
+    return {
+      online: "активний",
+      degraded: "частковий",
+      offline: "відсутній",
+      starting: "запуск",
+      stale: "застарілий",
+    }[status] || status || t("common.not_available");
+  }
+
+  function sectionLabel(section) {
+    if (state.language === "en") return section;
+    return {
+      identity: "дані пристрою",
+      charger_status: "стан зарядного",
+      inverter_status: "стан інвертора",
+      charger_config: "налаштування зарядного",
+      inverter_config: "налаштування інвертора",
+    }[section] || section;
+  }
+
   function renderHealth(health) {
     if (!health) return;
     state.health = health;
@@ -1198,14 +1330,14 @@
     setText("connectionLabel", badge);
     setText("systemStateTitle", title);
     setText("systemStateText", detail);
-    setText("pollLatency", safeNumber(health.latency_ms) ? `${number(health.latency_ms, 0)} ms` : "--");
+    setText("pollLatency", safeNumber(health.latency_ms) ? `${number(health.latency_ms, 0)} ${unitLabel("ms")}` : "--");
     const error = health.last_error ? `${t("common.error")}: ${health.last_error}` : t("health.active");
-    const staleAge = safeNumber(health.sample_age_seconds) ? ` · ${number(health.sample_age_seconds, 0)} s` : "";
+    const staleAge = safeNumber(health.sample_age_seconds) ? ` · ${number(health.sample_age_seconds, 0)} ${unitLabel("s")}` : "";
     setText("healthMessage", status === "online" ? t("health.active") : status === "stale" ? `${t("health.stale_age")}${staleAge}` : error);
     const diagnostic = $("diagnosticBadge");
     if (diagnostic) {
       diagnostic.dataset.state = status;
-      diagnostic.textContent = status === "online" ? t("diagnostics.nominal") : status.toUpperCase();
+      diagnostic.textContent = diagnosticBadgeLabel(status);
     }
   }
 
@@ -1231,12 +1363,13 @@
     setText("flowBattWatts", power(metrics.battery_power_w));
     setText("flowBattMeta", valueWithUnit(metrics.battery_voltage_v, "V", 2));
 
-    const modeLabel = invCfg.energy_use_mode_label || "PV1800";
-    setText("flowInvMode", modeLabel);
+    const modeLabel = energyModeLabel(invCfg.energy_use_mode_code, invCfg.energy_use_mode_label);
+    const modeShort = energyModeShortLabel(invCfg.energy_use_mode_code, invCfg.energy_use_mode_label);
+    setText("flowInvMode", modeShort);
     setText("heroModeBadge", modeLabel);
     const invSub = autonomy.discharging && safeNumber(autonomy.estimated_minutes)
       ? formatMinutes(autonomy.estimated_minutes)
-      : stateLabel(snapshot.status && snapshot.status.inverter && snapshot.status.inverter.work_state_code);
+      : stateShortLabel(snapshot.status && snapshot.status.inverter && snapshot.status.inverter.work_state_code);
     setText("flowInvState", invSub);
 
     const setLineClass = (id, stateClass) => {
@@ -1272,7 +1405,7 @@
     const autonomy = snapshot.autonomy || {};
 
     setText("lastUpdated", timeLabel(snapshot.captured_at));
-    setText("sourcePort", snapshot.source ? `${snapshot.source.port} · ID ${snapshot.source.slave_id}` : t("common.source_usb"));
+    setText("sourcePort", snapshot.source ? `${snapshot.source.port} · ${t("hero.address")} ${snapshot.source.slave_id}` : t("common.source_usb"));
     setText("pvPower", power(metrics.pv_power_w));
     setText("pvVoltage", valueWithUnit(metrics.pv_voltage_v, "V", 1));
     setText("pvCurrent", valueWithUnit(metrics.pv_current_a, "A", 1));
@@ -1319,16 +1452,16 @@
     if (batteryBar) batteryBar.style.width = `${batteryVoltagePosition(metrics.battery_voltage_v, snapshot.configuration)}%`;
 
     setText("identityModel", identity.model || "PV1800");
-    setText("ratedPower", safeNumber(metrics.rated_power_w) ? `${number(metrics.rated_power_w, 0)} W` : "--");
+    setText("ratedPower", safeNumber(metrics.rated_power_w) ? `${number(metrics.rated_power_w, 0)} ${unitLabel("W")}` : "--");
     setText("identitySerial", identity.serial_number || inverter.serial_number || "--");
     setText("identityFirmware", [identity.hardware_version, identity.software_version].filter(Boolean).join(" / ") || "--");
-    setText("workState", inverter.work_state_code == null ? "--" : labelWithCode(inverter.work_state_label, inverter.work_state_code));
+    setText("workState", inverter.work_state_code == null ? "--" : labelWithCode(stateLabel(inverter.work_state_code), inverter.work_state_code));
     setText("inverterVoltage", valueWithUnit(metrics.inverter_voltage_v, "V", 1));
     setText("inverterCurrent", valueWithUnit(metrics.inverter_current_a, "A", 1));
     setText("inverterFrequency", valueWithUnit(metrics.inverter_frequency_hz, "Hz", 2));
     setText("inverterReactive", valueWithUnit(inverter.inverter_reactive_power_var, "var", 0));
     setText("busVoltage", valueWithUnit(metrics.bus_voltage_v, "V", 1));
-    setText("batteryCurrent", safeNumber(inverter.battery_current_raw) ? `${number(inverter.battery_current_raw, 0)} raw` : "-- raw");
+    setText("batteryCurrent", safeNumber(inverter.battery_current_raw) ? `${number(inverter.battery_current_raw, 0)} ${unitLabel("raw")}` : `-- ${unitLabel("raw")}`);
     setText("pvVoltageDetail", valueWithUnit(metrics.pv_voltage_v, "V", 1));
     setText("pvCurrentDetail", valueWithUnit(metrics.pv_current_a, "A", 1));
     setText("tempAc", valueWithUnit(metrics.ac_radiator_temperature_c, "°C", 0));
@@ -1353,13 +1486,78 @@
     const labels = {
       0: state.language === "en" ? "PowerOn" : "Увімкнення",
       1: state.language === "en" ? "SelfTest" : "Самотест",
-      2: state.language === "en" ? "OffGrid" : "Від АКБ (OffGrid)",
-      3: state.language === "en" ? "Grid-Tie" : "Мережевий (Grid-Tie)",
+      2: state.language === "en" ? "OffGrid" : "Від АКБ",
+      3: state.language === "en" ? "Grid-Tie" : "Мережевий",
       4: state.language === "en" ? "ByPass" : "Байпас (мережа)",
       5: state.language === "en" ? "Stop" : "Зупинено",
       6: state.language === "en" ? "Grid charging" : "Заряд від мережі",
     };
     return labels[code] || `${t("common.code")} ${code}`;
+  }
+
+  function stateShortLabel(code) {
+    if (code == null) return t("common.not_available");
+    if (state.language === "en") return stateLabel(code);
+    return {
+      0: "Старт",
+      1: "Самотест",
+      2: "Від АКБ",
+      3: "Мережа",
+      4: "Байпас",
+      5: "Зупинено",
+      6: "Заряд",
+    }[code] || `${t("common.code")} ${code}`;
+  }
+
+  function energyModeLabel(code, fallback) {
+    if (state.language === "en") return fallback || t("schematic.inverter_fallback");
+    return {
+      1: "Сонце–АКБ–Мережа",
+      2: "Сонце–Мережа–АКБ",
+      3: "Пріоритет мережі",
+      4: "Лише сонце",
+    }[code] || fallback || t("schematic.inverter_fallback");
+  }
+
+  function energyModeShortLabel(code, fallback) {
+    if (state.language === "en") return fallback || t("schematic.inverter_fallback");
+    return {
+      1: "Сонце+АКБ",
+      2: "Гібрид",
+      3: "Мережа",
+      4: "Сонце",
+    }[code] || t("schematic.inverter_fallback");
+  }
+
+  function chargerPriorityLabel(code, fallback) {
+    if (state.language === "en") return fallback;
+    return {
+      0: "Спочатку сонце",
+      2: "Сонце + мережа",
+      3: "Лише сонце",
+    }[code] || fallback;
+  }
+
+  function gridStandardLabel(code, fallback) {
+    if (state.language === "en") return fallback;
+    return {
+      0: "Стандарт (184–253 В)",
+      1: "ДБЖ (170–280 В)",
+      2: "Побутовий (90–280 В)",
+      3: "Генератор",
+    }[code] || fallback;
+  }
+
+  function batteryTypeLabel(code, fallback) {
+    if (state.language === "en") return fallback;
+    return {
+      1: "Користувацька",
+      2: "Літієва",
+      3: "Герметична",
+      4: "Абсорбована (АГМ)",
+      5: "Гелева",
+      6: "Заливна",
+    }[code] || fallback;
   }
 
   function batteryVoltagePosition(voltage, configuration) {
@@ -1371,11 +1569,13 @@
   }
 
   function energy(wh) {
-    return safeNumber(wh) ? `${number(wh / 1000, 2)} kWh` : "-- kWh";
+    const unit = unitLabel("kWh");
+    return safeNumber(wh) ? `${number(wh / 1000, 2)} ${unit}` : `-- ${unit}`;
   }
 
   function energyKwh(value) {
-    return safeNumber(value) ? `${number(value, 2)} kWh` : "-- kWh";
+    const unit = unitLabel("kWh");
+    return safeNumber(value) ? `${number(value, 2)} ${unit}` : `-- ${unit}`;
   }
 
   function countWord(count, kind) {
@@ -1407,7 +1607,7 @@
     const inverter = configuration && configuration.inverter;
     const chargerRows = [
       [t("config.charger_work"), yesNo(charger && charger.charger_work_enabled)],
-      [t("config.battery_type"), labelWithCode(charger && charger.battery_type_label, charger && charger.battery_type_code)],
+      [t("config.battery_type"), labelWithCode(batteryTypeLabel(charger && charger.battery_type_code, charger && charger.battery_type_label), charger && charger.battery_type_code)],
       [t("config.absorb_voltage"), valueWithUnit(charger && charger.absorption_voltage_v, "V", 1)],
       [t("config.float_voltage"), valueWithUnit(charger && charger.float_voltage_v, "V", 1)],
       [t("config.battery_low"), valueWithUnit(charger && charger.battery_low_voltage_v, "V", 1)],
@@ -1420,9 +1620,9 @@
       [t("config.offgrid"), yesNo(inverter && inverter.offgrid_work_enabled)],
       [t("config.output"), valueWithUnit(inverter && inverter.output_voltage_v, "V", 1)],
       [t("config.frequency"), valueWithUnit(inverter && inverter.output_frequency_hz, "Hz", 2)],
-      [t("config.energy_mode"), labelWithCode(inverter && inverter.energy_use_mode_label, inverter && inverter.energy_use_mode_code)],
-      [t("config.source_priority"), labelWithCode(inverter && inverter.charger_source_priority_label, inverter && inverter.charger_source_priority_code)],
-      [t("config.grid_standard"), labelWithCode(inverter && inverter.grid_protect_standard_label, inverter && inverter.grid_protect_standard_code)],
+      [t("config.energy_mode"), labelWithCode(energyModeLabel(inverter && inverter.energy_use_mode_code, inverter && inverter.energy_use_mode_label), inverter && inverter.energy_use_mode_code)],
+      [t("config.source_priority"), labelWithCode(chargerPriorityLabel(inverter && inverter.charger_source_priority_code, inverter && inverter.charger_source_priority_label), inverter && inverter.charger_source_priority_code)],
+      [t("config.grid_standard"), labelWithCode(gridStandardLabel(inverter && inverter.grid_protect_standard_code, inverter && inverter.grid_protect_standard_label), inverter && inverter.grid_protect_standard_code)],
       [t("config.grid_charge"), valueWithUnit(inverter && inverter.grid_max_charger_current_a, "A", 1)],
       [t("config.max_combine_current"), valueWithUnit(inverter && inverter.max_combine_charger_current_a, "A", 1)],
       [t("config.max_discharge"), valueWithUnit(inverter && inverter.max_discharger_current_a, "A", 1)],
@@ -1486,17 +1686,17 @@
       : code(charger.warning_code);
 
     const telegramStatus = alerts.enabled
-      ? (alerts.configured ? (alerts.last_error ? `${t("common.error")}: ${alerts.last_error}` : "ON") : "NO TOKEN")
-      : "OFF";
+      ? (alerts.configured ? (alerts.last_error ? `${t("common.error")}: ${alerts.last_error}` : t("diagnostics.telegram_on")) : t("diagnostics.telegram_no_token"))
+      : t("diagnostics.telegram_off");
 
     const rows = [
-      [t("diagnostics.channel"), connection.status || t("common.not_available")],
+      [t("diagnostics.channel"), connectionStatusLabel(connection.status)],
       [t("diagnostics.latency"), valueWithUnit(connection.latency_ms, "ms", 0)],
       [t("diagnostics.charger_error"), chargerErrSummary],
       [t("diagnostics.charger_warning"), chargerWarnSummary],
       [t("diagnostics.telegram"), telegramStatus],
       [t("diagnostics.frames"), `${Object.keys(raw).length} / ${Object.keys(raw).length + Object.keys(errors).length}`],
-      [t("diagnostics.section_errors"), Object.keys(errors).length ? Object.keys(errors).join(", ") : t("common.none")],
+      [t("diagnostics.section_errors"), Object.keys(errors).length ? Object.keys(errors).map(sectionLabel).join(", ") : t("common.none")],
     ];
     root.replaceChildren();
     rows.forEach(([label, value]) => {
@@ -1536,7 +1736,7 @@
       const wrapper = document.createElement("div");
       wrapper.className = "raw-section";
       const title = document.createElement("h4");
-      title.textContent = `${section} · ${registers.length} ${t("common.registers")}`;
+      title.textContent = `${sectionLabel(section)} · ${registers.length} ${t("common.registers")}`;
       const table = document.createElement("table");
       table.className = "raw-table";
       const body = document.createElement("tbody");
@@ -1743,7 +1943,7 @@
 
     if (budget) {
       budget.textContent = writeEnabled
-        ? `${t("control.budget")}: ${status.writes_last_hour || 0}/${status.max_writes_per_hour || 30}/h`
+        ? `${t("control.budget")}: ${status.writes_last_hour || 0}/${status.max_writes_per_hour || 30} ${t("control.per_hour")}`
         : "";
     }
 
@@ -1823,9 +2023,81 @@
     return diff;
   }
 
+  function paramLabel(key) {
+    const map = {
+      energy_use_mode: t("config.energy_mode"),
+      charger_source_priority: t("config.source_priority"),
+      grid_protect_standard: t("config.grid_standard"),
+      grid_max_charger_current_a: t("config.grid_charge"),
+      max_combine_charger_current_a: t("config.max_combine_current"),
+      system_overload_restart_forbid: t("flag.overload_restart"),
+      system_overtemp_restart_forbid: t("flag.overtemp_restart"),
+      system_overload_bypass_forbid: t("flag.overload_bypass"),
+      system_auto_turn_page_forbid: t("flag.auto_page"),
+      system_grid_buzz_enable: t("flag.grid_buzz"),
+      system_buzz_forbid: t("flag.buzz"),
+      system_lcd_light_enable: t("flag.lcd_light"),
+      battery_low_voltage_v: t("control.cutoff_v"),
+      normal_voltage_point_v: t("control.back_to_grid_v"),
+      start_sell_voltage_point_v: t("control.back_to_batt_v"),
+      float_voltage_v: t("control.float_v"),
+      absorption_voltage_v: t("control.bulk_v"),
+    };
+    return map[key] || key;
+  }
+
+  function localizedEnumValue(paramKey, val) {
+    if (paramKey === "energy_use_mode") return energyModeLabel(Number(val), null);
+    if (paramKey === "charger_source_priority") return chargerPriorityLabel(Number(val), null);
+    if (paramKey === "grid_protect_standard") return gridStandardLabel(Number(val), null);
+    if (paramKey === "battery_type") return batteryTypeLabel(Number(val), null);
+    return null;
+  }
+
+  function auditReasonLabel(reason) {
+    if (!reason) return t("common.not_available");
+    if (state.language === "en") return reason;
+    if (reason === "manual") return "вручну";
+    if (reason.startsWith("preset:")) {
+      const key = reason.slice("preset:".length);
+      return `пресет: ${t(`preset.${key}`)}`;
+    }
+    if (reason.startsWith("rollback:")) {
+      return `відкат №${reason.slice("rollback:".length)}`;
+    }
+    return reason;
+  }
+
+  function auditStatusLabel(status) {
+    if (state.language === "en") return status;
+    return {
+      verified: "підтверджено",
+      mismatch: "розбіжність",
+      noop: "без змін",
+      error: "помилка",
+      written: "записано",
+      unverified: "не перевірено",
+    }[status] || status;
+  }
+
+  function formatAuditValue(paramKey, val) {
+    if (val == null) return t("common.not_available");
+    if (typeof val === "boolean") return yesNo(val);
+    const paramMeta = state.controlStatus && state.controlStatus.parameters && state.controlStatus.parameters[paramKey];
+    if (paramMeta && paramMeta.unit) return `${number(Number(val), paramMeta.unit === "V" ? 1 : 0)} ${unitLabel(paramMeta.unit)}`;
+    const enumLabel = localizedEnumValue(paramKey, val);
+    if (enumLabel) return `${enumLabel} (${val})`;
+    if (paramMeta && paramMeta.enum && paramMeta.enum[String(val)]) {
+      return `${paramMeta.enum[String(val)]} (${val})`;
+    }
+    return String(val);
+  }
+
   function formatControlValue(item, val) {
     if (typeof val === "boolean") return yesNo(val);
-    if (item.unit) return `${val} ${item.unit}`;
+    if (item.unit) return `${number(Number(val), item.unit === "V" ? 1 : 0)} ${unitLabel(item.unit)}`;
+    const enumLabel = localizedEnumValue(item.param_key, val);
+    if (enumLabel) return `${enumLabel} (${val})`;
     const paramMeta = state.controlStatus && state.controlStatus.parameters && state.controlStatus.parameters[item.param_key];
     if (paramMeta && paramMeta.enum && paramMeta.enum[String(val)]) {
       return `${paramMeta.enum[String(val)]} (${val})`;
@@ -1866,7 +2138,7 @@
       const nameTd = document.createElement("td");
       const beforeTd = document.createElement("td");
       const afterTd = document.createElement("td");
-      nameTd.textContent = `${item.param_key} (reg ${item.address})`;
+      nameTd.textContent = `${paramLabel(item.param_key)} (${t("control.reg_short")} ${item.address})`;
       beforeTd.textContent = formatControlValue(item, item.current_value);
       afterTd.textContent = formatControlValue(item, item.target_value);
       tr.append(nameTd, beforeTd, afterTd);
@@ -2233,9 +2505,9 @@
       const main = document.createElement("div");
       main.className = "audit-main";
       const title = document.createElement("strong");
-      title.textContent = `${entry.param_key}: ${entry.old_value} → ${entry.new_value}`;
+      title.textContent = `${paramLabel(entry.param_key)}: ${formatAuditValue(entry.param_key, entry.old_value)} → ${formatAuditValue(entry.param_key, entry.new_value)}`;
       const meta = document.createElement("span");
-      meta.textContent = `${timeLabel(entry.created_at)} · reg ${entry.register_address} · ${entry.reason}`;
+      meta.textContent = `${timeLabel(entry.created_at)} · ${t("control.reg_short")} ${entry.register_address} · ${auditReasonLabel(entry.reason)}`;
       main.append(title, meta);
 
       const actions = document.createElement("div");
@@ -2243,7 +2515,7 @@
       const st = document.createElement("span");
       st.className = "audit-status";
       st.dataset.status = entry.status;
-      st.textContent = entry.status;
+      st.textContent = auditStatusLabel(entry.status);
       actions.append(st);
 
       if (entry.status === "verified" && entry.old_value != null) {
@@ -2300,7 +2572,7 @@
 
       const meta = document.createElement("div");
       meta.className = "outage-item-meta";
-      const minBatt = safeNumber(ev.min_battery_voltage_v) ? `${t("outages.min_batt")}: ${number(ev.min_battery_voltage_v, 1)} V` : "";
+      const minBatt = safeNumber(ev.min_battery_voltage_v) ? `${t("outages.min_batt")}: ${number(ev.min_battery_voltage_v, 1)} ${unitLabel("V")}` : "";
       const peakLoad = safeNumber(ev.max_load_power_w) ? `${t("outages.peak")}: ${power(ev.max_load_power_w)}` : "";
       meta.textContent = [minBatt, peakLoad].filter(Boolean).join(" · ");
 
@@ -2390,7 +2662,7 @@
     setText(
       "summaryBatteryRange",
       safeNumber(battery.min) && safeNumber(battery.max)
-        ? `${number(battery.min, 1)} - ${number(battery.max, 1)} V`
+        ? `${number(battery.min, 1)} - ${number(battery.max, 1)} ${unitLabel("V")}`
         : "--",
     );
 
@@ -2680,7 +2952,7 @@
       ctx.setLineDash([]);
       ctx.globalAlpha = 1;
       ctx.fillStyle = reference.color;
-      ctx.fillText(`${reference.label} ${number(reference.value, spec.decimals)} ${spec.unit}`, padding.left + 5, lineY - 4);
+      ctx.fillText(`${reference.label} ${number(reference.value, spec.decimals)} ${unitLabel(spec.unit)}`, padding.left + 5, lineY - 4);
     });
 
     spec.series.forEach((series) => {
@@ -2733,7 +3005,7 @@
 
   function formatAxis(value, meta) {
     if (!safeNumber(value)) return "--";
-    return `${number(value, meta.decimals)} ${meta.unit}`;
+    return `${number(value, meta.decimals)} ${unitLabel(meta.unit)}`;
   }
 
   function hexToRgba(hex, alpha) {
@@ -2788,7 +3060,7 @@
       swatch.style.background = series.color;
       label.append(swatch, document.createTextNode(series.label));
       result.textContent = safeNumber(point[series.metric])
-        ? `${number(point[series.metric], series.decimals)} ${series.unit}`
+        ? `${number(point[series.metric], series.decimals)} ${unitLabel(series.unit)}`
         : t("common.not_available");
       row.append(label, result);
       values.append(row);
@@ -2846,7 +3118,7 @@
       try { renderHealth(JSON.parse(event.data).health); } catch (error) { console.warn("Invalid health event", error); }
     });
     events.onerror = () => {
-      if (!state.health || state.health.status === "online") renderHealth({ status: "offline", last_error: "SSE connection lost" });
+      if (!state.health || state.health.status === "online") renderHealth({ status: "offline", last_error: t("system.sse_lost") });
     };
   }
 

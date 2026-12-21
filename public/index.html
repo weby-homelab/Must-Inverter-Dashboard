@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0f14">
-  <meta name="description" content="Локальний моніторинг та безпечне керування MUST PV18-3224 VPM II">
-  <title>MUST Power Desk</title>
+  <meta name="description" content="Локальний моніторинг та безпечне керування PV18-3224 VPM II">
+  <title>MUST Енергопанель</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/styles.css">
   <script src="/assets/app.js" defer></script>
@@ -15,23 +15,23 @@
   <div class="ambient ambient-two"></div>
   <div class="shell">
     <header class="topbar">
-      <a class="brand" href="/" aria-label="MUST Power Desk">
+      <a class="brand" href="/" data-i18n-aria-label="page.title" aria-label="MUST Енергопанель">
         <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span>MUST <b>POWER DESK</b></span>
+        <span>MUST <b data-i18n="brand.subtitle">ЕНЕРГОПАНЕЛЬ</b></span>
       </a>
       <div class="topbar-actions">
-        <div class="language-switcher" role="group" data-i18n-aria-label="language.label">
-          <button type="button" data-lang="uk" aria-pressed="true">UKR</button><span>|</span><button type="button" data-lang="en" aria-pressed="false">ENG</button>
+        <div class="language-switcher" role="group" data-i18n-aria-label="language.label" aria-label="Мова">
+          <button type="button" data-lang="uk" data-i18n="language.uk" aria-pressed="true">УКР</button><span>|</span><button type="button" data-lang="en" data-i18n="language.en" aria-pressed="false">АНГЛ</button>
         </div>
         <div class="appearance-controls">
           <div class="style-switcher" id="styleSwitcher" role="group" data-i18n-aria-label="style.switcher" aria-label="Стиль інтерфейсу">
-            <button type="button" class="style-option is-active" data-style-choice="classic" data-i18n-title="style.classic_desc" title="Класичний · MUST Power Desk" aria-pressed="true"><span class="style-dot style-dot-classic" aria-hidden="true"></span><span class="style-option-label" data-i18n="style.classic">CLASSIC</span></button>
-            <button type="button" class="style-option" data-style-choice="carbon" data-i18n-title="style.carbon_desc" title="Carbon · IBM SCADA Телеметрія" aria-pressed="false"><span class="style-dot style-dot-carbon" aria-hidden="true"></span><span class="style-option-label" data-i18n="style.carbon">CARBON</span></button>
-            <button type="button" class="style-option" data-style-choice="solar" data-i18n-title="style.solar_desc" title="Solar · Apple / Tesla Energy" aria-pressed="false"><span class="style-dot style-dot-solar" aria-hidden="true"></span><span class="style-option-label" data-i18n="style.solar">SOLAR</span></button>
+            <button type="button" class="style-option is-active" data-style-choice="classic" data-i18n-title="style.classic_desc" title="Класичний · Панель MUST" aria-pressed="true"><span class="style-dot style-dot-classic" aria-hidden="true"></span><span class="style-option-label" data-i18n="style.classic">КЛАСИКА</span></button>
+            <button type="button" class="style-option" data-style-choice="carbon" data-i18n-title="style.carbon_desc" title="Карбон · Промислова телеметрія" aria-pressed="false"><span class="style-dot style-dot-carbon" aria-hidden="true"></span><span class="style-option-label" data-i18n="style.carbon">КАРБОН</span></button>
+            <button type="button" class="style-option" data-style-choice="solar" data-i18n-title="style.solar_desc" title="Сонце · Енергетичний стиль" aria-pressed="false"><span class="style-dot style-dot-solar" aria-hidden="true"></span><span class="style-option-label" data-i18n="style.solar">СОНЦЕ</span></button>
           </div>
           <div class="mode-switcher" id="modeSwitcher" role="group" data-i18n-aria-label="mode.switcher" aria-label="Колірний режим">
-            <button type="button" class="mode-option is-active" data-mode-choice="dark" data-i18n-title="mode.dark_desc" title="Темна тема" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6 10.2A5.5 5.5 0 0 1 5.8 3.4a5.5 5.5 0 1 0 6.8 6.8Z"/></svg><span class="mode-option-label" data-i18n="mode.dark">DARK</span></button>
-            <button type="button" class="mode-option" data-mode-choice="light" data-i18n-title="mode.light_desc" title="Світла тема" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.7M8 12.8v1.7M1.5 8h1.7M12.8 8h1.7M3.4 3.4l1.2 1.2M11.4 11.4l1.2 1.2M12.6 3.4l-1.2 1.2M4.6 11.4l-1.2 1.2"/></svg><span class="mode-option-label" data-i18n="mode.light">LIGHT</span></button>
+            <button type="button" class="mode-option is-active" data-mode-choice="dark" data-i18n-title="mode.dark_desc" title="Темна тема" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6 10.2A5.5 5.5 0 0 1 5.8 3.4a5.5 5.5 0 1 0 6.8 6.8Z"/></svg><span class="mode-option-label" data-i18n="mode.dark">ТЕМНА</span></button>
+            <button type="button" class="mode-option" data-mode-choice="light" data-i18n-title="mode.light_desc" title="Світла тема" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.7M8 12.8v1.7M1.5 8h1.7M12.8 8h1.7M3.4 3.4l1.2 1.2M11.4 11.4l1.2 1.2M12.6 3.4l-1.2 1.2M4.6 11.4l-1.2 1.2"/></svg><span class="mode-option-label" data-i18n="mode.light">СВІТЛА</span></button>
           </div>
         </div>
         <div class="topbar-status-row">
@@ -49,17 +49,17 @@
     <main>
       <section class="hero reveal">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="hero.device">PV18-3224 VPM II</span> <span class="eyebrow-separator">/</span> <span data-i18n="hero.live">LIVE TELEMETRY</span></p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="hero.device">PV18-3224 VPM II</span> <span class="eyebrow-separator">/</span> <span data-i18n="hero.live">ТЕЛЕМЕТРІЯ НАЖИВО</span></p>
           <h1><span data-i18n="hero.title">Енергія</span><br><em data-i18n="hero.title2">під контролем.</em></h1>
-          <p class="hero-description" data-i18n="hero.description">Локальний моніторинг та захищене керування інвертором через ваш USB Modbus-канал.</p>
+          <p class="hero-description" data-i18n="hero.description">Локальний моніторинг та захищене керування інвертором через локальний послідовний канал.</p>
           <div class="hero-meta">
             <span><span class="meta-label" data-i18n="hero.last">Останній знімок</span> <strong id="lastUpdated" data-i18n="common.waiting">очікування...</strong></span>
-            <span><span class="meta-label" data-i18n="hero.source">Джерело</span> <strong id="sourcePort">USB serial</strong></span>
+            <span><span class="meta-label" data-i18n="hero.source">Джерело</span> <strong id="sourcePort" data-i18n="common.source_usb">Послідовний порт</strong></span>
             <span><span class="meta-label" data-i18n="hero.mode">Режим</span> <strong id="heroModeBadge">--</strong></span>
           </div>
         </div>
-        <div class="power-flow-card" aria-label="Power flow schematic">
-          <svg class="power-flow-svg" viewBox="0 0 380 320" role="img" aria-label="PV, Grid, Battery, Load schematic">
+        <div class="power-flow-card" data-i18n-aria-label="schematic.aria" aria-label="Схема потоку енергії">
+          <svg class="power-flow-svg" viewBox="0 0 380 320" role="img" data-i18n-aria-label="schematic.aria" aria-label="Схема потоку енергії">
             <path id="flowLinePv" class="flow-line flow-pv is-idle" d="M190,62 L190,126" />
             <path id="flowLineGrid" class="flow-line flow-grid-line is-idle" d="M78,160 L148,160" />
             <path id="flowLineLoad" class="flow-line flow-load is-idle" d="M232,160 L302,160" />
@@ -67,36 +67,36 @@
 
             <g class="flow-node flow-node-pv" transform="translate(190,34)">
               <rect x="-58" y="-26" width="116" height="52" rx="12" />
-              <text class="flow-node-title" x="0" y="-8">PV SOLAR</text>
-              <text class="flow-node-val" id="flowPvWatts" x="0" y="9">0 W</text>
-              <text class="flow-node-sub" id="flowPvMeta" x="0" y="21">-- V</text>
+              <text class="flow-node-title" x="0" y="-8" data-i18n="schematic.pv">СОНЦЕ</text>
+              <text class="flow-node-val" id="flowPvWatts" x="0" y="9">0 Вт</text>
+              <text class="flow-node-sub" id="flowPvMeta" x="0" y="21">-- В</text>
             </g>
 
             <g class="flow-node flow-node-grid" id="flowGridNode" transform="translate(46,160)">
               <rect x="-42" y="-32" width="84" height="64" rx="12" />
-              <text class="flow-node-title" x="0" y="-12">GRID</text>
-              <text class="flow-node-val" id="flowGridWatts" x="0" y="6">0 W</text>
-              <text class="flow-node-sub" id="flowGridMeta" x="0" y="20">-- V</text>
+              <text class="flow-node-title" x="0" y="-12" data-i18n="schematic.grid">МЕРЕЖА</text>
+              <text class="flow-node-val" id="flowGridWatts" x="0" y="6">0 Вт</text>
+              <text class="flow-node-sub" id="flowGridMeta" x="0" y="20">-- В</text>
             </g>
 
             <g class="flow-node flow-node-center" transform="translate(190,160)">
               <circle r="38" />
-              <text class="flow-center-code" id="flowInvMode" x="0" y="-4">PV1800</text>
+              <text class="flow-center-code" id="flowInvMode" x="0" y="-4" data-i18n="schematic.inverter_fallback">Інвертор</text>
               <text class="flow-center-sub" id="flowInvState" x="0" y="13">--</text>
             </g>
 
             <g class="flow-node flow-node-load" transform="translate(334,160)">
               <rect x="-42" y="-32" width="84" height="64" rx="12" />
-              <text class="flow-node-title" x="0" y="-12">LOAD</text>
-              <text class="flow-node-val" id="flowLoadWatts" x="0" y="6">0 W</text>
+              <text class="flow-node-title" x="0" y="-12" data-i18n="schematic.load">СПОЖИВАННЯ</text>
+              <text class="flow-node-val" id="flowLoadWatts" x="0" y="6">0 Вт</text>
               <text class="flow-node-sub" id="flowLoadMeta" x="0" y="20">--%</text>
             </g>
 
             <g class="flow-node flow-node-batt" transform="translate(190,286)">
               <rect x="-66" y="-26" width="132" height="52" rx="12" />
-              <text class="flow-node-title" x="0" y="-8">BATTERY</text>
-              <text class="flow-node-val" id="flowBattWatts" x="0" y="9">0 W</text>
-              <text class="flow-node-sub" id="flowBattMeta" x="0" y="21">-- V</text>
+              <text class="flow-node-title" x="0" y="-8" data-i18n="schematic.battery">БАТАРЕЯ</text>
+              <text class="flow-node-val" id="flowBattWatts" x="0" y="9">0 Вт</text>
+              <text class="flow-node-sub" id="flowBattMeta" x="0" y="21">-- В</text>
             </g>
           </svg>
         </div>
@@ -112,72 +112,72 @@
 
       <section class="flow-grid reveal">
         <article class="metric-card metric-pv">
-          <div class="metric-top"><span class="metric-icon">↗</span><span class="metric-label" data-i18n="metric.pv.label">PV input</span><span class="live-mark" data-i18n="metric.live">LIVE</span></div>
+          <div class="metric-top"><span class="metric-icon">↗</span><span class="metric-label" data-i18n="metric.pv.label">Сонячний вхід</span><span class="live-mark" data-i18n="metric.live">НАЖИВО</span></div>
           <div class="metric-value" id="pvPower">--</div>
           <div class="metric-unit" data-i18n="metric.pv.unit">сонячна генерація</div>
-          <div class="metric-detail"><span id="pvVoltage">-- V</span><span id="pvCurrent">-- A</span></div>
+          <div class="metric-detail"><span id="pvVoltage">-- В</span><span id="pvCurrent">-- А</span></div>
           <div class="metric-accent"></div>
         </article>
         <article class="metric-card metric-load">
-          <div class="metric-top"><span class="metric-icon">◒</span><span class="metric-label" data-i18n="metric.load.label">Навантаження</span><span class="live-mark" data-i18n="metric.live">LIVE</span></div>
+          <div class="metric-top"><span class="metric-icon">◒</span><span class="metric-label" data-i18n="metric.load.label">Навантаження</span><span class="live-mark" data-i18n="metric.live">НАЖИВО</span></div>
           <div class="metric-value" id="loadPower">--</div>
           <div class="metric-unit" data-i18n="metric.load.unit">поточне навантаження</div>
-          <div class="metric-detail"><span id="loadPercent">--%</span><span id="loadCurrent">-- A</span></div>
+          <div class="metric-detail"><span id="loadPercent">--%</span><span id="loadCurrent">-- А</span></div>
           <div class="load-track"><span id="loadBar"></span></div>
         </article>
         <article class="metric-card metric-grid" id="gridMetricCard">
-          <div class="metric-top"><span class="metric-icon">⌁</span><span class="metric-label" data-i18n="metric.grid.label">Grid</span><span class="live-mark" id="gridLiveBadge" data-i18n="metric.live">LIVE</span></div>
+          <div class="metric-top"><span class="metric-icon">⌁</span><span class="metric-label" data-i18n="metric.grid.label">Мережа</span><span class="live-mark" id="gridLiveBadge" data-i18n="metric.live">НАЖИВО</span></div>
           <div class="metric-value" id="gridPower">--</div>
           <div class="metric-unit" id="gridStatusText" data-i18n="metric.grid.unit">потік мережі</div>
-          <div class="metric-detail"><span id="gridVoltage">-- V</span><span id="gridFrequency">-- Hz</span></div>
+          <div class="metric-detail"><span id="gridVoltage">-- В</span><span id="gridFrequency">-- Гц</span></div>
           <div class="metric-accent"></div>
         </article>
         <article class="metric-card metric-battery">
-          <div class="metric-top"><span class="metric-icon">▰</span><span class="metric-label" data-i18n="metric.battery.label">Battery</span><span class="live-mark" id="batteryAutonomy">--</span></div>
+          <div class="metric-top"><span class="metric-icon">▰</span><span class="metric-label" data-i18n="metric.battery.label">Батарея</span><span class="live-mark" id="batteryAutonomy">--</span></div>
           <div class="metric-value" id="batteryVoltage">--</div>
           <div class="metric-unit" data-i18n="metric.battery.unit">напруга батареї</div>
-          <div class="metric-detail"><span id="batteryPower">-- W</span><span id="batteryState"><span data-i18n="common.state">стан</span> --</span></div>
-          <div class="battery-track" title="Позиція напруги у робочому діапазоні, не точний BMS SOC"><span id="batteryBar"></span></div>
+          <div class="metric-detail"><span id="batteryPower">-- Вт</span><span id="batteryState"><span data-i18n="common.state">стан</span> --</span></div>
+          <div class="battery-track" data-i18n-title="metric.battery.track_title" title="Оцінка за напругою в робочому діапазоні, не точний заряд батареї"><span id="batteryBar"></span></div>
         </article>
       </section>
 
       <section class="section-heading ops-heading reveal">
         <div><p class="section-kicker" data-i18n="operations.kicker">02 / ОПЕРАТИВНО</p><h2 data-i18n="operations.title">Оперативні графіки</h2></div>
-        <p class="section-note" id="operationalNote" data-i18n="operations.note">Вибраний період · live-дані кожні 10 секунд</p>
+        <p class="section-note" id="operationalNote" data-i18n="operations.note">Вибраний період · дані наживо кожні 10 секунд</p>
       </section>
       <section class="operational-grid reveal" data-i18n-aria-label="operations.aria_label" aria-label="Оперативні графіки">
         <article class="panel operational-panel operational-power">
           <div class="panel-heading operational-heading">
-            <div><p class="section-kicker" data-i18n="operations.power.kicker">POWER FLOW</p><h3 data-i18n="operations.power.title">Потік потужності</h3></div>
-            <span class="operational-live"><i></i><span data-i18n="operations.live">LIVE · 10 S</span></span>
+            <div><p class="section-kicker" data-i18n="operations.power.kicker">ПОТІК ПОТУЖНОСТІ</p><h3 data-i18n="operations.power.title">Потік потужності</h3></div>
+            <span class="operational-live"><i></i><span data-i18n="operations.live">НАЖИВО · 10 С</span></span>
           </div>
-          <div class="operational-chart-wrap"><canvas id="powerChart" data-i18n-aria-label="operations.power.aria_label" aria-label="Графік потоку потужності"></canvas><div class="chart-empty" id="powerChartEmpty" data-i18n="history.empty">Історія з'явиться після перших збережених samples</div></div>
+          <div class="operational-chart-wrap"><canvas id="powerChart" data-i18n-aria-label="operations.power.aria_label" aria-label="Графік потоку потужності"></canvas><div class="chart-empty" id="powerChartEmpty" data-i18n="history.empty">Історія з'явиться після перших збережених записів</div></div>
           <div class="operational-legend">
-            <span><i class="legend-pv"></i><span data-i18n="operations.legend.pv">PV</span></span>
+            <span><i class="legend-pv"></i><span data-i18n="operations.legend.pv">Сонце</span></span>
             <span><i class="legend-load"></i><span data-i18n="operations.legend.load">Навантаження</span></span>
             <span><i class="legend-inverter"></i><span data-i18n="operations.legend.inverter">Інвертор</span></span>
-            <span><i class="legend-grid"></i><span data-i18n="operations.legend.grid">Grid</span></span>
-            <span><i class="legend-battery"></i><span data-i18n="operations.legend.battery">Battery</span></span>
+            <span><i class="legend-grid"></i><span data-i18n="operations.legend.grid">Мережа</span></span>
+            <span><i class="legend-battery"></i><span data-i18n="operations.legend.battery">Батарея</span></span>
           </div>
         </article>
         <article class="panel operational-panel">
           <div class="panel-heading operational-heading">
-            <div><p class="section-kicker" data-i18n="operations.battery.kicker">BATTERY</p><h3 data-i18n="operations.battery.title">Напруга батареї</h3></div>
-            <span class="operational-live"><i></i><span data-i18n="operations.live">LIVE · 10 S</span></span>
+            <div><p class="section-kicker" data-i18n="operations.battery.kicker">БАТАРЕЯ</p><h3 data-i18n="operations.battery.title">Напруга батареї</h3></div>
+            <span class="operational-live"><i></i><span data-i18n="operations.live">НАЖИВО · 10 С</span></span>
           </div>
-          <div class="operational-chart-wrap"><canvas id="batteryChart" data-i18n-aria-label="operations.battery.aria_label" aria-label="Графік напруги батареї"></canvas><div class="chart-empty" id="batteryChartEmpty" data-i18n="history.empty">Історія з'явиться після перших збережених samples</div></div>
+          <div class="operational-chart-wrap"><canvas id="batteryChart" data-i18n-aria-label="operations.battery.aria_label" aria-label="Графік напруги батареї"></canvas><div class="chart-empty" id="batteryChartEmpty" data-i18n="history.empty">Історія з'явиться після перших збережених записів</div></div>
           <div class="operational-caption" data-i18n="operations.battery.caption">Порогові значення з конфігурації</div>
         </article>
         <article class="panel operational-panel">
           <div class="panel-heading operational-heading">
-            <div><p class="section-kicker" data-i18n="operations.thermal.kicker">THERMAL</p><h3 data-i18n="operations.thermal.title">Температури</h3></div>
-            <span class="operational-live"><i></i><span data-i18n="operations.live">LIVE · 10 S</span></span>
+            <div><p class="section-kicker" data-i18n="operations.thermal.kicker">ТЕМПЕРАТУРА</p><h3 data-i18n="operations.thermal.title">Температури</h3></div>
+            <span class="operational-live"><i></i><span data-i18n="operations.live">НАЖИВО · 10 С</span></span>
           </div>
-          <div class="operational-chart-wrap"><canvas id="thermalChart" data-i18n-aria-label="operations.thermal.aria_label" aria-label="Графік температур"></canvas><div class="chart-empty" id="thermalChartEmpty" data-i18n="history.empty">Історія з'явиться після перших збережених samples</div></div>
+          <div class="operational-chart-wrap"><canvas id="thermalChart" data-i18n-aria-label="operations.thermal.aria_label" aria-label="Графік температур"></canvas><div class="chart-empty" id="thermalChartEmpty" data-i18n="history.empty">Історія з'явиться після перших збережених записів</div></div>
           <div class="operational-legend operational-legend-compact">
-            <span><i class="legend-ac"></i><span data-i18n="operations.legend.ac">AC radiator</span></span>
-            <span><i class="legend-transformer"></i><span data-i18n="operations.legend.transformer">Transformer</span></span>
-            <span><i class="legend-dc"></i><span data-i18n="operations.legend.dc">DC radiator</span></span>
+            <span><i class="legend-ac"></i><span data-i18n="operations.legend.ac">Радіатор змін. струму</span></span>
+            <span><i class="legend-transformer"></i><span data-i18n="operations.legend.transformer">Трансформатор</span></span>
+            <span><i class="legend-dc"></i><span data-i18n="operations.legend.dc">Радіатор пост. струму</span></span>
           </div>
         </article>
       </section>
@@ -199,33 +199,33 @@
           <div class="chart-toolbar">
             <label><span data-i18n="history.metric">Показник</span>
               <select id="metricSelect">
-                <optgroup label="Power flow" data-i18n-label="metric.group_power">
-                  <option value="load_power_w" data-i18n="metric.option_load_power">Навантаження, W</option>
-                  <option value="pv_power_w" data-i18n="metric.option_pv_power">PV генерація, W</option>
-                  <option value="inverter_power_w" data-i18n="metric.option_inverter_power">Потужність інвертора, W</option>
-                  <option value="grid_power_w" data-i18n="metric.option_grid_power">Потік мережі, W</option>
-                  <option value="battery_power_w" data-i18n="metric.option_battery_power">Потужність батареї, W</option>
+                <optgroup label="Потік потужності" data-i18n-label="metric.group_power">
+                  <option value="load_power_w" data-i18n="metric.option_load_power">Навантаження, Вт</option>
+                  <option value="pv_power_w" data-i18n="metric.option_pv_power">Сонячна генерація, Вт</option>
+                  <option value="inverter_power_w" data-i18n="metric.option_inverter_power">Потужність інвертора, Вт</option>
+                  <option value="grid_power_w" data-i18n="metric.option_grid_power">Потік мережі, Вт</option>
+                  <option value="battery_power_w" data-i18n="metric.option_battery_power">Потужність батареї, Вт</option>
                   <option value="load_percent" data-i18n="metric.option_load_percent">Навантаження, %</option>
                 </optgroup>
-                <optgroup label="Voltage" data-i18n-label="metric.group_voltage">
-                  <option value="battery_voltage_v" data-i18n="metric.option_battery_voltage">Батарея, V</option>
-                  <option value="pv_voltage_v" data-i18n="metric.option_pv_voltage">PV voltage, V</option>
-                  <option value="inverter_voltage_v" data-i18n="metric.option_inverter_voltage">AC output, V</option>
-                  <option value="grid_voltage_v" data-i18n="metric.option_grid_voltage">Grid, V</option>
-                  <option value="bus_voltage_v" data-i18n="metric.option_bus_voltage">DC bus, V</option>
+                <optgroup label="Напруга" data-i18n-label="metric.group_voltage">
+                  <option value="battery_voltage_v" data-i18n="metric.option_battery_voltage">Батарея, В</option>
+                  <option value="pv_voltage_v" data-i18n="metric.option_pv_voltage">Напруга сонця, В</option>
+                  <option value="inverter_voltage_v" data-i18n="metric.option_inverter_voltage">Вихід змін. струму, В</option>
+                  <option value="grid_voltage_v" data-i18n="metric.option_grid_voltage">Мережа, В</option>
+                  <option value="bus_voltage_v" data-i18n="metric.option_bus_voltage">Шина пост. струму, В</option>
                 </optgroup>
-                <optgroup label="Current / frequency" data-i18n-label="metric.group_current">
-                  <option value="pv_current_a" data-i18n="metric.option_pv_current">PV current, A</option>
-                  <option value="inverter_current_a" data-i18n="metric.option_inverter_current">AC output current, A</option>
-                  <option value="grid_current_a" data-i18n="metric.option_grid_current">Grid current, A</option>
-                  <option value="load_current_a" data-i18n="metric.option_load_current">Load current, A</option>
-                  <option value="inverter_frequency_hz" data-i18n="metric.option_inverter_frequency">Inverter frequency, Hz</option>
-                  <option value="grid_frequency_hz" data-i18n="metric.option_grid_frequency">Grid frequency, Hz</option>
+                <optgroup label="Струм / частота" data-i18n-label="metric.group_current">
+                  <option value="pv_current_a" data-i18n="metric.option_pv_current">Струм сонця, А</option>
+                  <option value="inverter_current_a" data-i18n="metric.option_inverter_current">Вихідний струм, А</option>
+                  <option value="grid_current_a" data-i18n="metric.option_grid_current">Струм мережі, А</option>
+                  <option value="load_current_a" data-i18n="metric.option_load_current">Струм навантаження, А</option>
+                  <option value="inverter_frequency_hz" data-i18n="metric.option_inverter_frequency">Частота інвертора, Гц</option>
+                  <option value="grid_frequency_hz" data-i18n="metric.option_grid_frequency">Частота мережі, Гц</option>
                 </optgroup>
-                <optgroup label="Temperature" data-i18n-label="metric.group_temperature">
-                  <option value="ac_radiator_temperature_c" data-i18n="metric.option_ac_temp">AC radiator, °C</option>
-                  <option value="transformer_temperature_c" data-i18n="metric.option_transformer_temp">Transformer, °C</option>
-                  <option value="dc_radiator_temperature_c" data-i18n="metric.option_dc_temp">DC radiator, °C</option>
+                <optgroup label="Температура" data-i18n-label="metric.group_temperature">
+                  <option value="ac_radiator_temperature_c" data-i18n="metric.option_ac_temp">Радіатор змін. струму, °C</option>
+                  <option value="transformer_temperature_c" data-i18n="metric.option_transformer_temp">Трансформатор, °C</option>
+                  <option value="dc_radiator_temperature_c" data-i18n="metric.option_dc_temp">Радіатор пост. струму, °C</option>
                 </optgroup>
               </select>
             </label>
@@ -237,14 +237,14 @@
                 <option value="day" data-i18n="period.day">День</option>
                 <option value="week" data-i18n="period.week">Тиждень</option>
                 <option value="month" data-i18n="period.month">Місяць</option>
-                <option value="raw" data-i18n="period.raw">Raw samples</option>
+                <option value="raw" data-i18n="period.raw">Сирі виміри</option>
               </select>
             </label>
-            <a class="export-link" id="exportLink" href="/api/export.csv?range=24h&amp;period=30m"><span data-i18n="history.export">CSV export</span> <span>↓</span></a>
+            <a class="export-link" id="exportLink" href="/api/export.csv?range=24h&amp;period=30m"><span data-i18n="history.export">Експорт таблиці</span> <span>↓</span></a>
           </div>
           <div class="chart-wrap">
             <canvas id="historyChart" data-i18n-aria-label="history.chart_aria" aria-label="Графік історичних показників"></canvas>
-            <div class="chart-empty" id="chartEmpty" data-i18n="history.empty">Історія з'явиться після перших збережених samples</div>
+            <div class="chart-empty" id="chartEmpty" data-i18n="history.empty">Історія з'явиться після перших збережених записів</div>
           </div>
           <div class="chart-footer"><span id="historySummary" data-i18n="history.no_data">Немає збережених даних</span><span class="chart-legend"><i></i><span id="legendLabel">Навантаження</span></span></div>
           <div class="history-insight" aria-live="polite">
@@ -266,20 +266,20 @@
             <div class="status-list">
               <div><span data-i18n="status.model">Модель</span><strong id="identityModel">--</strong></div>
               <div><span data-i18n="status.nominal">Номінал</span><strong id="ratedPower">--</strong></div>
-              <div><span data-i18n="status.serial">Serial number</span><strong class="mono" id="identitySerial">--</strong></div>
-              <div><span data-i18n="status.firmware">Firmware</span><strong class="mono" id="identityFirmware">--</strong></div>
-              <div><span data-i18n="status.poll">Останній poll</span><strong id="pollLatency">--</strong></div>
+              <div><span data-i18n="status.serial">Серійний номер</span><strong class="mono" id="identitySerial">--</strong></div>
+              <div><span data-i18n="status.firmware">Прошивка</span><strong class="mono" id="identityFirmware">--</strong></div>
+              <div><span data-i18n="status.poll">Останнє опитування</span><strong id="pollLatency">--</strong></div>
             </div>
             <div class="health-strip"><span class="health-icon">✓</span><span id="healthMessage" data-i18n="health.active">Канал активний</span></div>
           </aside>
 
           <aside class="panel outages-panel">
             <div class="panel-heading">
-              <div><p class="section-kicker" data-i18n="outages.kicker">04B / МЕРЕЖА</p><h2 data-i18n="outages.title">Відключення</h2></div>
-              <div class="outage-ranges" role="group" aria-label="Outages range">
-                <button type="button" class="outage-range-btn" data-outage-range="24h">24h</button>
-                <button type="button" class="outage-range-btn is-active" data-outage-range="7d">7d</button>
-                <button type="button" class="outage-range-btn" data-outage-range="30d">30d</button>
+              <div><p class="section-kicker" data-i18n="outages.kicker">04Б / МЕРЕЖА</p><h2 data-i18n="outages.title">Відключення</h2></div>
+              <div class="outage-ranges" role="group" data-i18n-aria-label="outages.range_aria" aria-label="Період відключень">
+                <button type="button" class="outage-range-btn" data-outage-range="24h" data-i18n="outages.range_24h">24 год</button>
+                <button type="button" class="outage-range-btn is-active" data-outage-range="7d" data-i18n="outages.range_7d">7 дн</button>
+                <button type="button" class="outage-range-btn" data-outage-range="30d" data-i18n="outages.range_30d">30 дн</button>
               </div>
             </div>
             <div class="outage-summary-row">
@@ -293,21 +293,21 @@
       </section>
 
       <section class="section-heading telemetry-heading reveal">
-        <div><p class="section-kicker" data-i18n="telemetry.kicker">05 / TELEMETRY</p><h2 data-i18n="telemetry.title">Деталі сигналу</h2></div>
+        <div><p class="section-kicker" data-i18n="telemetry.kicker">05 / ТЕЛЕМЕТРІЯ</p><h2 data-i18n="telemetry.title">Деталі сигналу</h2></div>
       </section>
       <section class="telemetry-grid reveal">
-        <article class="panel telemetry-card"><div class="telemetry-title"><span class="telemetry-glyph">AC</span><span data-i18n="telemetry.ac">AC output</span></div><div class="telemetry-main" id="inverterVoltage">-- V</div><dl><div><dt data-i18n="telemetry.current">Струм</dt><dd id="inverterCurrent">-- A</dd></div><div><dt data-i18n="telemetry.frequency">Частота</dt><dd id="inverterFrequency">-- Hz</dd></div><div><dt data-i18n="telemetry.reactive">Reactive</dt><dd id="inverterReactive">-- var</dd></div></dl></article>
-        <article class="panel telemetry-card"><div class="telemetry-title"><span class="telemetry-glyph">DC</span><span data-i18n="telemetry.dc">DC / bus</span></div><div class="telemetry-main" id="busVoltage">-- V</div><dl><div><dt data-i18n="telemetry.battery_current">Battery current</dt><dd id="batteryCurrent">-- raw</dd></div><div><dt data-i18n="telemetry.pv_voltage">PV voltage</dt><dd id="pvVoltageDetail">-- V</dd></div><div><dt data-i18n="telemetry.pv_current">PV current</dt><dd id="pvCurrentDetail">-- A</dd></div></dl></article>
-        <article class="panel telemetry-card"><div class="telemetry-title"><span class="telemetry-glyph">°C</span><span data-i18n="telemetry.temperatures">Temperatures</span></div><div class="temperature-main"><div><strong id="tempAc">--</strong><span data-i18n="telemetry.ac_radiator">AC radiator</span></div><div><strong id="tempDc">--</strong><span data-i18n="telemetry.dc_radiator">DC radiator</span></div></div><dl><div><dt data-i18n="telemetry.transformer">Transformer</dt><dd id="tempTransformer">-- °C</dd></div><div><dt data-i18n="telemetry.charger_radiator">Charger radiator</dt><dd id="tempCharger">-- °C</dd></div></dl></article>
-        <article class="panel telemetry-card"><div class="telemetry-title"><span class="telemetry-glyph">Σ</span><span data-i18n="telemetry.accumulated">Accumulated</span></div><div class="telemetry-main" id="accumulatedLoad">-- kWh</div><dl><div><dt data-i18n="telemetry.charged">Charged</dt><dd id="accumulatedCharge">-- kWh</dd></div><div><dt data-i18n="telemetry.discharged">Discharged</dt><dd id="accumulatedDischarge">-- kWh</dd></div><div><dt data-i18n="telemetry.uptime">Charger uptime</dt><dd id="chargerUptime">--</dd></div></dl></article>
+        <article class="panel telemetry-card"><div class="telemetry-title"><span class="telemetry-glyph" data-i18n="telemetry.glyph_ac">~</span><span data-i18n="telemetry.ac">Вихід змінного струму</span></div><div class="telemetry-main" id="inverterVoltage">-- В</div><dl><div><dt data-i18n="telemetry.current">Струм</dt><dd id="inverterCurrent">-- А</dd></div><div><dt data-i18n="telemetry.frequency">Частота</dt><dd id="inverterFrequency">-- Гц</dd></div><div><dt data-i18n="telemetry.reactive">Реактивна</dt><dd id="inverterReactive">-- вар</dd></div></dl></article>
+        <article class="panel telemetry-card"><div class="telemetry-title"><span class="telemetry-glyph" data-i18n="telemetry.glyph_dc">⎓</span><span data-i18n="telemetry.dc">Шина постійного струму</span></div><div class="telemetry-main" id="busVoltage">-- В</div><dl><div><dt data-i18n="telemetry.battery_current">Струм батареї</dt><dd id="batteryCurrent">-- од.</dd></div><div><dt data-i18n="telemetry.pv_voltage">Напруга сонця</dt><dd id="pvVoltageDetail">-- В</dd></div><div><dt data-i18n="telemetry.pv_current">Струм сонця</dt><dd id="pvCurrentDetail">-- А</dd></div></dl></article>
+        <article class="panel telemetry-card"><div class="telemetry-title"><span class="telemetry-glyph">°C</span><span data-i18n="telemetry.temperatures">Температури</span></div><div class="temperature-main"><div><strong id="tempAc">--</strong><span data-i18n="telemetry.ac_radiator">Радіатор змін. струму</span></div><div><strong id="tempDc">--</strong><span data-i18n="telemetry.dc_radiator">Радіатор пост. струму</span></div></div><dl><div><dt data-i18n="telemetry.transformer">Трансформатор</dt><dd id="tempTransformer">-- °C</dd></div><div><dt data-i18n="telemetry.charger_radiator">Радіатор зарядного</dt><dd id="tempCharger">-- °C</dd></div></dl></article>
+        <article class="panel telemetry-card"><div class="telemetry-title"><span class="telemetry-glyph">Σ</span><span data-i18n="telemetry.accumulated">Накопичене навантаження</span></div><div class="telemetry-main" id="accumulatedLoad">-- кВт·год</div><dl><div><dt data-i18n="telemetry.charged">Заряд батареї</dt><dd id="accumulatedCharge">-- кВт·год</dd></div><div><dt data-i18n="telemetry.discharged">Розряд батареї</dt><dd id="accumulatedDischarge">-- кВт·год</dd></div><div><dt data-i18n="telemetry.uptime">Час роботи зарядного (д:г:хв)</dt><dd id="chargerUptime">--</dd></div></dl></article>
       </section>
 
       <section class="lower-grid reveal">
         <article class="panel config-panel">
           <div class="panel-heading control-heading">
-            <div><p class="section-kicker" data-i18n="config.kicker">06 / CONFIG &amp; CONTROL</p><h2 data-i18n="config.title">Параметри та керування</h2></div>
+            <div><p class="section-kicker" data-i18n="config.kicker">06 / НАЛАШТУВАННЯ ТА КЕРУВАННЯ</p><h2 data-i18n="config.title">Параметри та керування</h2></div>
             <div class="control-header-actions">
-              <span class="read-only-tag" id="controlModeBadge" data-i18n="config.readonly">READ ONLY</span>
+              <span class="read-only-tag" id="controlModeBadge" data-i18n="config.readonly">ЛИШЕ ЧИТАННЯ</span>
               <button type="button" class="btn-primary hidden" id="setupControlBtn" data-i18n="control.setup">Налаштувати пароль</button>
               <button type="button" class="btn-secondary hidden" id="unlockControlBtn" data-i18n="control.unlock">Розблокувати</button>
               <button type="button" class="btn-secondary hidden" id="changePasswordBtn" data-i18n="control.change_password">Змінити пароль</button>
@@ -325,69 +325,69 @@
             <div class="presets-block">
               <div class="control-subhead"><span data-i18n="control.presets">Швидкі пресети</span><small id="controlBudgetNote"></small></div>
               <div class="presets-grid">
-                <button type="button" class="preset-btn" data-preset="fast_charge" data-i18n="preset.fast_charge">Швидка зарядка (30A)</button>
-                <button type="button" class="preset-btn" data-preset="gentle_charge" data-i18n="preset.gentle_charge">Щадна зарядка (15A)</button>
-                <button type="button" class="preset-btn" data-preset="ups_utility" data-i18n="preset.ups_utility">UPS · Мережа (UTI)</button>
-                <button type="button" class="preset-btn" data-preset="solar_first" data-i18n="preset.solar_first">Пріоритет сонця (SBU)</button>
+                <button type="button" class="preset-btn" data-preset="fast_charge" data-i18n="preset.fast_charge">Швидка зарядка (30 А)</button>
+                <button type="button" class="preset-btn" data-preset="gentle_charge" data-i18n="preset.gentle_charge">Щадна зарядка (15 А)</button>
+                <button type="button" class="preset-btn" data-preset="ups_utility" data-i18n="preset.ups_utility">ДБЖ · Пріоритет мережі</button>
+                <button type="button" class="preset-btn" data-preset="solar_first" data-i18n="preset.solar_first">Пріоритет сонця</button>
               </div>
             </div>
 
             <div class="control-section">
-              <div class="control-subhead"><span data-i18n="control.tier1_title">Tier 1 · Оперативні налаштування</span><button type="button" class="btn-primary" id="previewTier1Btn" data-i18n="control.preview_tier1">Перевірити зміни</button></div>
+              <div class="control-subhead"><span data-i18n="control.tier1_title">Рівень 1 · Оперативні налаштування</span><button type="button" class="btn-primary" id="previewTier1Btn" data-i18n="control.preview_tier1">Перевірити зміни</button></div>
               <div class="control-grid">
                 <label class="ctrl-field"><span data-i18n="config.energy_mode">Режим роботи</span>
                   <select id="ctrlEnergyMode">
-                    <option value="1">1 · SBU (Solar-Batt-Grid)</option>
-                    <option value="2">2 · SUB (Solar-Grid-Batt)</option>
-                    <option value="3">3 · UTI (Utility first)</option>
-                    <option value="4">4 · SOL (Solar only)</option>
+                    <option value="1" data-i18n="opt.energy.1">1 · Сонце–АКБ–Мережа</option>
+                    <option value="2" data-i18n="opt.energy.2">2 · Сонце–Мережа–АКБ</option>
+                    <option value="3" data-i18n="opt.energy.3">3 · Пріоритет мережі</option>
+                    <option value="4" data-i18n="opt.energy.4">4 · Лише сонце</option>
                   </select>
                 </label>
                 <label class="ctrl-field"><span data-i18n="config.source_priority">Пріоритет зарядки</span>
                   <select id="ctrlChargerPriority">
-                    <option value="0">0 · CSO (Solar first)</option>
-                    <option value="2">2 · SNU (Solar + Grid)</option>
-                    <option value="3">3 · OSO (Solar only)</option>
+                    <option value="0" data-i18n="opt.priority.0">0 · Спочатку сонце</option>
+                    <option value="2" data-i18n="opt.priority.2">2 · Сонце + мережа</option>
+                    <option value="3" data-i18n="opt.priority.3">3 · Лише сонце</option>
                   </select>
                 </label>
-                <label class="ctrl-field"><span data-i18n="config.grid_standard">Діапазон входу AC</span>
+                <label class="ctrl-field"><span data-i18n="config.grid_standard">Діапазон входу мережі</span>
                   <select id="ctrlGridStandard">
-                    <option value="0">0 · VDE4105 (184–253V)</option>
-                    <option value="1">1 · UPS (170–280V)</option>
-                    <option value="2">2 · APL (90–280V)</option>
-                    <option value="3">3 · GEN (Generator)</option>
+                    <option value="0" data-i18n="opt.grid.0">0 · Стандарт (184–253 В)</option>
+                    <option value="1" data-i18n="opt.grid.1">1 · ДБЖ (170–280 В)</option>
+                    <option value="2" data-i18n="opt.grid.2">2 · Побутовий (90–280 В)</option>
+                    <option value="3" data-i18n="opt.grid.3">3 · Генератор</option>
                   </select>
                 </label>
-                <label class="ctrl-field"><span data-i18n="config.grid_charge">Макс. струм від мережі (A)</span>
+                <label class="ctrl-field"><span data-i18n="config.grid_charge">Макс. струм від мережі (А)</span>
                   <input id="ctrlGridChargeCurrent" type="number" min="2" max="60" step="1">
                 </label>
-                <label class="ctrl-field"><span data-i18n="config.max_combine_current">Макс. сумарний струм (A)</span>
+                <label class="ctrl-field"><span data-i18n="config.max_combine_current">Макс. сумарний струм (А)</span>
                   <input id="ctrlCombineChargeCurrent" type="number" min="10" max="60" step="1">
                 </label>
               </div>
               <div class="flags-grid">
                 <label class="flag-toggle"><input type="checkbox" id="flagBuzzEnabled"><span data-i18n="flag.buzz">Звуковий зумер</span></label>
                 <label class="flag-toggle"><input type="checkbox" id="flagGridBuzz"><span data-i18n="flag.grid_buzz">Сигнал зникнення мережі</span></label>
-                <label class="flag-toggle"><input type="checkbox" id="flagLcdLight"><span data-i18n="flag.lcd_light">Підсвітка екрана LCD</span></label>
+                <label class="flag-toggle"><input type="checkbox" id="flagLcdLight"><span data-i18n="flag.lcd_light">Підсвітка дисплея</span></label>
                 <label class="flag-toggle"><input type="checkbox" id="flagOverloadRestart"><span data-i18n="flag.overload_restart">Автоперезапуск (перевантаж.)</span></label>
                 <label class="flag-toggle"><input type="checkbox" id="flagOvertempRestart"><span data-i18n="flag.overtemp_restart">Автоперезапуск (перегрів)</span></label>
                 <label class="flag-toggle"><input type="checkbox" id="flagOverloadBypass"><span data-i18n="flag.overload_bypass">Байпас на мережу при перевантаж.</span></label>
-                <label class="flag-toggle"><input type="checkbox" id="flagAutoTurnPage"><span data-i18n="flag.auto_page">Автопрокрутка сторінок LCD</span></label>
+                <label class="flag-toggle"><input type="checkbox" id="flagAutoTurnPage"><span data-i18n="flag.auto_page">Автопрокрутка сторінок дисплея</span></label>
               </div>
             </div>
 
             <details class="tier2-details" id="tier2Details">
-              <summary><span data-i18n="control.tier2_title">Tier 2 · Пороги напруг батареї 24V (підвищений ризик)</span></summary>
-              <p class="tier2-hint" data-i18n="control.tier2_hint">Інваріант 24V: відсічка &lt; перехід на мережу &lt; повернення на батарею &le; float &le; bulk &le; high limit.</p>
+              <summary><span data-i18n="control.tier2_title">Рівень 2 · Пороги напруг батареї 24 В (підвищений ризик)</span></summary>
+              <p class="tier2-hint" data-i18n="control.tier2_hint">Правило для 24 В: відсічка &lt; перехід на мережу &lt; повернення на батарею &le; підтримка &le; насичення &le; верхня межа.</p>
               <div class="control-grid">
                 <label class="ctrl-field"><span data-i18n="control.cutoff_v">Відсічка розряду (20127)</span><input id="ctrlBattLowV" type="number" min="20" max="26" step="0.1"></label>
                 <label class="ctrl-field"><span data-i18n="control.back_to_grid_v">Перехід на мережу (20118)</span><input id="ctrlNormalV" type="number" min="21" max="27" step="0.1"></label>
                 <label class="ctrl-field"><span data-i18n="control.back_to_batt_v">Повернення на АКБ (20119)</span><input id="ctrlSellV" type="number" min="24" max="29" step="0.1"></label>
-                <label class="ctrl-field"><span data-i18n="control.float_v">Float напруга (10103)</span><input id="ctrlFloatV" type="number" min="25" max="29.5" step="0.1"></label>
-                <label class="ctrl-field"><span data-i18n="control.bulk_v">Bulk / Absorb (10104)</span><input id="ctrlAbsorbV" type="number" min="25.5" max="30" step="0.1"></label>
+                <label class="ctrl-field"><span data-i18n="control.float_v">Напруга підтримки (10103)</span><input id="ctrlFloatV" type="number" min="25" max="29.5" step="0.1"></label>
+                <label class="ctrl-field"><span data-i18n="control.bulk_v">Напруга насичення (10104)</span><input id="ctrlAbsorbV" type="number" min="25.5" max="30" step="0.1"></label>
               </div>
               <div class="tier2-actions">
-                <button type="button" class="btn-warning" id="previewTier2Btn" data-i18n="control.preview_tier2">Перевірити пороги (Tier 2)</button>
+                <button type="button" class="btn-warning" id="previewTier2Btn" data-i18n="control.preview_tier2">Перевірити пороги (Рівень 2)</button>
               </div>
             </details>
 
@@ -399,15 +399,15 @@
         </article>
 
         <article class="panel diagnostics-panel">
-          <div class="panel-heading"><div><p class="section-kicker" data-i18n="diagnostics.kicker">07 / DIAGNOSTICS</p><h2 data-i18n="diagnostics.title">Діагностика</h2></div><span class="diagnostic-badge" id="diagnosticBadge" data-i18n="diagnostics.nominal">NOMINAL</span></div>
+          <div class="panel-heading"><div><p class="section-kicker" data-i18n="diagnostics.kicker">07 / ДІАГНОСТИКА</p><h2 data-i18n="diagnostics.title">Діагностика</h2></div><span class="diagnostic-badge" id="diagnosticBadge" data-i18n="diagnostics.nominal">НОРМА</span></div>
           <div id="diagnosticsList" class="diagnostic-list"></div>
           <div id="diagnosticFlags" class="diagnostic-flags"></div>
-          <details class="raw-details"><summary><span data-i18n="diagnostics.raw">Raw register frames</span> <span class="raw-expand" data-i18n="diagnostics.expand">розгорнути</span></summary><div id="rawRegisters"></div></details>
+          <details class="raw-details"><summary><span data-i18n="diagnostics.raw">Сирі кадри регістрів</span> <span class="raw-expand" data-i18n="diagnostics.expand">розгорнути</span></summary><div id="rawRegisters"></div></details>
         </article>
       </section>
     </main>
 
-    <footer class="footer"><span>MUST POWER DESK <b>v0.4.1</b></span><span data-i18n="footer">Local service · Modbus RTU · UTC storage</span></footer>
+    <footer class="footer"><span>MUST <b data-i18n="brand.subtitle">ЕНЕРГОПАНЕЛЬ</b> <b data-i18n="footer.version">в. 0.4.1</b></span><span data-i18n="footer">Локальний сервіс · протокол обміну · архів часу</span></footer>
   </div>
 
   <div class="modal-backdrop hidden" id="onboardingModal" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
@@ -415,7 +415,7 @@
       <div class="modal-header">
         <div>
           <p class="section-kicker" data-i18n="onboarding.kicker">ПЕРШИЙ ЗАПУСК</p>
-          <h3 id="onboardingTitle" data-i18n="onboarding.title">Ласкаво просимо до MUST Power Desk</h3>
+          <h3 id="onboardingTitle" data-i18n="onboarding.title">Ласкаво просимо до енергопанелі MUST</h3>
         </div>
         <button type="button" class="icon-button" id="onboardingCloseBtn" data-i18n-aria-label="modal.close" aria-label="Закрити">✕</button>
       </div>
@@ -428,24 +428,24 @@
         <div class="onboarding-prefs">
           <div class="onboarding-pref-group">
             <span class="onboarding-pref-label" data-i18n="language.label">Мова</span>
-            <div class="onboarding-choice-row" role="group" data-i18n-aria-label="language.label">
-              <button type="button" class="preset-btn onboarding-lang-btn" data-onboarding-lang="uk" aria-pressed="true">UKR</button>
-              <button type="button" class="preset-btn onboarding-lang-btn" data-onboarding-lang="en" aria-pressed="false">ENG</button>
+            <div class="onboarding-choice-row" role="group" data-i18n-aria-label="language.label" aria-label="Мова">
+              <button type="button" class="preset-btn onboarding-lang-btn" data-onboarding-lang="uk" data-i18n="language.uk" aria-pressed="true">УКР</button>
+              <button type="button" class="preset-btn onboarding-lang-btn" data-onboarding-lang="en" data-i18n="language.en" aria-pressed="false">АНГЛ</button>
             </div>
           </div>
           <div class="onboarding-pref-group">
             <span class="onboarding-pref-label" data-i18n="style.switcher">Стиль інтерфейсу</span>
-            <div class="onboarding-choice-row" role="group" data-i18n-aria-label="style.switcher">
-              <button type="button" class="preset-btn onboarding-style-btn" data-onboarding-style="classic" data-i18n="style.classic">CLASSIC</button>
-              <button type="button" class="preset-btn onboarding-style-btn" data-onboarding-style="carbon" data-i18n="style.carbon">CARBON</button>
-              <button type="button" class="preset-btn onboarding-style-btn" data-onboarding-style="solar" data-i18n="style.solar">SOLAR</button>
+            <div class="onboarding-choice-row" role="group" data-i18n-aria-label="style.switcher" aria-label="Стиль інтерфейсу">
+              <button type="button" class="preset-btn onboarding-style-btn" data-onboarding-style="classic" data-i18n="style.classic">КЛАСИКА</button>
+              <button type="button" class="preset-btn onboarding-style-btn" data-onboarding-style="carbon" data-i18n="style.carbon">КАРБОН</button>
+              <button type="button" class="preset-btn onboarding-style-btn" data-onboarding-style="solar" data-i18n="style.solar">СОНЦЕ</button>
             </div>
           </div>
           <div class="onboarding-pref-group">
             <span class="onboarding-pref-label" data-i18n="mode.switcher">Колірний режим</span>
-            <div class="onboarding-choice-row" role="group" data-i18n-aria-label="mode.switcher">
-              <button type="button" class="preset-btn onboarding-mode-btn" data-onboarding-mode="dark" data-i18n="mode.dark">DARK</button>
-              <button type="button" class="preset-btn onboarding-mode-btn" data-onboarding-mode="light" data-i18n="mode.light">LIGHT</button>
+            <div class="onboarding-choice-row" role="group" data-i18n-aria-label="mode.switcher" aria-label="Колірний режим">
+              <button type="button" class="preset-btn onboarding-mode-btn" data-onboarding-mode="dark" data-i18n="mode.dark">ТЕМНА</button>
+              <button type="button" class="preset-btn onboarding-mode-btn" data-onboarding-mode="light" data-i18n="mode.light">СВІТЛА</button>
             </div>
           </div>
         </div>
@@ -456,9 +456,9 @@
       </div>
       <form id="onboardingForm" class="hidden" autocomplete="off">
         <div id="onboardingStep2" class="modal-body">
-          <p class="onboarding-intro" data-i18n="onboarding.password_intro">Встановіть пароль для керування інвертором (зберігається як захищений scrypt-хеш). Після 5 невдалих спроб вхід блокується на 30 хв, при рецидиві — на 24 год.</p>
+          <p class="onboarding-intro" data-i18n="onboarding.password_intro">Встановіть пароль для керування інвертором (зберігається у захищеному хешованому вигляді). Після 5 невдалих спроб вхід блокується на 30 хв, при рецидиві — на 24 год.</p>
           <label class="password-field hidden" id="onboardingSetupTokenRow">
-            <span data-i18n="onboarding.setup_token">Setup token (MUST_SETUP_TOKEN)</span>
+            <span data-i18n="onboarding.setup_token">Токен первинного налаштування</span>
             <input id="onboardingSetupToken" type="password" autocomplete="off" data-i18n-placeholder="onboarding.setup_token_placeholder" placeholder="Введіть токен первинного налаштування">
           </label>
           <label class="password-field">
@@ -490,7 +490,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <p class="section-kicker" data-i18n="auth.kicker">CONTROL AUTHENTICATION</p>
+          <p class="section-kicker" data-i18n="auth.kicker">АВТОРИЗАЦІЯ КЕРУВАННЯ</p>
           <h3 id="unlockTitle" data-i18n="auth.unlock_title">Розблокувати керування</h3>
         </div>
         <button type="button" class="icon-button" id="unlockCloseBtn" data-i18n-aria-label="modal.close" aria-label="Закрити">✕</button>
@@ -524,7 +524,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <p class="section-kicker" data-i18n="auth.kicker">CONTROL AUTHENTICATION</p>
+          <p class="section-kicker" data-i18n="auth.kicker">АВТОРИЗАЦІЯ КЕРУВАННЯ</p>
           <h3 id="changePasswordTitle" data-i18n="auth.change_title">Змінити пароль керування</h3>
         </div>
         <button type="button" class="icon-button" id="changePasswordCloseBtn" data-i18n-aria-label="modal.close" aria-label="Закрити">✕</button>
@@ -566,8 +566,8 @@
   <div class="modal-backdrop hidden" id="controlModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <div><p class="section-kicker" data-i18n="modal.kicker">SAFE WRITE INTERLOCK</p><h3 id="modalTitle" data-i18n="modal.title">Підтвердження запису в інвертор</h3></div>
-        <button type="button" class="icon-button" id="modalCloseBtn" aria-label="Close">✕</button>
+        <div><p class="section-kicker" data-i18n="modal.kicker">ЗАХИЩЕНИЙ ЗАПИС</p><h3 id="modalTitle" data-i18n="modal.title">Підтвердження запису в інвертор</h3></div>
+        <button type="button" class="icon-button" id="modalCloseBtn" data-i18n-aria-label="modal.close" aria-label="Закрити">✕</button>
       </div>
       <div class="modal-body">
         <div id="modalWarnings" class="modal-warnings"></div>
@@ -577,7 +577,7 @@
         </table>
         <label class="tier2-confirm-row hidden" id="tier2ConfirmRow">
           <input type="checkbox" id="tier2ConfirmCheck">
-          <span data-i18n="modal.tier2_check">Я перевірив(ла) специфікацію 24V батареї та розумію ризик зміни порогів.</span>
+          <span data-i18n="modal.tier2_check">Я перевірив(ла) специфікацію 24 В батареї та розумію ризик зміни порогів.</span>
         </label>
         <p class="modal-error hidden" id="modalError"></p>
       </div>
