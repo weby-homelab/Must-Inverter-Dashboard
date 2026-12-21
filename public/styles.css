@@ -79,162 +79,166 @@
   --shadow-modal: 0 20px 52px rgba(20, 32, 43, 0.22);
 }
 
-/* ── Style 2: PRISM 11.2026 — Spatial Bento Liquid Glass (Dark & Light) ── */
-:root[data-style="prism"][data-mode="dark"] {
+/* ── Style 2: CARBON — IBM Carbon Design System + ANSI/ISA-101 SCADA (Dark & Light) ── */
+:root[data-style="carbon"][data-mode="dark"] {
   color-scheme: dark;
-  --bg: #050714;
-  --bg-deep: #03040c;
-  --rail-bg: rgba(12, 16, 36, 0.72);
-  --panel: rgba(16, 22, 48, 0.54);
-  --panel-solid: #0f152e;
-  --panel-grad: linear-gradient(155deg, rgba(44, 60, 118, 0.44) 0%, rgba(15, 20, 46, 0.62) 55%, rgba(9, 13, 32, 0.78) 100%);
-  --input-bg: rgba(13, 18, 40, 0.80);
-  --stat-bg: rgba(255, 255, 255, 0.05);
-  --tooltip-bg: rgba(10, 14, 34, 0.92);
-  --line: rgba(164, 192, 255, 0.17);
-  --line-strong: rgba(196, 218, 255, 0.34);
-  --text: #f2f6ff;
-  --muted: #a2b3d8;
-  --faint: #7083b0;
-  --cyan: #3df5e6;
-  --cyan-soft: rgba(61, 245, 230, 0.15);
-  --cyan-border: rgba(61, 245, 230, 0.40);
-  --amber: #ffaa5c;
-  --amber-soft: rgba(255, 170, 92, 0.15);
-  --amber-border: rgba(255, 170, 92, 0.42);
-  --amber-border-strong: rgba(255, 170, 92, 0.58);
-  --green: #4af2a1;
-  --green-soft: rgba(74, 242, 161, 0.15);
-  --green-border: rgba(74, 242, 161, 0.38);
-  --red: #ff6b8b;
-  --red-soft: rgba(255, 107, 139, 0.15);
-  --red-border: rgba(255, 107, 139, 0.42);
-  --blue: #7aa2ff;
-  --purple: #c490ff;
-  --tier2-bg: rgba(255, 170, 92, 0.07);
-  --backdrop-bg: rgba(4, 6, 18, 0.74);
-  --radius: 26px;
-  --shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(122, 162, 255, 0.08), 0 24px 60px rgba(2, 4, 16, 0.54);
-  --shadow-tooltip: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 18px 44px rgba(2, 4, 16, 0.60);
-  --shadow-modal: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 28px 72px rgba(2, 4, 16, 0.70);
+  --bg: #161616;
+  --bg-deep: #121212;
+  --rail-bg: #161616;
+  --panel: #262626;
+  --panel-solid: #262626;
+  --panel-grad: #262626;
+  --input-bg: #393939;
+  --stat-bg: #1f1f1f;
+  --tooltip-bg: #262626;
+  --line: #393939;
+  --line-strong: #525252;
+  --text: #f4f4f4;
+  --muted: #c6c6c6;
+  --faint: #8d8d8d;
+  --cyan: #33b1ff;
+  --cyan-soft: rgba(51, 177, 255, 0.14);
+  --cyan-border: #33b1ff;
+  --amber: #f1c21b;
+  --amber-soft: rgba(241, 194, 27, 0.14);
+  --amber-border: #f1c21b;
+  --amber-border-strong: #f1c21b;
+  --green: #42be65;
+  --green-soft: rgba(66, 190, 101, 0.14);
+  --green-border: #42be65;
+  --red: #fa4d56;
+  --red-soft: rgba(250, 77, 86, 0.14);
+  --red-border: #fa4d56;
+  --blue: #78a9ff;
+  --purple: #be95ff;
+  --tier2-bg: rgba(241, 194, 27, 0.08);
+  --backdrop-bg: rgba(22, 22, 22, 0.78);
+  --radius: 2px;
+  --shadow-panel: none;
+  --shadow-tooltip: 0 2px 6px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --sans: "IBM Plex Sans", "Inter", system-ui, -apple-system, sans-serif;
 }
 
-:root[data-style="prism"][data-mode="light"] {
+:root[data-style="carbon"][data-mode="light"] {
   color-scheme: light;
-  --bg: #eef2fb;
-  --bg-deep: #e2e8f6;
-  --rail-bg: rgba(255, 255, 255, 0.72);
-  --panel: rgba(255, 255, 255, 0.64);
+  --bg: #f4f4f4;
+  --bg-deep: #e8e8e8;
+  --rail-bg: #ffffff;
+  --panel: #ffffff;
   --panel-solid: #ffffff;
-  --panel-grad: linear-gradient(150deg, rgba(255, 255, 255, 0.84) 0%, rgba(246, 249, 255, 0.66) 55%, rgba(238, 244, 255, 0.76) 100%);
-  --input-bg: rgba(255, 255, 255, 0.88);
-  --stat-bg: rgba(34, 54, 112, 0.05);
-  --tooltip-bg: rgba(255, 255, 255, 0.94);
-  --line: rgba(36, 58, 120, 0.13);
-  --line-strong: rgba(36, 58, 120, 0.25);
-  --text: #10182d;
-  --muted: #465475;
-  --faint: #6f7da0;
-  --cyan: #0077b6;
-  --cyan-soft: rgba(0, 119, 182, 0.12);
-  --cyan-border: rgba(0, 119, 182, 0.34);
-  --amber: #d45b00;
-  --amber-soft: rgba(212, 91, 0, 0.12);
-  --amber-border: rgba(212, 91, 0, 0.36);
-  --amber-border-strong: rgba(212, 91, 0, 0.52);
-  --green: #0d8a55;
-  --green-soft: rgba(13, 138, 85, 0.12);
-  --green-border: rgba(13, 138, 85, 0.34);
-  --red: #d62858;
-  --red-soft: rgba(214, 40, 88, 0.12);
-  --red-border: rgba(214, 40, 88, 0.36);
-  --blue: #3b5bdb;
-  --purple: #6d38e8;
-  --tier2-bg: rgba(212, 91, 0, 0.06);
-  --backdrop-bg: rgba(16, 24, 45, 0.36);
-  --radius: 26px;
-  --shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(110, 140, 220, 0.10), 0 18px 46px rgba(40, 62, 124, 0.10);
-  --shadow-tooltip: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 14px 36px rgba(40, 62, 124, 0.16);
-  --shadow-modal: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 24px 64px rgba(40, 62, 124, 0.22);
-}
-
-/* ── Style 3: STUDIO 11.2026 — Swiss Command Rail & Hairline Instrument (Light & Dark) ── */
-:root[data-style="studio"][data-mode="light"] {
-  color-scheme: light;
-  --bg: #f2ede3;
-  --bg-deep: #e6dfd1;
-  --rail-bg: #ebe4d6;
-  --panel: #fbf9f4;
-  --panel-solid: #fbf9f4;
-  --panel-grad: linear-gradient(180deg, #fdfcf8 0%, #f7f3ea 100%);
-  --input-bg: #ffffff;
-  --stat-bg: #eee8da;
-  --tooltip-bg: rgba(251, 249, 244, 0.98);
-  --line: rgba(22, 20, 17, 0.14);
-  --line-strong: rgba(22, 20, 17, 0.30);
-  --text: #161411;
-  --muted: #50493e;
-  --faint: #756c5e;
-  --cyan: #1e4fd6;
-  --cyan-soft: rgba(30, 79, 214, 0.10);
-  --cyan-border: rgba(30, 79, 214, 0.38);
-  --amber: #d44e12;
-  --amber-soft: rgba(212, 78, 18, 0.11);
-  --amber-border: rgba(212, 78, 18, 0.40);
-  --amber-border-strong: rgba(212, 78, 18, 0.58);
-  --green: #127846;
-  --green-soft: rgba(18, 120, 70, 0.11);
-  --green-border: rgba(18, 120, 70, 0.38);
-  --red: #c62828;
-  --red-soft: rgba(198, 40, 40, 0.11);
-  --red-border: rgba(198, 40, 40, 0.40);
-  --blue: #0d7490;
-  --purple: #6b3cd4;
-  --tier2-bg: rgba(212, 78, 18, 0.06);
-  --backdrop-bg: rgba(22, 20, 17, 0.44);
-  --radius: 4px;
+  --panel-grad: #ffffff;
+  --input-bg: #f4f4f4;
+  --stat-bg: #f4f4f4;
+  --tooltip-bg: #ffffff;
+  --line: #e0e0e0;
+  --line-strong: #8d8d8d;
+  --text: #161616;
+  --muted: #525252;
+  --faint: #6f6f6f;
+  --cyan: #0072c3;
+  --cyan-soft: rgba(0, 114, 195, 0.10);
+  --cyan-border: #0072c3;
+  --amber: #b28600;
+  --amber-soft: rgba(178, 134, 0, 0.10);
+  --amber-border: #b28600;
+  --amber-border-strong: #b28600;
+  --green: #198038;
+  --green-soft: rgba(25, 128, 56, 0.10);
+  --green-border: #198038;
+  --red: #da1e28;
+  --red-soft: rgba(218, 30, 40, 0.10);
+  --red-border: #da1e28;
+  --blue: #0f62fe;
+  --purple: #6929c4;
+  --tier2-bg: rgba(178, 134, 0, 0.06);
+  --backdrop-bg: rgba(22, 22, 22, 0.45);
+  --radius: 2px;
   --shadow-panel: none;
-  --shadow-tooltip: 0 4px 0 rgba(22, 20, 17, 0.12), 0 12px 28px rgba(22, 20, 17, 0.14);
-  --shadow-modal: 0 4px 0 rgba(22, 20, 17, 0.14), 0 24px 56px rgba(22, 20, 17, 0.24);
+  --shadow-tooltip: 0 2px 6px rgba(22, 22, 22, 0.14);
+  --shadow-modal: 0 12px 32px rgba(22, 22, 22, 0.22);
+  --sans: "IBM Plex Sans", "Inter", system-ui, -apple-system, sans-serif;
 }
 
-:root[data-style="studio"][data-mode="dark"] {
+/* ── Style 3: SOLAR — Apple HIG + Tesla Energy + Dieter Rams (Dark & Light) ── */
+:root[data-style="solar"][data-mode="dark"] {
   color-scheme: dark;
-  --bg: #111214;
-  --bg-deep: #0b0c0e;
-  --rail-bg: #0c0d0f;
-  --panel: #17191c;
-  --panel-solid: #17191c;
-  --panel-grad: linear-gradient(180deg, #1b1d21 0%, #15171a 100%);
-  --input-bg: #0f1114;
-  --stat-bg: #101215;
-  --tooltip-bg: rgba(18, 20, 24, 0.98);
-  --line: rgba(242, 239, 232, 0.13);
-  --line-strong: rgba(242, 239, 232, 0.28);
-  --text: #f2efe8;
-  --muted: #a19d94;
-  --faint: #736f67;
-  --cyan: #2de2c6;
-  --cyan-soft: rgba(45, 226, 198, 0.12);
-  --cyan-border: rgba(45, 226, 198, 0.42);
-  --amber: #ff6b2b;
-  --amber-soft: rgba(255, 107, 43, 0.14);
-  --amber-border: rgba(255, 107, 43, 0.44);
-  --amber-border-strong: rgba(255, 107, 43, 0.65);
-  --green: #5ce67a;
-  --green-soft: rgba(92, 230, 122, 0.12);
-  --green-border: rgba(92, 230, 122, 0.40);
-  --red: #ff5468;
-  --red-soft: rgba(255, 84, 104, 0.14);
-  --red-border: rgba(255, 84, 104, 0.44);
-  --blue: #66a3ff;
-  --purple: #c28cff;
-  --tier2-bg: rgba(255, 107, 43, 0.08);
-  --backdrop-bg: rgba(6, 7, 9, 0.78);
-  --radius: 4px;
-  --shadow-panel: none;
-  --shadow-tooltip: 0 4px 0 rgba(0, 0, 0, 0.35), 0 14px 32px rgba(0, 0, 0, 0.5);
-  --shadow-modal: 0 4px 0 rgba(0, 0, 0, 0.45), 0 28px 64px rgba(0, 0, 0, 0.65);
+  --bg: #09090b;
+  --bg-deep: #000000;
+  --rail-bg: #121214;
+  --panel: #161618;
+  --panel-solid: #161618;
+  --panel-grad: #161618;
+  --input-bg: #222225;
+  --stat-bg: #1e1e21;
+  --tooltip-bg: rgba(24, 24, 27, 0.96);
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --text: #f5f5f7;
+  --muted: #a1a1a6;
+  --faint: #6e6e73;
+  --cyan: #ffb340;
+  --cyan-soft: rgba(255, 179, 64, 0.14);
+  --cyan-border: rgba(255, 179, 64, 0.40);
+  --amber: #38bdf8;
+  --amber-soft: rgba(56, 189, 248, 0.14);
+  --amber-border: rgba(56, 189, 248, 0.40);
+  --amber-border-strong: rgba(56, 189, 248, 0.56);
+  --green: #30d158;
+  --green-soft: rgba(48, 209, 88, 0.14);
+  --green-border: rgba(48, 209, 88, 0.38);
+  --red: #ff453a;
+  --red-soft: rgba(255, 69, 58, 0.14);
+  --red-border: rgba(255, 69, 58, 0.42);
+  --blue: #818cf8;
+  --purple: #bf5af2;
+  --tier2-bg: rgba(255, 179, 64, 0.07);
+  --backdrop-bg: rgba(0, 0, 0, 0.72);
+  --radius: 16px;
+  --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-tooltip: 0 12px 28px rgba(0, 0, 0, 0.5);
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.65);
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+}
+
+:root[data-style="solar"][data-mode="light"] {
+  color-scheme: light;
+  --bg: #f5f5f7;
+  --bg-deep: #ebebef;
+  --rail-bg: #ffffff;
+  --panel: #ffffff;
+  --panel-solid: #ffffff;
+  --panel-grad: #ffffff;
+  --input-bg: #f2f2f7;
+  --stat-bg: #f5f5f7;
+  --tooltip-bg: rgba(255, 255, 255, 0.98);
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.16);
+  --text: #1d1d1f;
+  --muted: #515154;
+  --faint: #86868b;
+  --cyan: #d97706;
+  --cyan-soft: rgba(217, 119, 6, 0.11);
+  --cyan-border: rgba(217, 119, 6, 0.36);
+  --amber: #0284c7;
+  --amber-soft: rgba(2, 132, 199, 0.11);
+  --amber-border: rgba(2, 132, 199, 0.36);
+  --amber-border-strong: rgba(2, 132, 199, 0.52);
+  --green: #16a34a;
+  --green-soft: rgba(22, 163, 74, 0.11);
+  --green-border: rgba(22, 163, 74, 0.34);
+  --red: #dc2626;
+  --red-soft: rgba(220, 38, 38, 0.10);
+  --red-border: rgba(220, 38, 38, 0.36);
+  --blue: #4f46e5;
+  --purple: #9333ea;
+  --tier2-bg: rgba(217, 119, 6, 0.06);
+  --backdrop-bg: rgba(29, 29, 31, 0.36);
+  --radius: 16px;
+  --shadow-panel: 0 2px 10px rgba(0, 0, 0, 0.04), 0 0 1px rgba(0, 0, 0, 0.06);
+  --shadow-tooltip: 0 12px 28px rgba(0, 0, 0, 0.12);
+  --shadow-modal: 0 24px 56px rgba(0, 0, 0, 0.18);
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -278,8 +282,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .style-option:focus-visible, .mode-option:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
 .style-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; border: 1px solid var(--line-strong); }
 .style-dot-classic { background: linear-gradient(135deg, #0b0f14 50%, #56d8db 50%); }
-.style-dot-prism { background: linear-gradient(135deg, #3df5e6 0%, #7aa2ff 52%, #c490ff 100%); border-color: rgba(255, 255, 255, 0.45); }
-.style-dot-studio { border-radius: 2px; background: linear-gradient(135deg, #f2ede3 50%, #d44e12 50%); border-color: var(--line-strong); }
+.style-dot-carbon { border-radius: 1px; background: linear-gradient(135deg, #161616 50%, #33b1ff 50%); border-color: var(--line-strong); }
+.style-dot-solar { background: linear-gradient(135deg, #ffb340 0%, #30d158 55%, #38bdf8 100%); border-color: var(--line-strong); }
 .mode-option svg { width: 11px; height: 11px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .topbar-status-row { display: inline-flex; align-items: center; gap: 8px; }
 .connection-badge, .read-only-tag, .diagnostic-badge { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 11px; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
@@ -643,685 +647,553 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 }
 
 /* ══════════════════════════════════════════════════════════════════════
-   STYLE 2: PRISM 11.2026 — SPATIAL BENTO LIQUID GLASS
-   Composition: Floating Capsule Topbar · Reversed Hero (Schematic Left)
-                Asymmetric 12-Col Bento Mosaic · Cinema Charts · Sticky Left Sidebar
+   STYLE 2: CARBON — IBM CARBON DESIGN SYSTEM + ANSI/ISA-101 SCADA
+   Composition: Sticky 56px UI Shell · Compact SCADA Overview Strip Hero
+                2px Geometry · 8px Grid · Tonal Layering · Underlined Tabs
    ══════════════════════════════════════════════════════════════════════ */
 
-:root[data-style="prism"][data-mode="dark"] body {
-  background:
-    radial-gradient(62% 52% at 10% 8%, rgba(61, 245, 230, 0.16) 0%, transparent 62%),
-    radial-gradient(56% 50% at 90% 10%, rgba(122, 162, 255, 0.18) 0%, transparent 64%),
-    radial-gradient(52% 46% at 58% 84%, rgba(196, 144, 255, 0.14) 0%, transparent 66%),
-    #050714;
+:root[data-style="carbon"] body {
+  background: var(--bg);
 }
-:root[data-style="prism"][data-mode="light"] body {
-  background:
-    radial-gradient(60% 52% at 12% 8%, rgba(45, 212, 191, 0.22) 0%, transparent 62%),
-    radial-gradient(58% 50% at 88% 12%, rgba(129, 140, 248, 0.20) 0%, transparent 64%),
-    radial-gradient(54% 48% at 55% 84%, rgba(251, 146, 60, 0.18) 0%, transparent 66%),
-    #eef2fb;
+:root[data-style="carbon"] .ambient {
+  display: none;
+  opacity: 0;
 }
-@keyframes prismDrift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(-24px, 18px, 0) scale(1.06); }
-}
-:root[data-style="prism"] .ambient-one {
-  width: 540px;
-  height: 540px;
-  background: var(--cyan);
-  filter: blur(110px);
-  opacity: .22;
-  animation: prismDrift 18s ease-in-out infinite;
-}
-:root[data-style="prism"] .ambient-two {
-  width: 520px;
-  height: 520px;
-  background: var(--purple);
-  filter: blur(115px);
-  opacity: .18;
-  animation: prismDrift 22s ease-in-out infinite reverse;
-}
-:root[data-style="prism"][data-mode="light"] .ambient-one,
-:root[data-style="prism"][data-mode="light"] .ambient-two {
-  opacity: .30;
-}
-
-/* Floating Sticky Capsule Topbar */
-:root[data-style="prism"] .topbar {
-  position: sticky;
-  top: 14px;
-  z-index: 30;
-  height: 68px;
-  margin: 14px 0 24px;
-  padding: 0 20px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--panel);
-  backdrop-filter: blur(26px) saturate(180%);
-  -webkit-backdrop-filter: blur(26px) saturate(180%);
-  box-shadow: var(--shadow-panel);
-}
-
-/* Unified Reversed Bento Hero Stage (Schematic Left, Copy Right) */
-:root[data-style="prism"] .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
-  align-items: center;
-  gap: 36px;
-  min-height: 0;
-  margin-bottom: 44px;
-  padding: 34px 38px;
-  border: 1px solid var(--line-strong);
-  border-radius: 32px;
-  background: var(--panel-grad);
-  backdrop-filter: blur(26px) saturate(175%);
-  -webkit-backdrop-filter: blur(26px) saturate(175%);
-  box-shadow: var(--shadow-panel);
-  position: relative;
-  overflow: hidden;
-}
-:root[data-style="prism"] .power-flow-card {
-  order: -1;
+:root[data-style="carbon"] .shell {
   width: 100%;
+  max-width: 1600px;
+  padding: 0 24px;
+}
+
+/* Sticky Carbon UI Shell Topbar */
+:root[data-style="carbon"] .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 56px;
+  margin: 0 -24px 16px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--rail-bg);
+}
+:root[data-style="carbon"] .style-switcher,
+:root[data-style="carbon"] .mode-switcher {
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  padding: 0;
+  gap: 0;
+  background: var(--bg);
+}
+:root[data-style="carbon"] .style-option,
+:root[data-style="carbon"] .mode-option {
+  border-radius: 0;
+  padding: 7px 11px;
+  border-right: 1px solid var(--line);
+}
+:root[data-style="carbon"] .style-option:last-child,
+:root[data-style="carbon"] .mode-option:last-child {
+  border-right: 0;
+}
+:root[data-style="carbon"] .style-option.is-active,
+:root[data-style="carbon"] .mode-option.is-active {
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--cyan);
+}
+:root[data-style="carbon"] .connection-badge,
+:root[data-style="carbon"] .read-only-tag,
+:root[data-style="carbon"] .diagnostic-badge,
+:root[data-style="carbon"] .icon-button {
+  border-radius: 2px;
+}
+
+/* Compact SCADA Overview Strip (No tall marketing banner — metrics above the fold) */
+:root[data-style="carbon"] .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+  align-items: center;
+  gap: 16px;
+  min-height: 0;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+}
+:root[data-style="carbon"] .hero-copy {
   max-width: none;
-  padding: 18px;
-  border-radius: 24px;
+}
+:root[data-style="carbon"] .eyebrow {
+  margin-bottom: 6px;
+}
+:root[data-style="carbon"] h1 {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+:root[data-style="carbon"] h1 br {
+  display: none;
+}
+:root[data-style="carbon"] h1 em {
+  margin-left: 8px;
+}
+:root[data-style="carbon"] .hero-description {
+  margin: 8px 0 12px;
+  font-size: 12px;
+  line-height: 1.45;
+  max-width: 720px;
+}
+:root[data-style="carbon"] .hero-meta {
+  gap: 10px 20px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+:root[data-style="carbon"] .power-flow-card {
+  width: 100%;
+  max-width: 340px;
+  justify-self: end;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
   background: var(--stat-bg);
 }
-:root[data-style="prism"] .hero-copy {
-  max-width: none;
+
+/* Dense 8px SCADA Grids & 2px Top Status Strips */
+:root[data-style="carbon"] .section-heading {
+  margin-bottom: 10px;
 }
-:root[data-style="prism"][data-mode="dark"] h1 em {
-  background: linear-gradient(120deg, #3df5e6 0%, #8eb4ff 55%, #c490ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+:root[data-style="carbon"] .section-heading h2,
+:root[data-style="carbon"] .panel-heading h2 {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
 }
-:root[data-style="prism"][data-mode="light"] h1 em {
-  background: linear-gradient(120deg, #0077b6 0%, #4f46e5 52%, #c026d3 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+:root[data-style="carbon"] .flow-grid {
+  gap: 8px;
+  margin-bottom: 24px;
 }
-:root[data-style="prism"] .hero-meta {
+:root[data-style="carbon"] .metric-card {
+  min-height: 148px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-top-width: 2px;
+  border-radius: 2px;
+  background: var(--panel);
+}
+:root[data-style="carbon"] .metric-pv { border-top-color: var(--cyan); }
+:root[data-style="carbon"] .metric-load { border-top-color: var(--amber); }
+:root[data-style="carbon"] .metric-grid { border-top-color: var(--blue); }
+:root[data-style="carbon"] .metric-battery { border-top-color: var(--green); }
+:root[data-style="carbon"] .metric-accent { display: none; }
+:root[data-style="carbon"] .metric-icon {
+  border-radius: 2px;
+}
+:root[data-style="carbon"] .metric-value {
+  margin-top: 16px;
+  font-size: 32px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+:root[data-style="carbon"] .metric-detail {
+  margin-top: 14px;
+}
+:root[data-style="carbon"] .load-track,
+:root[data-style="carbon"] .battery-track {
+  right: 16px;
+  bottom: 14px;
+  left: 16px;
+  border-radius: 0;
+}
+
+:root[data-style="carbon"] .operational-grid {
+  gap: 8px;
+  margin-bottom: 24px;
+}
+:root[data-style="carbon"] .operational-panel,
+:root[data-style="carbon"] .panel,
+:root[data-style="carbon"] .telemetry-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+}
+:root[data-style="carbon"] .dashboard-columns {
+  gap: 8px;
+  margin-bottom: 24px;
+}
+:root[data-style="carbon"] .side-column {
   gap: 8px;
 }
-:root[data-style="prism"] .hero-meta > span {
-  padding: 7px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--stat-bg);
+:root[data-style="carbon"] .telemetry-grid {
+  gap: 8px;
+  margin-bottom: 24px;
+}
+:root[data-style="carbon"] .telemetry-main {
+  font-size: 26px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-style="carbon"] .lower-grid {
+  gap: 8px;
+  margin-bottom: 24px;
 }
 
-/* Frosted Glass Surfaces & 3D Lift */
-:root[data-style="prism"] .metric-card,
-:root[data-style="prism"] .panel,
-:root[data-style="prism"] .modal-card,
-:root[data-style="prism"] .chart-tooltip {
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
+/* Carbon Rectangular Underlined Controls & Flat Inputs */
+:root[data-style="carbon"] .chart-controls,
+:root[data-style="carbon"] .outage-ranges {
+  border-radius: 2px;
+  padding: 0;
+  gap: 0;
+  background: var(--bg);
 }
-:root[data-style="prism"] .metric-card,
-:root[data-style="prism"] .panel {
-  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+:root[data-style="carbon"] .range-button,
+:root[data-style="carbon"] .outage-range-btn {
+  border-radius: 0;
+  padding: 7px 10px;
 }
-:root[data-style="prism"] .metric-card:hover,
-:root[data-style="prism"] .panel:hover {
-  transform: translateY(-3px);
-  border-color: var(--cyan-border);
+:root[data-style="carbon"] .range-button.is-active,
+:root[data-style="carbon"] .outage-range-btn.is-active {
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--cyan);
 }
-
-/* Asymmetric 12-Col Bento KPI Mosaic (Reordered: Load -> Battery -> PV -> Grid) */
-:root[data-style="prism"] .flow-grid {
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 52px;
+:root[data-style="carbon"] .preset-btn,
+:root[data-style="carbon"] .btn-secondary,
+:root[data-style="carbon"] .btn-primary,
+:root[data-style="carbon"] .btn-warning,
+:root[data-style="carbon"] .hold-confirm-btn,
+:root[data-style="carbon"] select,
+:root[data-style="carbon"] .ctrl-field input,
+:root[data-style="carbon"] .password-input-wrap input,
+:root[data-style="carbon"] .password-field > input,
+:root[data-style="carbon"] .password-toggle-btn,
+:root[data-style="carbon"] .flag-toggle,
+:root[data-style="carbon"] .tier2-details,
+:root[data-style="carbon"] .audit-row,
+:root[data-style="carbon"] .outage-item,
+:root[data-style="carbon"] .history-stat,
+:root[data-style="carbon"] .system-state,
+:root[data-style="carbon"] .control-banner,
+:root[data-style="carbon"] .lockout-alert,
+:root[data-style="carbon"] .onboarding-prefs,
+:root[data-style="carbon"] .chart-tooltip,
+:root[data-style="carbon"] .modal-card {
+  border-radius: 2px;
 }
-:root[data-style="prism"] .metric-load {
-  order: 1;
-  grid-column: span 7;
-  min-height: 215px;
+:root[data-style="carbon"] .onboarding-step-pill {
+  border-radius: 2px;
 }
-:root[data-style="prism"] .metric-battery {
-  order: 2;
-  grid-column: span 5;
-  min-height: 215px;
+:root[data-style="carbon"] .btn-primary {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: #161616;
 }
-:root[data-style="prism"] .metric-pv {
-  order: 3;
-  grid-column: span 5;
-  min-height: 192px;
+:root[data-style="carbon"][data-mode="light"] .btn-primary {
+  color: #ffffff;
 }
-:root[data-style="prism"] .metric-grid {
-  order: 4;
-  grid-column: span 7;
-  min-height: 192px;
+:root[data-style="carbon"] .flow-node rect,
+:root[data-style="carbon"] .flow-node circle {
+  fill: var(--bg);
+  stroke: var(--line-strong);
+  stroke-width: 1.25;
 }
-:root[data-style="prism"] .metric-load .metric-value {
-  font-size: 52px;
+:root[data-style="carbon"] .flow-node-center circle {
+  stroke: var(--cyan);
+  stroke-width: 1.75;
 }
-:root[data-style="prism"] .metric-battery .metric-value {
-  font-size: 46px;
+:root[data-style="carbon"] .flow-node-grid.is-outage rect {
+  fill: var(--amber-soft);
+  stroke: var(--amber);
 }
-:root[data-style="prism"][data-mode="dark"] .metric-pv .metric-value {
-  text-shadow: 0 0 26px rgba(61, 245, 230, 0.28);
-}
-:root[data-style="prism"][data-mode="dark"] .metric-load .metric-value {
-  text-shadow: 0 0 26px rgba(255, 170, 92, 0.24);
-}
-:root[data-style="prism"][data-mode="dark"] .metric-battery .metric-value {
-  text-shadow: 0 0 26px rgba(74, 242, 161, 0.24);
-}
-:root[data-style="prism"] .flow-node-center circle {
-  filter: drop-shadow(0 0 12px var(--cyan-border));
-}
-:root[data-style="prism"] .flow-line.is-forward,
-:root[data-style="prism"] .flow-line.is-reverse {
-  filter: drop-shadow(0 0 5px currentColor);
-}
-
-/* Cinema-Wide Operational Charts Deck */
-:root[data-style="prism"] .operational-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-:root[data-style="prism"] .operational-power {
-  grid-column: 1 / -1;
-}
-:root[data-style="prism"] .operational-power .operational-chart-wrap {
-  height: 260px;
-}
-
-/* Swapped Sticky-Left Telemetry Sidebar + Right History */
-:root[data-style="prism"] .dashboard-columns {
-  grid-template-columns: minmax(300px, 0.78fr) minmax(0, 1.92fr);
-  gap: 16px;
-  align-items: start;
-}
-:root[data-style="prism"] .side-column {
-  order: -1;
-  position: sticky;
-  top: 98px;
-}
-
-/* 2x2 Spacious Telemetry Pods & Pill Controls */
-:root[data-style="prism"] .telemetry-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-:root[data-style="prism"] .telemetry-main {
-  font-size: 36px;
-}
-:root[data-style="prism"] .chart-controls,
-:root[data-style="prism"] .outage-ranges,
-:root[data-style="prism"] .range-button,
-:root[data-style="prism"] .outage-range-btn {
-  border-radius: 999px;
-}
-:root[data-style="prism"] .preset-btn,
-:root[data-style="prism"] .btn-primary,
-:root[data-style="prism"] .btn-secondary,
-:root[data-style="prism"] .btn-warning {
-  border-radius: 14px;
+:root[data-style="carbon"] .status-dot,
+:root[data-style="carbon"] .state-orb,
+:root[data-style="carbon"] .operational-live i {
+  box-shadow: none;
 }
 
 @media (max-width: 1050px) {
-  :root[data-style="prism"] .topbar {
-    border-radius: 24px;
+  :root[data-style="carbon"] .shell {
+    padding: 0 16px;
+  }
+  :root[data-style="carbon"] .topbar {
     height: auto;
-    padding: 12px 16px;
+    min-height: 56px;
+    margin: 0 -16px 14px;
+    padding: 10px 16px;
   }
-  :root[data-style="prism"] .hero {
-    grid-template-columns: 1fr;
-    padding: 24px;
-    border-radius: 24px;
-  }
-  :root[data-style="prism"] .power-flow-card {
-    order: 0;
-  }
-  :root[data-style="prism"] .flow-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  :root[data-style="prism"] .metric-load,
-  :root[data-style="prism"] .metric-battery,
-  :root[data-style="prism"] .metric-pv,
-  :root[data-style="prism"] .metric-grid {
-    grid-column: span 1;
-    min-height: 185px;
-  }
-  :root[data-style="prism"] .metric-load .metric-value,
-  :root[data-style="prism"] .metric-battery .metric-value {
-    font-size: 37px;
-  }
-  :root[data-style="prism"] .dashboard-columns {
+  :root[data-style="carbon"] .hero {
     grid-template-columns: 1fr;
   }
-  :root[data-style="prism"] .side-column {
-    order: 0;
-    position: static;
+  :root[data-style="carbon"] .power-flow-card {
+    justify-self: stretch;
+    max-width: 420px;
   }
 }
 @media (max-width: 650px) {
-  :root[data-style="prism"] .topbar {
+  :root[data-style="carbon"] .topbar {
     position: static;
-    margin: 10px 0 18px;
-    border-radius: 20px;
   }
-  :root[data-style="prism"] .hero {
-    padding: 18px;
-    gap: 20px;
+  :root[data-style="carbon"] h1 br {
+    display: inline;
   }
-  :root[data-style="prism"] .flow-grid,
-  :root[data-style="prism"] .operational-grid,
-  :root[data-style="prism"] .telemetry-grid {
-    grid-template-columns: 1fr;
+  :root[data-style="carbon"] h1 em {
+    margin-left: 0;
   }
 }
 
 /* ══════════════════════════════════════════════════════════════════════
-   STYLE 3: STUDIO 11.2026 — SWISS COMMAND RAIL & HAIRLINE INSTRUMENT
-   Composition: Sticky 272px Left Command Rail · Architectural Masthead
-                0-Gap Hairline Instrument Matrices · Tactile Hardware Controls
+   STYLE 3: SOLAR — APPLE HIG + TESLA ENERGY + DIETER RAMS
+   Composition: Centered 1280px Calm Canvas · Segmented Controls
+                2×2 Large Tabular KPI Cards · Full-Width Power Chart
    ══════════════════════════════════════════════════════════════════════ */
 
-:root[data-style="studio"][data-mode="light"] body {
-  background-color: var(--bg);
-  background-image: radial-gradient(rgba(22, 20, 17, 0.12) 1px, transparent 1px);
-  background-size: 22px 22px;
+:root[data-style="solar"] body {
+  background: var(--bg);
 }
-:root[data-style="studio"][data-mode="dark"] body {
-  background-color: var(--bg);
-  background-image: radial-gradient(rgba(242, 239, 232, 0.07) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-:root[data-style="studio"] .ambient {
+:root[data-style="solar"] .ambient {
   display: none;
   opacity: 0;
 }
-
-/* Desktop 2-Column Workspace with Sticky Left Command Rail */
-@media (min-width: 1051px) {
-  :root[data-style="studio"] .shell {
-    width: 100%;
-    max-width: 1680px;
-    display: grid;
-    grid-template-columns: 272px minmax(0, 1fr);
-    align-items: start;
-  }
-  :root[data-style="studio"] .topbar {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow-y: auto;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 22px;
-    padding: 26px 20px;
-    border-bottom: 0;
-    border-right: 1.5px solid var(--line-strong);
-    background: var(--rail-bg);
-  }
-  :root[data-style="studio"] .brand {
-    font-size: 13px;
-    padding-bottom: 18px;
-    border-bottom: 1.5px solid var(--line-strong);
-  }
-  :root[data-style="studio"] .topbar-actions {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-    flex: 1;
-  }
-  :root[data-style="studio"] .appearance-controls {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-  :root[data-style="studio"] .style-switcher {
-    flex-direction: column;
-    align-items: stretch;
-    border-radius: 4px;
-    padding: 4px;
-    gap: 3px;
-    border: 1.5px solid var(--line-strong);
-    background: var(--panel-solid);
-  }
-  :root[data-style="studio"] .style-option {
-    justify-content: flex-start;
-    border-radius: 2px;
-    padding: 9px 10px;
-    font-weight: 600;
-  }
-  :root[data-style="studio"] .style-option.is-active {
-    box-shadow: inset 3px 0 0 var(--cyan);
-  }
-  :root[data-style="studio"] .mode-switcher {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    border-radius: 4px;
-    padding: 3px;
-    border: 1.5px solid var(--line-strong);
-    background: var(--panel-solid);
-  }
-  :root[data-style="studio"] .mode-option {
-    border-radius: 2px;
-    justify-content: center;
-    padding: 8px 6px;
-  }
-  :root[data-style="studio"] .language-switcher {
-    justify-content: center;
-    padding: 7px 10px;
-    border: 1px solid var(--line-strong);
-    border-radius: 4px;
-    background: var(--panel-solid);
-  }
-  :root[data-style="studio"] .topbar-status-row {
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  :root[data-style="studio"] .connection-badge {
-    flex: 1;
-    justify-content: center;
-    border-radius: 4px;
-    border-color: var(--line-strong);
-    background: var(--panel-solid);
-  }
-  :root[data-style="studio"] .icon-button {
-    border-radius: 4px;
-    border-color: var(--line-strong);
-    background: var(--panel-solid);
-  }
-  :root[data-style="studio"] main {
-    grid-column: 2;
-    min-width: 0;
-    padding: 26px 34px 20px;
-  }
-  :root[data-style="studio"] .footer {
-    grid-column: 2;
-    padding: 16px 34px 28px;
-    border-top: 1.5px solid var(--line-strong);
-  }
+:root[data-style="solar"] .shell {
+  width: min(1280px, calc(100% - 48px));
+}
+:root[data-style="solar"] .topbar {
+  height: 76px;
+  border-bottom: 1px solid var(--line);
 }
 
-/* Swiss Editorial Masthead & 3-Cell Spec Bar */
-:root[data-style="studio"] .hero {
+/* Apple UISegmentedControl Style Switchers */
+:root[data-style="solar"] .style-switcher,
+:root[data-style="solar"] .mode-switcher {
+  border: 0;
+  border-radius: 10px;
+  padding: 3px;
+  background: var(--input-bg);
+}
+:root[data-style="solar"] .style-option,
+:root[data-style="solar"] .mode-option {
+  border-radius: 7px;
+  padding: 6px 11px;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+:root[data-style="solar"] .style-option.is-active,
+:root[data-style="solar"] .mode-option.is-active {
+  background: var(--panel-solid);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+:root[data-style="solar"][data-mode="dark"] .style-option.is-active,
+:root[data-style="solar"][data-mode="dark"] .mode-option.is-active {
+  background: #2c2c2e;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+/* Clean Tesla/Apple Hero Stage */
+:root[data-style="solar"] .hero {
   min-height: 0;
-  padding: 8px 0 28px;
-  margin-bottom: 32px;
-  border-bottom: 1.5px solid var(--line-strong);
-  gap: 28px;
-  align-items: stretch;
+  padding: 40px 0 36px;
+  gap: 40px;
 }
-:root[data-style="studio"] h1 {
-  font-weight: 650;
-  letter-spacing: -0.055em;
-  font-size: clamp(38px, 4.4vw, 68px);
-}
-:root[data-style="studio"] .hero-meta {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
-  border: 1.5px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--panel-solid);
-  overflow: hidden;
-}
-:root[data-style="studio"] .hero-meta > span {
-  display: grid;
-  gap: 4px;
-  padding: 10px 12px;
-  border-right: 1px solid var(--line);
-  min-width: 0;
-}
-:root[data-style="studio"] .hero-meta > span:last-child {
-  border-right: 0;
-}
-:root[data-style="studio"] .hero-meta strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-:root[data-style="studio"] .power-flow-card {
-  border: 1.5px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--panel-solid);
-  box-shadow: none;
-}
-
-/* Inverted Index Kickers & Bold Tabular Typography */
-:root[data-style="studio"] .section-kicker {
-  display: inline-block;
-  padding: 2px 7px;
-  border-radius: 2px;
-  background: var(--text);
-  color: var(--bg);
+:root[data-style="solar"] h1 {
+  font-size: clamp(40px, 4.8vw, 64px);
   font-weight: 600;
-  letter-spacing: .12em;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
 }
-:root[data-style="studio"] .section-heading h2,
-:root[data-style="studio"] .panel-heading h2 {
-  font-weight: 600;
+:root[data-style="solar"] .hero-description {
+  font-size: 15px;
+  line-height: 1.55;
 }
-:root[data-style="studio"] .metric-value,
-:root[data-style="studio"] .telemetry-main {
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+:root[data-style="solar"] .power-flow-card {
+  width: min(410px, 100%);
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--panel);
+  box-shadow: var(--shadow-panel);
 }
-
-/* 0-Gap Hairline KPI Matrix with 4px Left Signal Strips */
-:root[data-style="studio"] .flow-grid {
-  gap: 0;
-  border: 1.5px solid var(--line-strong);
-  border-radius: 4px;
-  overflow: hidden;
-  background: var(--panel-solid);
-  margin-bottom: 38px;
+:root[data-style="solar"] .flow-node rect,
+:root[data-style="solar"] .flow-node circle {
+  fill: var(--stat-bg);
+  stroke: var(--line-strong);
+  stroke-width: 1.25;
 }
-:root[data-style="studio"] .metric-card {
-  border: 0;
-  border-right: 1px solid var(--line);
-  border-radius: 0;
-  box-shadow: none;
-  background: transparent;
-  padding-left: 22px;
-}
-:root[data-style="studio"] .metric-card:last-child {
-  border-right: 0;
-}
-:root[data-style="studio"] .metric-pv { border-left: 4px solid var(--cyan); }
-:root[data-style="studio"] .metric-load { border-left: 4px solid var(--amber); }
-:root[data-style="studio"] .metric-grid { border-left: 4px solid var(--blue); }
-:root[data-style="studio"] .metric-battery { border-left: 4px solid var(--green); }
-:root[data-style="studio"] .metric-accent {
-  display: none;
-}
-:root[data-style="studio"] .metric-icon {
-  border-radius: 2px;
-  border: 1px solid currentColor;
-}
-
-/* 0-Gap Unified 3-Oscilloscope Chassis & 4-Column Spec Sheet Chassis */
-:root[data-style="studio"] .operational-grid {
-  grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, .875fr));
-  gap: 0;
-  border: 1.5px solid var(--line-strong);
-  border-radius: 4px;
-  overflow: hidden;
-  background: var(--panel-solid);
-  margin-bottom: 38px;
-}
-:root[data-style="studio"] .operational-panel {
-  border: 0;
-  border-right: 1px solid var(--line);
-  border-radius: 0;
-  box-shadow: none;
-  background: transparent;
-}
-:root[data-style="studio"] .operational-panel:last-child {
-  border-right: 0;
-}
-:root[data-style="studio"] .telemetry-grid {
-  gap: 0;
-  border: 1.5px solid var(--line-strong);
-  border-radius: 4px;
-  overflow: hidden;
-  background: var(--panel-solid);
-  margin-bottom: 38px;
-}
-:root[data-style="studio"] .telemetry-card {
-  border: 0;
-  border-right: 1px solid var(--line);
-  border-radius: 0;
-  box-shadow: none;
-  background: transparent;
-}
-:root[data-style="studio"] .telemetry-card:last-child {
-  border-right: 0;
-}
-:root[data-style="studio"] .panel {
-  border: 1.5px solid var(--line-strong);
-  border-radius: 4px;
-  box-shadow: none;
-}
-:root[data-style="studio"] .operational-panel,
-:root[data-style="studio"] .telemetry-card {
-  border: 0;
-  border-right: 1px solid var(--line);
-  border-radius: 0;
-}
-:root[data-style="studio"] .operational-panel:last-child,
-:root[data-style="studio"] .telemetry-card:last-child {
-  border-right: 0;
-}
-
-/* Solid Hardware Indicator LEDs & Tactile Controls */
-:root[data-style="studio"] .status-dot,
-:root[data-style="studio"] .state-orb,
-:root[data-style="studio"] .operational-live i {
-  box-shadow: 0 0 0 3px var(--amber-soft);
-}
-:root[data-style="studio"] .connection-badge[data-state="online"] .status-dot,
-:root[data-style="studio"] .system-state[data-state="online"] .state-orb,
-:root[data-style="studio"] .operational-live[data-state="online"] i {
-  box-shadow: 0 0 0 3px var(--green-soft);
-}
-:root[data-style="studio"] .connection-badge[data-state="offline"] .status-dot,
-:root[data-style="studio"] .system-state[data-state="offline"] .state-orb,
-:root[data-style="studio"] .operational-live[data-state="offline"] i {
-  box-shadow: 0 0 0 3px var(--red-soft);
-}
-:root[data-style="studio"] .preset-btn,
-:root[data-style="studio"] .btn-secondary,
-:root[data-style="studio"] .btn-primary,
-:root[data-style="studio"] .btn-warning,
-:root[data-style="studio"] .range-button.is-active,
-:root[data-style="studio"] .outage-range-btn.is-active {
-  border-radius: 3px;
-  box-shadow: 0 2px 0 var(--line-strong);
-}
-:root[data-style="studio"] .preset-btn:active:not(:disabled),
-:root[data-style="studio"] .btn-secondary:active:not(:disabled),
-:root[data-style="studio"] .btn-primary:active:not(:disabled),
-:root[data-style="studio"] .btn-warning:active:not(:disabled) {
-  transform: translateY(1px);
-  box-shadow: none;
-}
-
-/* Crisp Schematic SVG Nodes */
-:root[data-style="studio"][data-mode="light"] .flow-node rect,
-:root[data-style="studio"][data-mode="light"] .flow-node circle {
-  fill: #ffffff;
-  stroke: rgba(22, 20, 17, 0.36);
-  stroke-width: 1.6;
-}
-:root[data-style="studio"][data-mode="dark"] .flow-node rect,
-:root[data-style="studio"][data-mode="dark"] .flow-node circle {
-  fill: #0f1114;
-  stroke: rgba(242, 239, 232, 0.34);
-  stroke-width: 1.6;
-}
-:root[data-style="studio"] .flow-node-center circle {
+:root[data-style="solar"] .flow-node-center circle {
+  fill: var(--panel);
   stroke: var(--cyan);
   stroke-width: 2;
 }
-:root[data-style="studio"] .flow-node-grid.is-outage rect {
-  fill: var(--amber-soft);
-  stroke: var(--amber);
+:root[data-style="solar"] .flow-node-grid.is-outage rect {
+  fill: var(--red-soft);
+  stroke: var(--red);
+}
+
+/* Large Readable 2×2 Residential Energy Cards */
+:root[data-style="solar"] .section-heading h2,
+:root[data-style="solar"] .panel-heading h2 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+:root[data-style="solar"] .flow-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 44px;
+}
+:root[data-style="solar"] .metric-card {
+  min-height: 196px;
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: var(--shadow-panel);
+}
+:root[data-style="solar"] .metric-accent {
+  display: none;
+}
+:root[data-style="solar"] .metric-icon {
+  border-radius: 10px;
+  width: 28px;
+  height: 28px;
+}
+:root[data-style="solar"] .metric-value {
+  margin-top: 22px;
+  font-size: 46px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+:root[data-style="solar"] .metric-unit {
+  font-family: var(--sans);
+  font-size: 13px;
+}
+:root[data-style="solar"] .metric-detail {
+  margin-top: 18px;
+  font-size: 11px;
+}
+:root[data-style="solar"] .load-track,
+:root[data-style="solar"] .battery-track {
+  right: 28px;
+  bottom: 22px;
+  left: 28px;
+  height: 4px;
+}
+
+/* Full-Width Primary Power Flow Chart Over 2-Col Battery + Thermal */
+:root[data-style="solar"] .operational-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 44px;
+}
+:root[data-style="solar"] .operational-power {
+  grid-column: 1 / -1;
+}
+:root[data-style="solar"] .operational-power .operational-chart-wrap {
+  height: 256px;
+}
+:root[data-style="solar"] .panel,
+:root[data-style="solar"] .telemetry-card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: var(--shadow-panel);
+}
+:root[data-style="solar"] .telemetry-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 44px;
+}
+:root[data-style="solar"] .telemetry-main {
+  font-size: 34px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-style="solar"] .chart-controls,
+:root[data-style="solar"] .outage-ranges {
+  border: 0;
+  border-radius: 10px;
+  padding: 3px;
+  background: var(--input-bg);
+}
+:root[data-style="solar"] .range-button,
+:root[data-style="solar"] .outage-range-btn {
+  border-radius: 7px;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+:root[data-style="solar"] .range-button.is-active,
+:root[data-style="solar"] .outage-range-btn.is-active {
+  background: var(--panel-solid);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+:root[data-style="solar"][data-mode="dark"] .range-button.is-active,
+:root[data-style="solar"][data-mode="dark"] .outage-range-btn.is-active {
+  background: #2c2c2e;
+}
+:root[data-style="solar"] .preset-btn,
+:root[data-style="solar"] .btn-secondary,
+:root[data-style="solar"] .btn-primary,
+:root[data-style="solar"] .btn-warning,
+:root[data-style="solar"] .hold-confirm-btn {
+  border-radius: 12px;
+}
+:root[data-style="solar"] .btn-primary {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: #111111;
+}
+:root[data-style="solar"][data-mode="light"] .btn-primary {
+  color: #ffffff;
+}
+:root[data-style="solar"] .modal-card {
+  border-radius: 22px;
+}
+:root[data-style="solar"] .status-dot,
+:root[data-style="solar"] .state-orb,
+:root[data-style="solar"] .operational-live i {
+  box-shadow: none;
 }
 
 @media (max-width: 1050px) {
-  :root[data-style="studio"] .topbar {
-    border-bottom: 1.5px solid var(--line-strong);
+  :root[data-style="solar"] .shell {
+    width: calc(100% - 32px);
   }
-  :root[data-style="studio"] .style-switcher,
-  :root[data-style="studio"] .mode-switcher {
-    border-radius: 4px;
-    border-color: var(--line-strong);
+  :root[data-style="solar"] .hero {
+    padding: 28px 0 24px;
+    gap: 24px;
   }
-  :root[data-style="studio"] .style-option,
-  :root[data-style="studio"] .mode-option {
-    border-radius: 2px;
-  }
-  :root[data-style="studio"] .flow-grid,
-  :root[data-style="studio"] .telemetry-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  :root[data-style="studio"] .metric-card,
-  :root[data-style="studio"] .telemetry-card {
-    border-bottom: 1px solid var(--line);
-  }
-  :root[data-style="studio"] .metric-card:nth-child(2n),
-  :root[data-style="studio"] .telemetry-card:nth-child(2n) {
-    border-right: 0;
-  }
-  :root[data-style="studio"] .metric-card:nth-last-child(-n+2),
-  :root[data-style="studio"] .telemetry-card:nth-last-child(-n+2) {
-    border-bottom: 0;
-  }
-  :root[data-style="studio"] .operational-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  :root[data-style="studio"] .operational-power {
-    grid-column: 1 / -1;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+  :root[data-style="solar"] .power-flow-card {
+    width: 100%;
+    max-width: 440px;
   }
 }
 @media (max-width: 650px) {
-  :root[data-style="studio"] .hero-meta {
+  :root[data-style="solar"] .shell {
+    width: calc(100% - 24px);
+  }
+  :root[data-style="solar"] .flow-grid,
+  :root[data-style="solar"] .operational-grid,
+  :root[data-style="solar"] .telemetry-grid {
     grid-template-columns: 1fr;
   }
-  :root[data-style="studio"] .hero-meta > span {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+  :root[data-style="solar"] .metric-card {
+    padding: 20px;
+    min-height: 168px;
   }
-  :root[data-style="studio"] .hero-meta > span:last-child {
-    border-bottom: 0;
+  :root[data-style="solar"] .metric-value {
+    font-size: 38px;
   }
-  :root[data-style="studio"] .flow-grid,
-  :root[data-style="studio"] .operational-grid,
-  :root[data-style="studio"] .telemetry-grid {
-    grid-template-columns: 1fr;
-  }
-  :root[data-style="studio"] .metric-card,
-  :root[data-style="studio"] .operational-panel,
-  :root[data-style="studio"] .telemetry-card {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  :root[data-style="studio"] .metric-card:last-child,
-  :root[data-style="studio"] .operational-panel:last-child,
-  :root[data-style="studio"] .telemetry-card:last-child {
-    border-bottom: 0;
+  :root[data-style="solar"] .load-track,
+  :root[data-style="solar"] .battery-track {
+    right: 20px;
+    left: 20px;
   }
 }
 

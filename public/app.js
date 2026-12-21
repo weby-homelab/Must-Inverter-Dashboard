@@ -8,11 +8,11 @@
       "language.label": "Мова",
       "style.switcher": "Стиль інтерфейсу",
       "style.classic": "CLASSIC",
-      "style.prism": "PRISM",
-      "style.studio": "STUDIO",
+      "style.carbon": "CARBON",
+      "style.solar": "SOLAR",
       "style.classic_desc": "Класичний · MUST Power Desk",
-      "style.prism_desc": "Prism 2026 · Spatial Bento Glass",
-      "style.studio_desc": "Studio 2026 · Swiss Command Rail",
+      "style.carbon_desc": "Carbon · IBM SCADA Телеметрія",
+      "style.solar_desc": "Solar · Apple / Tesla Energy",
       "mode.switcher": "Колірний режим",
       "mode.dark": "DARK",
       "mode.light": "LIGHT",
@@ -330,11 +330,11 @@
       "language.label": "Language",
       "style.switcher": "Interface style",
       "style.classic": "CLASSIC",
-      "style.prism": "PRISM",
-      "style.studio": "STUDIO",
+      "style.carbon": "CARBON",
+      "style.solar": "SOLAR",
       "style.classic_desc": "Classic · MUST Power Desk",
-      "style.prism_desc": "Prism 2026 · Spatial Bento Glass",
-      "style.studio_desc": "Studio 2026 · Swiss Command Rail",
+      "style.carbon_desc": "Carbon · IBM SCADA Telemetry",
+      "style.solar_desc": "Solar · Apple / Tesla Energy",
       "mode.switcher": "Color mode",
       "mode.dark": "DARK",
       "mode.light": "LIGHT",
@@ -687,15 +687,15 @@
   const LIVE_BUFFER_MS = 6 * 60 * 60 * 1000;
   const MAX_OPERATIONAL_POINTS = 2400;
 
-  const VALID_STYLES = ["classic", "prism", "studio"];
+  const VALID_STYLES = ["classic", "carbon", "solar"];
   const VALID_MODES = ["dark", "light"];
   const THEME_META_COLORS = {
     "classic:dark": "#0b0f14",
     "classic:light": "#f3f6f9",
-    "prism:dark": "#050714",
-    "prism:light": "#eef2fb",
-    "studio:dark": "#111214",
-    "studio:light": "#f2ede3",
+    "carbon:dark": "#161616",
+    "carbon:light": "#f4f4f4",
+    "solar:dark": "#09090b",
+    "solar:light": "#f5f5f7",
   };
   const THEME_PALETTES = {
     "classic:dark": {
@@ -724,57 +724,57 @@
       fillAlpha: 0.20,
       lineWidth: 2,
     },
-    "prism:dark": {
-      cyan: "#3df5e6",
-      amber: "#ffaa5c",
-      green: "#4af2a1",
-      red: "#ff6b8b",
-      blue: "#7aa2ff",
-      purple: "#c490ff",
-      grid: "rgba(164, 192, 255, .11)",
-      axis: "#8d9fc9",
-      zero: "rgba(242, 246, 255, .30)",
-      fillAlpha: 0.28,
+    "carbon:dark": {
+      cyan: "#33b1ff",
+      amber: "#f1c21b",
+      green: "#42be65",
+      red: "#fa4d56",
+      blue: "#78a9ff",
+      purple: "#be95ff",
+      grid: "rgba(244, 244, 244, .10)",
+      axis: "#8d8d8d",
+      zero: "rgba(244, 244, 244, .28)",
+      fillAlpha: 0.14,
+      lineWidth: 1.8,
+    },
+    "carbon:light": {
+      cyan: "#0072c3",
+      amber: "#b28600",
+      green: "#198038",
+      red: "#da1e28",
+      blue: "#0f62fe",
+      purple: "#6929c4",
+      grid: "rgba(22, 22, 22, .10)",
+      axis: "#6f6f6f",
+      zero: "rgba(22, 22, 22, .30)",
+      fillAlpha: 0.12,
+      lineWidth: 1.8,
+    },
+    "solar:dark": {
+      cyan: "#ffb340",
+      amber: "#38bdf8",
+      green: "#30d158",
+      red: "#ff453a",
+      blue: "#818cf8",
+      purple: "#bf5af2",
+      grid: "rgba(255, 255, 255, .08)",
+      axis: "#6e6e73",
+      zero: "rgba(245, 245, 247, .24)",
+      fillAlpha: 0.20,
       lineWidth: 2.2,
     },
-    "prism:light": {
-      cyan: "#0077b6",
-      amber: "#d45b00",
-      green: "#0d8a55",
-      red: "#d62858",
-      blue: "#3b5bdb",
-      purple: "#6d38e8",
-      grid: "rgba(36, 58, 120, .11)",
-      axis: "#465475",
-      zero: "rgba(16, 24, 45, .28)",
-      fillAlpha: 0.22,
-      lineWidth: 2.2,
-    },
-    "studio:dark": {
-      cyan: "#2de2c6",
-      amber: "#ff6b2b",
-      green: "#5ce67a",
-      red: "#ff5468",
-      blue: "#66a3ff",
-      purple: "#c28cff",
-      grid: "rgba(242, 239, 232, .10)",
-      axis: "#a19d94",
-      zero: "rgba(242, 239, 232, .32)",
-      fillAlpha: 0.18,
-      lineWidth: 2,
-    },
-    "studio:light": {
-      cyan: "#1e4fd6",
-      amber: "#d44e12",
-      green: "#127846",
-      red: "#c62828",
-      blue: "#0d7490",
-      purple: "#6b3cd4",
-      grid: "rgba(22, 20, 17, .11)",
-      axis: "#50493e",
-      zero: "rgba(22, 20, 17, .38)",
+    "solar:light": {
+      cyan: "#d97706",
+      amber: "#0284c7",
+      green: "#16a34a",
+      red: "#dc2626",
+      blue: "#4f46e5",
+      purple: "#9333ea",
+      grid: "rgba(0, 0, 0, .08)",
+      axis: "#86868b",
+      zero: "rgba(29, 29, 31, .26)",
       fillAlpha: 0.16,
-      lineWidth: 2,
+      lineWidth: 2.2,
     },
   };
 
@@ -886,8 +886,6 @@
     try {
       const saved = localStorage.getItem("must-power-desk-style");
       if (VALID_STYLES.includes(saved)) return saved;
-      const legacy = localStorage.getItem("must-power-desk-theme");
-      if (legacy === "prism" || legacy === "studio") return legacy;
       return "classic";
     } catch (error) {
       return "classic";
@@ -899,7 +897,7 @@
       const saved = localStorage.getItem("must-power-desk-mode");
       if (VALID_MODES.includes(saved)) return saved;
       const legacy = localStorage.getItem("must-power-desk-theme");
-      if (legacy === "light" || legacy === "studio") return "light";
+      if (legacy === "light") return "light";
       return "dark";
     } catch (error) {
       return "dark";

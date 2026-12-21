@@ -329,8 +329,10 @@ class HttpTests(unittest.TestCase):
                 self.assertIn('id="unlockModal"', html)
                 self.assertIn('id="changePasswordModal"', html)
                 self.assertNotIn(" style=", html)
-                for style in ("classic", "prism", "studio"):
+                for style in ("classic", "carbon", "solar"):
                     self.assertIn(f'data-style-choice="{style}"', html)
+                for removed in ("prism", "studio"):
+                    self.assertNotIn(f'data-style-choice="{removed}"', html)
                 for mode in ("dark", "light"):
                     self.assertIn(f'data-mode-choice="{mode}"', html)
 
@@ -339,12 +341,14 @@ class HttpTests(unittest.TestCase):
                     css = response.read().decode("utf-8")
                 for selector in (
                     ':root[data-style="classic"][data-mode="light"]',
-                    ':root[data-style="prism"][data-mode="dark"]',
-                    ':root[data-style="prism"][data-mode="light"]',
-                    ':root[data-style="studio"][data-mode="dark"]',
-                    ':root[data-style="studio"][data-mode="light"]',
+                    ':root[data-style="carbon"][data-mode="dark"]',
+                    ':root[data-style="carbon"][data-mode="light"]',
+                    ':root[data-style="solar"][data-mode="dark"]',
+                    ':root[data-style="solar"][data-mode="light"]',
                 ):
                     self.assertIn(selector, css)
+                self.assertNotIn('data-style="prism"', css)
+                self.assertNotIn('data-style="studio"', css)
 
                 with urllib.request.urlopen(f"{url}/assets/app.js", timeout=3) as response:
                     self.assertEqual(response.status, 200)
@@ -356,10 +360,10 @@ class HttpTests(unittest.TestCase):
                 for combo in (
                     "classic:dark",
                     "classic:light",
-                    "prism:dark",
-                    "prism:light",
-                    "studio:dark",
-                    "studio:light",
+                    "carbon:dark",
+                    "carbon:light",
+                    "solar:dark",
+                    "solar:light",
                 ):
                     self.assertIn(f'"{combo}"', js)
             finally:

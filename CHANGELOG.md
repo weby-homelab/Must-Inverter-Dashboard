@@ -2,6 +2,13 @@
 
 All notable changes to **MUST Power Desk** are documented in this file.
 
+## [v0.4.1] - 2026-12-21
+
+- Replaced `PRISM` and `STUDIO` UI styles with two distinct, production-grade design systems (each with full `DARK` and `LIGHT` modes alongside `CLASSIC`):
+  - **`CARBON`** — inspired by IBM Carbon Design System and ANSI/ISA-101 High-Performance SCADA: calm tonal layering (Gray 100 → 90 → 80 dark; Gray 10 → White light), sticky 56px UI shell topbar, compact SCADA overview strip keeping live KPIs above the fold, crisp `2px` corners, `8px` gutters, `2px` top status bars, and bottom-underlined active tabs.
+  - **`SOLAR`** — inspired by Apple Human Interface Guidelines, Tesla Energy, and Dieter Rams ("Less, but Better"): obsidian dark / ceramic light canvas, zero ambient blobs, semantic energy colors (Solar Gold PV, Sky Blue Load, Green Battery, Indigo Grid, Red Outage), Apple segmented controls, large `2×2` tabular KPI cards (`46px`), and a full-width primary Power Flow chart above the Battery/Thermal pair.
+- Updated `#styleSwitcher`, onboarding style picker, Canvas chart palettes, `<meta name="theme-color">`, `UKR | ENG` labels, and `tests/test_http.py` coverage.
+
 ## [v0.4.0] - 2026-12-21
 
 - Added password-protected inverter control (`MUST_ENABLE_WRITE=true` by default; remains locked until password setup and unlock; set `MUST_ENABLE_WRITE=false` for a hard server-side Read-Only mode).
