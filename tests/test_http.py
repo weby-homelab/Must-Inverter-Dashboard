@@ -1,10 +1,12 @@
 import http.cookiejar
 import json
+import re
 import tempfile
 import threading
 import unittest
 import urllib.error
 import urllib.request
+from html.parser import HTMLParser
 from pathlib import Path
 
 from must_dashboard import __version__
@@ -370,6 +372,95 @@ class HttpTests(unittest.TestCase):
                 server.shutdown()
                 server.server_close()
                 thread.join(timeout=3)
+
+    def test_ukrainian_localization_is_complete_and_clean(self):
+        base_dir = Path(__file__).resolve().parents[1]
+        html = (base_dir / "public" / "index.html").read_text(encoding="utf-8")
+        js = (base_dir / "public" / "app.js").read_text(encoding="utf-8")
+
+        def extract_object_dict(source: str, const_name: str, lang: str) -> dict[str, str]:
+            block_match = re.search(rf"const {const_name} = \{{([\s\S]*?)\n  \}};", source)
+            self.assertIsNotNone(block_match, f"Missing {const_name} dictionary")
+            assert block_match is not None
+            lang_match = re.search(rf"\n    {lang}: \{{([\s\S]*?)\n    \}},", block_match.group(1))
+            self.assertIsNotNone(lang_match, f"Missing {const_name}.{lang}")
+            assert lang_match is not None
+            entries: dict[str, str] = {}
+            for line in lang_match.group(1).splitlines():
+                line = line.strip()
+                if not line:
+                    continue
+                pair = re.match(r'(?:"([^"]+)"|([a-zA-Z0-9_]+)):\s*"((?:\\.|[^"\\])*)",?$', line)
+                self.assertIsNotNone(pair, f"Unparseable {const_name}.{lang} line: {line}")
+                assert pair is not None
+                key = pair.group(1) or pair.group(2)
+                value = json.loads(f'"{pair.group(3)}"')
+                entries[key] = value
+            return entries
+
+        tr_uk = extract_object_dict(js, "translations", "uk")
+        tr_en = extract_object_dict(js, "translations", "en")
+        self.assertEqual(set(tr_uk.keys()), set(tr_en.keys()))
+
+        fl_uk = extract_object_dict(js, "flagLabels", "uk")
+        fl_en = extract_object_dict(js, "flagLabels", "en")
+        self.assertEqual(set(fl_uk.keys()), set(fl_en.keys()))
+
+        used_keys = set(re.findall(r'data-i18n(?:-[a-z-]+)?="([^"]+)"', html))
+        self.assertTrue(used_keys)
+        self.assertEqual(sorted(used_keys - set(tr_uk.keys())), [])
+        self.assertEqual(sorted(used_keys - set(tr_en.keys())), [])
+
+        def strip_allowed(text: str) -> str:
+            cleaned = re.sub(r"\{(min|time|len|count)\}", "", text)
+            cleaned = re.sub(r"\b(MUST|PV18-3224 VPM II)\b", "", cleaned)
+            return cleaned.replace("°C", "")
+
+        for key, value in tr_uk.items():
+            self.assertIsNone(
+                re.search(r"[A-Za-z]", strip_allowed(value)),
+                f"Leftover Latin text in translations.uk[{key!r}]: {value!r}",
+            )
+        for key, value in fl_uk.items():
+            self.assertIsNone(
+                re.search(r"[A-Za-z]", strip_allowed(value)),
+                f"Leftover Latin text in flagLabels.uk[{key!r}]: {value!r}",
+            )
+
+        class VisibleTextExtractor(HTMLParser):
+            def __init__(self) -> None:
+                super().__init__()
+                self.skip = False
+                self.texts: list[str] = []
+                self.attrs: list[tuple[str, str, str]] = []
+
+            def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+                if tag in ("script", "style"):
+                    self.skip = True
+                for name, val in attrs:
+                    if name in ("title", "aria-label", "placeholder", "label") and val:
+                        self.attrs.append((tag, name, val))
+
+            def handle_endtag(self, tag: str) -> None:
+                if tag in ("script", "style"):
+                    self.skip = False
+
+            def handle_data(self, data: str) -> None:
+                if not self.skip and data.strip():
+                    self.texts.append(data.strip())
+
+        parser = VisibleTextExtractor()
+        parser.feed(html)
+        for text in parser.texts:
+            self.assertIsNone(
+                re.search(r"[A-Za-z]", strip_allowed(text)),
+                f"Leftover Latin text in index.html: {text!r}",
+            )
+        for tag, attr, value in parser.attrs:
+            self.assertIsNone(
+                re.search(r"[A-Za-z]", strip_allowed(value)),
+                f"Leftover Latin attribute in index.html <{tag} {attr}={value!r}>",
+            )
 
 
 if __name__ == "__main__":
