@@ -6,7 +6,7 @@ Wants=local-fs.target
 [Service]
 Type=simple
 # The one required device permission is supplied through dialout; inverter
-# writes remain disabled unless MUST_ENABLE_WRITE=true is configured.
+# writes are password-protected (set MUST_ENABLE_WRITE=false for hard Read-Only).
 User=mustdash
 Group=mustdash
 SupplementaryGroups=dialout

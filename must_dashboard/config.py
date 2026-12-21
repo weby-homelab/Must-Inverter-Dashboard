@@ -69,10 +69,18 @@ class Settings:
     serial_timeout: float
     inter_request_delay: float
     retention_days: int
-    enable_write: bool = False
+    enable_write: bool = True
     write_unlock_ttl: int = 300
     write_cooldown: float = 3.0
     max_writes_per_hour: int = 30
+    control_password_hash: str = ""
+    setup_token: str = ""
+    auth_max_attempts: int = 5
+    auth_failure_window_seconds: int = 900
+    auth_lockout_seconds: int = 1800
+    auth_recidivism_seconds: int = 86400
+    auth_recidivism_window_seconds: int = 604800
+    trust_proxy_headers: bool = False
     telegram_enabled: bool = False
     telegram_bot_token: str = ""
     telegram_chat_id: str = ""
@@ -102,10 +110,18 @@ class Settings:
             serial_timeout=_float_env("MUST_SERIAL_TIMEOUT", 2.5, 0.2),
             inter_request_delay=_float_env("MUST_INTER_REQUEST_DELAY", 0.5, 0.0),
             retention_days=_int_env("MUST_RETENTION_DAYS", 730, 1),
-            enable_write=_bool_env("MUST_ENABLE_WRITE", False),
+            enable_write=_bool_env("MUST_ENABLE_WRITE", True),
             write_unlock_ttl=_int_env("MUST_WRITE_UNLOCK_TTL", 300, 30),
             write_cooldown=_float_env("MUST_WRITE_COOLDOWN", 3.0, 0.5),
             max_writes_per_hour=_int_env("MUST_MAX_WRITES_PER_HOUR", 30, 1),
+            control_password_hash=os.environ.get("MUST_CONTROL_PASSWORD_HASH", "").strip(),
+            setup_token=os.environ.get("MUST_SETUP_TOKEN", "").strip(),
+            auth_max_attempts=_int_env("MUST_AUTH_MAX_ATTEMPTS", 5, 1),
+            auth_failure_window_seconds=_int_env("MUST_AUTH_FAILURE_WINDOW_SECONDS", 900, 60),
+            auth_lockout_seconds=_int_env("MUST_AUTH_LOCKOUT_SECONDS", 1800, 60),
+            auth_recidivism_seconds=_int_env("MUST_AUTH_RECIDIVISM_SECONDS", 86400, 300),
+            auth_recidivism_window_seconds=_int_env("MUST_AUTH_RECIDIVISM_WINDOW_SECONDS", 604800, 3600),
+            trust_proxy_headers=_bool_env("MUST_TRUST_PROXY_HEADERS", False),
             telegram_enabled=_bool_env("MUST_TELEGRAM_ENABLED", False),
             telegram_bot_token=os.environ.get("MUST_TELEGRAM_BOT_TOKEN", "").strip(),
             telegram_chat_id=os.environ.get("MUST_TELEGRAM_CHAT_ID", "").strip(),

@@ -2,22 +2,23 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Modbus](https://img.shields.io/badge/Modbus-RTU%20Safe%20Control-00A8A8?style=flat-square)
+![Auth](https://img.shields.io/badge/Auth-scrypt%20%2B%20Lockout-7C3AED?style=flat-square)
 ![Status](https://img.shields.io/badge/status-local%20production%20service-FF6B6B?style=flat-square)
 
-MUST Power Desk is a self-hosted, local-first solar inverter monitoring and opt-in safe control dashboard for MUST inverter families that expose the supported Modbus RTU register map. It reads live PV, battery, grid, AC output, load, temperature, and accumulated-energy telemetry through a USB serial adapter, stores time-series history and configuration audit trails in SQLite, streams live updates over Server-Sent Events (SSE), and supports optional Telegram alerts. The responsive UI supports Ukrainian and English (`UKR | ENG`) as well as 3 distinct UI styles (`CLASSIC`, `PRISM`, `STUDIO`), each with Dark and Light modes.
+MUST Power Desk is a self-hosted, local-first solar inverter monitoring and password-protected safe control dashboard for MUST inverter families that expose the supported Modbus RTU register map. It reads live PV, battery, grid, AC output, load, temperature, and accumulated-energy telemetry through a USB serial adapter, stores time-series history and configuration audit trails in SQLite, streams live updates over Server-Sent Events (SSE), and supports optional Telegram alerts. The responsive UI supports Ukrainian and English (`UKR | ENG`) as well as 3 distinct UI styles (`CLASSIC`, `PRISM`, `STUDIO`), each with Dark and Light modes.
 
-It is built for home energy monitoring, solar PV visibility, off-grid and backup-power diagnostics, and safe operation of MUST inverter systems. By default (`MUST_ENABLE_WRITE=false`), the application remains strictly read-only. When write control is explicitly enabled in `.env`, changes are restricted to an allowlisted parameter table with UI unlock timers, Before→After diff previews, Hold-to-Confirm interlocks, EEPROM no-op/cooldown protection, and read-after-write verification.
+It is built for home energy monitoring, solar PV visibility, off-grid and backup-power diagnostics, and safe operation of MUST inverter systems. By default (`MUST_ENABLE_WRITE=true`), inverter writes remain locked until you complete the lightweight first-run onboarding wizard to set a control password (OWASP `scrypt`), and every write session is protected by progressive brute-force lockout (30 minutes after 5 failed attempts, escalating to 24 hours on recidivism within 7 days). Setting `MUST_ENABLE_WRITE=false` forces a hard server-side Read-Only mode. When unlocked, changes are restricted to an allowlisted parameter table with UI unlock timers, Before→After diff previews, Hold-to-Confirm interlocks, EEPROM no-op/cooldown protection, and read-after-write verification.
 
 The live-validated device for this release is a **MUST PV18-3224 VPM II**, identified by the firmware as **PV1800**.
 
 ## Dashboard Screenshots
 
-The gallery shows the live-validated MUST PV18-3224 VPM II / PV1800 dashboard (`v0.3.1`) with real-time power flow, grid outage tracking, diagnostics, and the locked-by-default opt-in safe control panel.
+The gallery shows the live-validated MUST PV18-3224 VPM II / PV1800 dashboard UI (`v0.3.x` screenshots; `v0.4.0` adds first-run onboarding and password-gated control modals) with real-time power flow, grid outage tracking, diagnostics, and the safe control panel.
 
 <table>
   <tr>
     <td colspan="2" align="center">
-      <a href="screenshots/Screenshot_MUST_Power_Desk-1.jpg"><img src="screenshots/Screenshot_MUST_Power_Desk-1.jpg" alt="MUST Power Desk v0.3.0 hero header and animated SVG power flow schematic" width="100%"></a><br>
+      <a href="screenshots/Screenshot_MUST_Power_Desk-1.jpg"><img src="screenshots/Screenshot_MUST_Power_Desk-1.jpg" alt="MUST Power Desk hero header and animated SVG power flow schematic" width="100%"></a><br>
       <sub><strong>Hero &amp; Power Flow:</strong> live telemetry header and animated SVG power-flow schematic</sub>
     </td>
   </tr>
@@ -51,15 +52,17 @@ The gallery shows the live-validated MUST PV18-3224 VPM II / PV1800 dashboard (`
 
 ## Highlights
 
-- Default read-only Modbus RTU polling (`Function 03`) with opt-in allowlisted safe write control (`Function 06`, disabled by default via `MUST_ENABLE_WRITE=false`).
-- Multi-layered control safety: UI unlock timer, Before→After diff preview, Hold-to-Confirm interlock, Tier 1/Tier 2 guardrails (24V voltage invariants), EEPROM no-op/cooldown/hourly-budget protection, read-after-write verification, SQLite audit log, and one-click rollback.
+- Modbus RTU polling (`Function 03`) with password-protected allowlisted safe write control (`Function 06`, locked until password setup & unlock; set `MUST_ENABLE_WRITE=false` for hard Read-Only mode).
+- Lightweight first-run onboarding wizard: quick language (`UKR | ENG`) and style/mode selection (`CLASSIC`, `PRISM`, `STUDIO` × `DARK`/`LIGHT`), plus atomic one-time password creation with optional `MUST_SETUP_TOKEN`.
+- OWASP `scrypt` password storage (`N=131072, r=8, p=1`), NIST SP 800-63B passphrase-friendly validation, and SQLite-persisted progressive brute-force lockout (**30 min** after 5 failures / 15 min per IP or 15 globally, **24 h** on recidivism within 7 days).
+- Multi-layered control safety: `HttpOnly; SameSite=Strict` session cookie, UI unlock timer, Before→After diff preview, Hold-to-Confirm interlock, Tier 1/Tier 2 guardrails (24V voltage invariants), EEPROM no-op/cooldown/hourly-budget protection, read-after-write verification, SQLite audit log, and one-click rollback.
 - Animated SVG power-flow schematic, human-readable `UKR | ENG` decoding of modes and error/warning bitmasks, battery autonomy estimate, and grid outage timeline (`/api/outages`).
 - Current telemetry for PV, battery, grid, AC output, load, temperatures, and accumulated counters.
 - History resolutions: 1 minute, 30 minutes, hour, day, week, month, and raw samples across 1h, 6h, 24h, 7d, 30d, 1y, and all retained data.
 - Operational power-flow, battery-voltage, and temperature charts with a six-hour live browser buffer and touch/pointer tooltips.
 - Selected-range summary with estimated energy, extrema, grid availability, and data-gap visibility.
 - CSV export and a streaming `/api/events` endpoint.
-- Responsive UI with `UKR | ENG` language switching and Dark/Light themes.
+- Responsive UI with `UKR | ENG` language switching and 3 styles (`CLASSIC`, `PRISM`, `STUDIO`) × 2 modes (`DARK`, `LIGHT`).
 - Optional Telegram alerts (`MUST_TELEGRAM_ENABLED`) for grid outages/restoration, low battery voltage, critical faults, and telemetry loss.
 - SQLite WAL persistence with a 730-day default retention policy.
 - Localhost binding by default, with documented Tailscale-only deployment, and defensive HTTP/systemd security headers.
@@ -72,15 +75,15 @@ The application is deliberately small: a Python standard-library HTTP server, a 
 flowchart LR
     operator([Operator]):::actor -->|HTTP| ui
 
-    subgraph host["Local host / yoga"]
-        ui["MUST Power Desk UI<br/>UKR | ENG · Dark/Light<br/>SVG flow + Safe Control"]:::ui
-        api["Python HTTP API<br/>HTTP / SSE<br/>127.0.0.1:8090"]:::api
+    subgraph host["Local host"]
+        ui["MUST Power Desk UI<br/>UKR | ENG · 3 Styles × 2 Modes<br/>Onboarding + Safe Control"]:::ui
+        api["Python HTTP API<br/>HTTP / SSE · scrypt Auth<br/>127.0.0.1:8090"]:::api
         poller["Poller &amp; Control<br/>10 s cycle + alerts"]:::poller
-        modbus["Modbus RTU client<br/>Fn 03 + opt-in Fn 06"]:::modbus
+        modbus["Modbus RTU client<br/>Fn 03 + guarded Fn 06"]:::modbus
         device[("MUST inverter<br/>supported register map")]:::device
-        db[("SQLite WAL<br/>Samples + config_audit<br/>730-day retention")]:::data
+        db[("SQLite WAL<br/>Samples · audit · auth/lockouts<br/>730-day retention")]:::data
 
-        ui -->|GET / SSE / opt-in POST| api
+        ui -->|GET / SSE / Cookie POST| api
         api -->|latest / health / control| poller
         api -->|history / outages / audit| db
         poller -->|validated snapshots| db
@@ -146,7 +149,7 @@ Open `http://127.0.0.1:8090` in a browser. The default `.env` keeps the service 
 On Debian or Ubuntu, this command installs the OS prerequisites, clones the pinned release, creates the isolated Python environment, installs `pyserial`, creates the non-root service account, enables systemd, runs the tests, and waits for `/healthz`:
 
 ```bash
-sudo apt-get update && sudo apt-get install -y ca-certificates curl && curl -fsSL https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/v0.3.1/install.sh | sudo bash
+sudo apt-get update && sudo apt-get install -y ca-certificates curl && curl -fsSL https://raw.githubusercontent.com/weby-homelab/Must-Inverter-Dashboard/v0.4.0/install.sh | sudo bash
 ```
 
 The installer places the application in `/opt/must-inverter-dashboard`, creates the `mustdash` account with serial access through `dialout`, and starts `must-inverter-dashboard.service`. If a `/dev/serial/by-id/` adapter is present, its first device is selected automatically; otherwise edit `/opt/must-inverter-dashboard/.env` before starting the service. The installer is intended for a clean or previously installer-managed directory and refuses to overwrite a checkout with local changes.
@@ -169,10 +172,18 @@ All runtime settings are optional and are documented in `.env.example`:
 | `MUST_INTER_REQUEST_DELAY` | `0.5` | Delay between Modbus requests |
 | `MUST_RETENTION_DAYS` | `730` | SQLite retention window |
 | `MUST_DB_PATH` | `data/inverter.sqlite3` | SQLite database path |
-| `MUST_ENABLE_WRITE` | `false` | Opt-in allowlisted Modbus Function `06` parameter writes |
+| `MUST_ENABLE_WRITE` | `true` | Enables password-gated Modbus Function `06` control; set `false` for hard Read-Only mode |
 | `MUST_WRITE_UNLOCK_TTL` | `300` | UI control unlock timeout in seconds |
 | `MUST_WRITE_COOLDOWN` | `3.0` | Minimum delay between EEPROM register writes |
 | `MUST_MAX_WRITES_PER_HOUR` | `30` | Hourly write budget ceiling |
+| `MUST_CONTROL_PASSWORD_HASH` | - | Optional pre-provisioned OWASP `scrypt` hash (`python3 main.py --hash-password`) |
+| `MUST_SETUP_TOKEN` | - | Optional one-time token required for first-run onboarding password setup |
+| `MUST_AUTH_MAX_ATTEMPTS` | `5` | Failed attempts per IP before lockout (global threshold is `max(3×, 15)`) |
+| `MUST_AUTH_FAILURE_WINDOW_SECONDS` | `900` | Observation window for consecutive failed attempts (15 min) |
+| `MUST_AUTH_LOCKOUT_SECONDS` | `1800` | Initial brute-force lockout duration (30 min) |
+| `MUST_AUTH_RECIDIVISM_SECONDS` | `86400` | Repeat-offense lockout duration (24 hours) |
+| `MUST_AUTH_RECIDIVISM_WINDOW_SECONDS` | `604800` | Window during which repeat lockouts escalate to 24h (7 days) |
+| `MUST_TRUST_PROXY_HEADERS` | `false` | Trust `X-Forwarded-For` only from loopback/private reverse proxies |
 | `MUST_TELEGRAM_ENABLED` | `false` | Opt-in Telegram alerts for outages, low battery, faults |
 | `MUST_TELEGRAM_BOT_TOKEN` | - | Telegram bot token (keep only in server `.env`) |
 | `MUST_TELEGRAM_CHAT_ID` | - | Target Telegram chat ID |
@@ -190,12 +201,12 @@ The application polls only the following verified holding-register blocks via Fu
 | `identity` | `20001` | `16` | Model, serial, hardware/software versions |
 | `charger_status` | `15201` | `21` | PV voltage/current/power, charger state, temperatures, accumulated PV energy/time |
 | `inverter_status` | `25201` | `79` | AC, grid, load, battery, power, temperatures, accumulated energy counters |
-| `charger_config` | `10101` | `24` | Charging parameters (read-only by default; opt-in allowlisted writes) |
-| `inverter_config` | `20101` | `44` | Inverter parameters (read-only by default; opt-in allowlisted writes) |
+| `charger_config` | `10101` | `24` | Charging parameters (locked until unlocked with password; allowlisted writes) |
+| `inverter_config` | `20101` | `44` | Inverter parameters (locked until unlocked with password; allowlisted writes) |
 
-### Allowlisted Writable Registers (Opt-In Function `06`)
+### Allowlisted Writable Registers (Password-Protected Function `06`)
 
-When `MUST_ENABLE_WRITE=true`, only the following allowlisted registers can be modified through `ControlManager` (with no-op skip, cooldown/hourly limits, and read-after-write verification):
+When `MUST_ENABLE_WRITE=true` and a session is unlocked with the control password, only the following allowlisted registers can be modified through `ControlManager` (with no-op skip, cooldown/hourly limits, and read-after-write verification):
 
 | Tier | Register | Parameter | Bounds / Values |
 | --- | ---: | --- | --- |
@@ -252,12 +263,14 @@ The dashboard exposes one-hour and six-hour history ranges in addition to the lo
 | `GET /api/summary?range=24h` | Quality, extrema, and estimated energy for raw samples |
 | `GET /api/outages?range=7d` | Grid outage timeline and total outage duration |
 | `GET /api/export.csv?range=30d&period=day` | CSV export for the same history query |
-| `GET /api/control/status` | Safe write enablement, unlock state, interlocks, allowlist |
+| `GET /api/control/status` | Write enablement, onboarding/auth/lockout state, unlock state, interlocks, allowlist |
 | `GET /api/control/audit?limit=50` | Configuration write audit trail |
-| `POST /api/control/unlock` | Unlock write session for `MUST_WRITE_UNLOCK_TTL` seconds |
-| `POST /api/control/lock` | Immediately re-lock write session |
+| `POST /api/control/setup` | Atomic one-time first-run control password setup (optional `MUST_SETUP_TOKEN`) |
+| `POST /api/control/unlock` | Verify control password (`scrypt`), enforce 30m/24h lockout (`429`), set `HttpOnly` cookie |
+| `POST /api/control/lock` | Invalidate active write session and clear `HttpOnly` session cookie |
+| `POST /api/control/change-password` | Verify current password, update `scrypt` hash, and rotate session cookie |
 | `POST /api/control/preview` | Validate and compute Before→After diff without writing |
-| `POST /api/control/write` | Apply allowlisted changes with Function `06` + verification |
+| `POST /api/control/write` | Apply allowlisted changes with Function `06` + verification (requires session cookie) |
 | `POST /api/control/preset` | Apply a named safe preset (`fast_charge`, `gentle_charge`, `ups_utility`, `solar_first`) |
 | `POST /api/control/rollback` | Restore a previous configuration value from audit history |
 | `GET /api/events` | Server-Sent Events for snapshots and health changes |
@@ -300,15 +313,23 @@ sudo systemctl restart must-inverter-dashboard.service
 curl -fsS "http://$(tailscale ip -4):8090/healthz"
 ```
 
-The environment file must be readable by the service account. Do not replace the address with `0.0.0.0`. Verify the listener with `ss -ltnp` and test the health endpoint from another authorized Tailscale peer.
+The environment file must be readable by the service account. The unit loads overrides from `/etc/must-inverter-dashboard.env` (process environment takes precedence over `/opt/must-inverter-dashboard/.env`). Do not replace the address with `0.0.0.0`. Verify the listener with `ss -ltnp` and test the health endpoint from another authorized Tailscale peer.
 
 ## Security Model
 
-- Write control is opt-in and disabled by default (`MUST_ENABLE_WRITE=false`).
+- Write control is password-protected by default (`MUST_ENABLE_WRITE=true`) and remains locked until a password is set via first-run onboarding (or `MUST_CONTROL_PASSWORD_HASH`) and unlocked. Set `MUST_ENABLE_WRITE=false` for a hard server-side Read-Only mode.
+- Passwords are validated following NIST SP 800-63B (NFKC normalization, 8–128 chars, passphrase-friendly, common-password blocklist) and stored using OWASP-recommended `scrypt` (`N=131072, r=8, p=1`, random 16-byte salt, constant-time `hmac.compare_digest`, serialized to prevent memory-amplification DoS).
+- Progressive brute-force protection is persisted in SQLite (`auth_lockouts`): 5 consecutive failures per IP (or 15 globally across rotating IPs) within 15 minutes trigger a **30-minute lockout** (`HTTP 429` + `Retry-After`). A repeat lockout within 7 days escalates to a **24-hour lockout**.
+- Unlock sessions use 256-bit tokens stored server-side as SHA-256 digests and delivered via `HttpOnly; SameSite=Strict; Path=/api/control` cookies (with `; Secure` over HTTPS reverse proxies), rotated on unlock and password change, and never stored in browser `sessionStorage`.
+- Local recovery CLI commands (no credentials sent over HTTP):
+  - `python3 main.py --hash-password` — generate a `MUST_CONTROL_PASSWORD_HASH` entry.
+  - `python3 main.py --clear-lockouts` — clear all active brute-force lockouts from SQLite.
+  - `python3 main.py --reset-control-auth` — clear stored password and lockouts so onboarding runs again.
 - Only allowlisted `101xx`/`201xx` configuration registers can be written via Function `06`, with range bounds, 24V threshold ordering invariants, no-op skipping, cooldown throttling, and read-after-write verification.
-- Control endpoints require same-origin / `X-Requested-With` CSRF protection, an active unlock session, and live telemetry interlocks (`offline`/`stale` blocks writes).
+- Control `POST` endpoints enforce `X-Requested-With`, `Sec-Fetch-Site`, `Origin`/`Referer` CSRF protection, an active unlock session cookie, and live telemetry interlocks (`offline`/`stale` blocks writes).
+- Monitoring endpoints (`GET /api/current`, `/healthz`, `/api/events`, `/api/history`, `/api/summary`, `/api/outages`) remain unauthenticated for local dashboards and heartbeat scripts.
 - The HTTP server defaults to loopback binding; Tailscale exposure binds to the node's Tailscale address, never `0.0.0.0`.
-- Responses include CSP, frame, MIME-sniffing, referrer, permissions, and cross-origin policy headers.
+- Responses include CSP (`style-src 'self'`), frame, MIME-sniffing, referrer, permissions, and cross-origin policy headers.
 - `.env`, SQLite databases, logs, and Python caches are excluded by `.gitignore`.
 - Keep credentials outside the repository and never place tokens in README, source, issues, or release notes.
 
@@ -321,11 +342,11 @@ node --check public/app.js
 curl -fsS http://127.0.0.1:8090/healthz
 ```
 
-The test suite (30 mocked unit tests) covers signed register decoding, decimal energy counters, enum/bitmask flag decoding, battery autonomy estimation, CRC and Modbus Function `03`/`06` handling, Tier 1/Tier 2 control validation, bitmask RMW and rollback, SQLite migration, history/summary/outage/audit queries, Telegram alert debounce/hysteresis, and HTTP CSRF/unlock/readiness/security headers. Browser verification should also check the live power-flow schematic, pointer/touch chart tooltips, style/mode switchers (`CLASSIC`/`PRISM`/`STUDIO` × `DARK`/`LIGHT`), and Hold-to-Confirm preview modal.
+The test suite (37 mocked unit and HTTP tests) covers signed register decoding, decimal energy counters, enum/bitmask flag decoding, battery autonomy estimation, CRC and Modbus Function `03`/`06` handling, OWASP `scrypt` hashing and NIST password validation, atomic onboarding setup, progressive 30m/24h brute-force lockout (per-IP, global, and persistence), password change and session rotation, Tier 1/Tier 2 control validation, bitmask RMW and rollback, SQLite migration, history/summary/outage/audit queries, Telegram alert debounce/hysteresis, and HTTP CSRF (`X-Requested-With` / `Sec-Fetch-Site`), `HttpOnly` cookie sessions, `429 Retry-After`, readiness, and security headers. Browser verification should also check the live power-flow schematic, pointer/touch chart tooltips, style/mode switchers (`CLASSIC`/`PRISM`/`STUDIO` × `DARK`/`LIGHT`), first-run onboarding modal, password unlock modal with lockout countdown, and Hold-to-Confirm preview modal.
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for the release history (`v0.3.1`, `v0.3.0`, `v0.2.1`, `v0.2.0`, `v0.1.1`).
+See [CHANGELOG.md](CHANGELOG.md) for the release history (`v0.4.0`, `v0.3.1`, `v0.3.0`, `v0.2.1`, `v0.2.0`, `v0.1.1`).
 
 ## Contributing
 

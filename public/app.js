@@ -195,7 +195,9 @@
       "config.kicker": "06 / CONFIG & CONTROL",
       "config.title": "Параметри та керування",
       "config.readonly": "READ ONLY",
+      "config.setup_required": "ПОТРІБЕН ПАРОЛЬ",
       "config.locked": "ЗАБЛОКОВАНО",
+      "config.locked_out": "БЛОК ВХОДУ",
       "config.unlocked": "РОЗБЛОКОВАНО",
       "config.charger": "Зарядний контур",
       "config.inverter": "Інверторний контур",
@@ -218,8 +220,10 @@
       "config.grid_charge": "Струм зарядки від мережі",
       "config.max_combine_current": "Макс. сумарний струм",
       "config.source_priority": "Пріоритет зарядки",
+      "control.setup": "Налаштувати пароль",
       "control.unlock": "Розблокувати",
       "control.lock": "Заблокувати",
+      "control.change_password": "Змінити пароль",
       "control.presets": "Швидкі пресети",
       "control.tier1_title": "Tier 1 · Оперативні налаштування",
       "control.preview_tier1": "Перевірити зміни",
@@ -235,11 +239,54 @@
       "control.audit_empty": "Зміни конфігурації ще не виконувались",
       "control.rollback": "Відкатити",
       "control.banner_readonly": "Сервер у режимі Read-Only (MUST_ENABLE_WRITE=false). Керування заблоковано на рівні конфігурації.",
+      "control.banner_setup": "Перший запуск: задайте пароль для захисту керування інвертором. Моніторинг доступний без пароля.",
       "control.banner_interlock": "Керування тимчасово заблоковано: телеметрія недоступна або застаріла.",
-      "control.banner_locked": "Запис дозволений на сервері. Натисніть «Розблокувати» для безпечного редагування (автоблокування через 5 хв).",
+      "control.banner_locked": "Запис захищений паролем. Натисніть «Розблокувати» для безпечного редагування (автоблокування через {min} хв).",
+      "control.banner_lockout": "Вхід тимчасово заблоковано через невдалі спроби. Повторна спроба через {time}.",
+      "control.banner_lockout_recidivism": "Виявлено рецидив підбору пароля — керування заблоковано на 24 год. Залишилось: {time}.",
       "control.banner_unlocked": "Режим редагування активний. Усі зміни проходять передперегляд та Hold-to-Confirm.",
       "control.no_changes": "Значення не змінилися — запис в EEPROM не потрібен.",
       "control.budget": "Ліміт записів",
+      "onboarding.kicker": "ПЕРШИЙ ЗАПУСК",
+      "onboarding.title": "Ласкаво просимо до MUST Power Desk",
+      "onboarding.step1": "1 · Вигляд",
+      "onboarding.step2": "2 · Пароль",
+      "onboarding.intro": "Оберіть мову та стиль панелі, а потім створіть пароль захисту для керування інвертором. Моніторинг завжди залишається доступним без пароля.",
+      "onboarding.password_intro": "Встановіть пароль для керування інвертором (зберігається як захищений scrypt-хеш). Після 5 невдалих спроб вхід блокується на 30 хв, при рецидиві — на 24 год.",
+      "onboarding.setup_token": "Setup token (MUST_SETUP_TOKEN)",
+      "onboarding.setup_token_placeholder": "Введіть токен первинного налаштування",
+      "onboarding.skip": "Пропустити (лише перегляд)",
+      "onboarding.next": "Далі · Задати пароль",
+      "onboarding.back": "Назад",
+      "onboarding.submit": "Зберегти та увійти",
+      "auth.kicker": "CONTROL AUTHENTICATION",
+      "auth.unlock_title": "Розблокувати керування",
+      "auth.unlock_intro": "Введіть пароль керування, щоб тимчасово дозволити безпечний запис параметрів в інвертор.",
+      "auth.change_title": "Змінити пароль керування",
+      "auth.password": "Пароль керування",
+      "auth.current_password": "Поточний пароль",
+      "auth.new_password": "Новий пароль (від 8 символів)",
+      "auth.confirm_password": "Підтвердьте пароль",
+      "auth.save_password": "Оновити пароль",
+      "auth.show": "Показати",
+      "auth.hide": "Сховати",
+      "auth.policy_hint": "Мінімум 8 символів (можна використовувати зручну парольну фразу з пробілами).",
+      "auth.hint_length": "Довжина: {len}/{min}+ символів.",
+      "auth.hint_strong": "Добре: довга парольна фраза ({len} симв.).",
+      "auth.hint_mismatch": "Паролі не співпадають.",
+      "auth.attempts_left": "Залишилось спроб до блокування (30 хв): {count}.",
+      "auth.lockout_title": "Тимчасове блокування (30 хв)",
+      "auth.lockout_title_recidivism": "Блокування за рецидив (24 год)",
+      "auth.lockout_countdown": "Спробуйте знову через {time}.",
+      "auth.password_updated": "Пароль оновлено, сесію перевипущено.",
+      "auth.error_invalid_password": "Невірний пароль керування.",
+      "auth.error_invalid_setup_token": "Невірний токен первинного налаштування.",
+      "auth.error_password_too_short": "Пароль має містити щонайменше 8 символів.",
+      "auth.error_password_common": "Цей пароль надто поширений або простий. Оберіть інший.",
+      "auth.error_password_mismatch": "Паролі не співпадають.",
+      "auth.error_password_too_simple": "Пароль має містити щонайменше два різні символи.",
+      "auth.error_password_unchanged": "Новий пароль має відрізнятися від поточного.",
+      "modal.close": "Закрити",
       "preset.fast_charge": "Швидка зарядка (30A)",
       "preset.gentle_charge": "Щадна зарядка (15A)",
       "preset.ups_utility": "UPS · Мережа (UTI)",
@@ -470,7 +517,9 @@
       "config.kicker": "06 / CONFIG & CONTROL",
       "config.title": "Configuration & Control",
       "config.readonly": "READ ONLY",
+      "config.setup_required": "SETUP REQUIRED",
       "config.locked": "LOCKED",
+      "config.locked_out": "LOCKED OUT",
       "config.unlocked": "UNLOCKED",
       "config.charger": "Charger circuit",
       "config.inverter": "Inverter circuit",
@@ -493,8 +542,10 @@
       "config.grid_charge": "Grid charge current",
       "config.max_combine_current": "Max combine current",
       "config.source_priority": "Charger priority",
+      "control.setup": "Set password",
       "control.unlock": "Unlock",
       "control.lock": "Lock",
+      "control.change_password": "Change password",
       "control.presets": "Quick presets",
       "control.tier1_title": "Tier 1 · Operational settings",
       "control.preview_tier1": "Preview changes",
@@ -510,11 +561,54 @@
       "control.audit_empty": "No configuration changes recorded yet",
       "control.rollback": "Rollback",
       "control.banner_readonly": "Server is in Read-Only mode (MUST_ENABLE_WRITE=false). Inverter writes are disabled.",
+      "control.banner_setup": "First run: create a password to protect inverter control. Monitoring remains available without a password.",
       "control.banner_interlock": "Control locked by safety interlock: telemetry unavailable or stale.",
-      "control.banner_locked": "Write access enabled on server. Click Unlock to stage changes (auto-locks in 5 min).",
+      "control.banner_locked": "Writes are password-protected. Click Unlock to stage changes (auto-locks in {min} min).",
+      "control.banner_lockout": "Control unlock is temporarily locked after failed attempts. Retry in {time}.",
+      "control.banner_lockout_recidivism": "Repeated failed attempts detected — locked for 24 hours. Remaining: {time}.",
       "control.banner_unlocked": "Edit session unlocked. Changes require Before→After preview and Hold-to-Confirm.",
       "control.no_changes": "No values changed — skipping EEPROM write.",
       "control.budget": "Write budget",
+      "onboarding.kicker": "FIRST RUN",
+      "onboarding.title": "Welcome to MUST Power Desk",
+      "onboarding.step1": "1 · Appearance",
+      "onboarding.step2": "2 · Password",
+      "onboarding.intro": "Pick your language and dashboard style, then create a password to protect inverter control. Monitoring is always available without a password.",
+      "onboarding.password_intro": "Set a control password (stored as an OWASP scrypt hash). Five failed attempts trigger a 30-minute lockout; repeat offenses escalate to 24 hours.",
+      "onboarding.setup_token": "Setup token (MUST_SETUP_TOKEN)",
+      "onboarding.setup_token_placeholder": "Enter the initial setup token",
+      "onboarding.skip": "Skip (view only)",
+      "onboarding.next": "Next · Set password",
+      "onboarding.back": "Back",
+      "onboarding.submit": "Save & unlock",
+      "auth.kicker": "CONTROL AUTHENTICATION",
+      "auth.unlock_title": "Unlock control",
+      "auth.unlock_intro": "Enter your control password to temporarily enable safe writes to the inverter.",
+      "auth.change_title": "Change control password",
+      "auth.password": "Control password",
+      "auth.current_password": "Current password",
+      "auth.new_password": "New password (8+ characters)",
+      "auth.confirm_password": "Confirm password",
+      "auth.save_password": "Update password",
+      "auth.show": "Show",
+      "auth.hide": "Hide",
+      "auth.policy_hint": "Minimum 8 characters (passphrases with spaces are supported).",
+      "auth.hint_length": "Length: {len}/{min}+ characters.",
+      "auth.hint_strong": "Good: strong passphrase length ({len} chars).",
+      "auth.hint_mismatch": "Passwords do not match.",
+      "auth.attempts_left": "Attempts remaining before 30-minute lockout: {count}.",
+      "auth.lockout_title": "Temporary lockout (30 min)",
+      "auth.lockout_title_recidivism": "Repeat-offense lockout (24h)",
+      "auth.lockout_countdown": "Try again in {time}.",
+      "auth.password_updated": "Password updated and session rotated.",
+      "auth.error_invalid_password": "Invalid control password.",
+      "auth.error_invalid_setup_token": "Invalid initial setup token.",
+      "auth.error_password_too_short": "Password must be at least 8 characters long.",
+      "auth.error_password_common": "This password is too common or predictable. Choose a stronger one.",
+      "auth.error_password_mismatch": "Passwords do not match.",
+      "auth.error_password_too_simple": "Password must contain at least two distinct characters.",
+      "auth.error_password_unchanged": "New password must differ from the current password.",
+      "modal.close": "Close",
       "preset.fast_charge": "Fast charge (30A)",
       "preset.gentle_charge": "Gentle charge (15A)",
       "preset.ups_utility": "UPS · Utility (UTI)",
@@ -706,7 +800,8 @@
     chartPointers: new Map(),
     activeChartId: null,
     controlStatus: null,
-    controlToken: readControlToken(),
+    controlCountdownTimer: null,
+    onboardingOpenedOnce: false,
     controlFormPopulated: false,
     auditEntries: [],
     pendingModal: null,
@@ -811,20 +906,36 @@
     }
   }
 
-  function readControlToken() {
+  function isOnboardingDismissed() {
     try {
-      return sessionStorage.getItem("must-power-desk-control-token") || "";
+      return sessionStorage.getItem("must-power-desk-onboarding-dismissed") === "1";
     } catch (error) {
-      return "";
+      return false;
     }
   }
 
-  function writeControlToken(token) {
-    state.controlToken = token || "";
+  function dismissOnboarding() {
     try {
-      if (token) sessionStorage.setItem("must-power-desk-control-token", token);
-      else sessionStorage.removeItem("must-power-desk-control-token");
+      sessionStorage.setItem("must-power-desk-onboarding-dismissed", "1");
     } catch (error) { /* ignore */ }
+  }
+
+  function syncOnboardingAppearanceButtons() {
+    document.querySelectorAll("[data-onboarding-lang]").forEach((btn) => {
+      const active = btn.dataset.onboardingLang === state.language;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll("[data-onboarding-style]").forEach((btn) => {
+      const active = btn.dataset.onboardingStyle === state.style;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll("[data-onboarding-mode]").forEach((btn) => {
+      const active = btn.dataset.onboardingMode === state.mode;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
   }
 
   function applyAppearance() {
@@ -847,6 +958,7 @@
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", String(active));
     });
+    syncOnboardingAppearanceButtons();
     renderChart();
     renderOperationalCharts();
     window.requestAnimationFrame(() => {
@@ -868,11 +980,13 @@
     document.querySelectorAll("[data-i18n-label]").forEach((node) => { node.label = t(node.dataset.i18nLabel); });
     document.querySelectorAll("[data-i18n-title]").forEach((node) => { node.title = t(node.dataset.i18nTitle); });
     document.querySelectorAll("[data-i18n-aria-label]").forEach((node) => { node.setAttribute("aria-label", t(node.dataset.i18nAriaLabel)); });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => { node.placeholder = t(node.dataset.i18nPlaceholder); });
     document.querySelectorAll("[data-lang]").forEach((button) => {
       const active = button.dataset.lang === state.language;
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", String(active));
     });
+    syncOnboardingAppearanceButtons();
     if (state.health) renderHealth(state.health);
     if (state.current) renderCurrent(state.current);
     if (state.history) renderHistory(state.history);
@@ -924,9 +1038,19 @@
   }
 
   async function getJson(url) {
-    const response = await fetch(url, { headers: { Accept: "application/json" }, cache: "no-store" });
+    const response = await fetch(url, {
+      headers: { Accept: "application/json" },
+      credentials: "same-origin",
+      cache: "no-store",
+    });
     const body = await response.json();
-    if (!response.ok) throw new Error(body.error || `HTTP ${response.status}`);
+    if (!response.ok) {
+      const error = new Error(body.error || `HTTP ${response.status}`);
+      error.status = response.status;
+      error.code = body.code || null;
+      error.details = body;
+      throw error;
+    }
     return body;
   }
 
@@ -936,16 +1060,51 @@
       "Content-Type": "application/json",
       "X-Requested-With": "MUSTPowerDesk",
     };
-    if (state.controlToken) headers["X-Control-Token"] = state.controlToken;
     const response = await fetch(url, {
       method: "POST",
       headers,
+      credentials: "same-origin",
       body: JSON.stringify(payload),
       cache: "no-store",
     });
     const body = await response.json();
-    if (!response.ok) throw new Error(body.error || `HTTP ${response.status}`);
+    if (!response.ok) {
+      const error = new Error(body.error || `HTTP ${response.status}`);
+      error.status = response.status;
+      error.code = body.code || null;
+      error.details = body;
+      throw error;
+    }
     return body;
+  }
+
+  function formatCountdown(totalSeconds) {
+    const s = Math.max(0, Math.floor(totalSeconds || 0));
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const secs = s % 60;
+    if (hrs > 0) return `${hrs}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+
+  function authErrorMessage(error) {
+    const codeMap = {
+      invalid_password: "auth.error_invalid_password",
+      invalid_setup_token: "auth.error_invalid_setup_token",
+      password_too_short: "auth.error_password_too_short",
+      password_common: "auth.error_password_common",
+      password_mismatch: "auth.error_password_mismatch",
+      password_too_simple: "auth.error_password_too_simple",
+      password_unchanged: "auth.error_password_unchanged",
+    };
+    if (error && error.code === "auth_locked") {
+      const secs = (error.details && error.details.retry_after_seconds) || 0;
+      const rec = Boolean(error.details && error.details.recidivism);
+      const tpl = t(rec ? "control.banner_lockout_recidivism" : "control.banner_lockout");
+      return tpl.replace("{time}", formatCountdown(secs));
+    }
+    if (error && error.code && codeMap[error.code]) return t(codeMap[error.code]);
+    return (error && error.message) || t("common.error");
   }
 
   function formatMinutes(minutes) {
@@ -1351,27 +1510,105 @@
     state.controlFormPopulated = true;
   }
 
+  function ensureControlCountdownTimer() {
+    const status = state.controlStatus;
+    const needsTick = Boolean(
+      status && (
+        (status.unlocked && status.expires_in_seconds > 0)
+        || (status.auth && status.auth.locked_out && status.auth.retry_after_seconds > 0)
+      )
+    );
+    if (!needsTick) {
+      if (state.controlCountdownTimer) {
+        window.clearInterval(state.controlCountdownTimer);
+        state.controlCountdownTimer = null;
+      }
+      return;
+    }
+    if (state.controlCountdownTimer) return;
+    state.controlCountdownTimer = window.setInterval(() => {
+      if (!state.controlStatus) return;
+      let shouldRefresh = false;
+      if (state.controlStatus.unlocked && state.controlStatus.expires_in_seconds > 0) {
+        state.controlStatus.expires_in_seconds = Math.max(0, state.controlStatus.expires_in_seconds - 1);
+        if (state.controlStatus.expires_in_seconds === 0) shouldRefresh = true;
+      }
+      if (state.controlStatus.auth && state.controlStatus.auth.locked_out && state.controlStatus.auth.retry_after_seconds > 0) {
+        state.controlStatus.auth.retry_after_seconds = Math.max(0, state.controlStatus.auth.retry_after_seconds - 1);
+        if (state.controlStatus.auth.retry_after_seconds === 0) shouldRefresh = true;
+      }
+      renderControlStatus(state.controlStatus);
+      if (shouldRefresh) loadControlStatus();
+    }, 1000);
+  }
+
+  function renderUnlockModalAuthState() {
+    const auth = (state.controlStatus && state.controlStatus.auth) || {};
+    const lockoutBox = $("unlockLockoutBox");
+    const submitBtn = $("unlockSubmitBtn");
+    const passwordInput = $("unlockPassword");
+    const attemptsHint = $("unlockAttemptsHint");
+    const lockedOut = Boolean(auth.locked_out && auth.retry_after_seconds > 0);
+    if (lockoutBox) {
+      lockoutBox.classList.toggle("hidden", !lockedOut);
+      if (lockedOut) {
+        setText(
+          "unlockLockoutTitle",
+          auth.recidivism ? t("auth.lockout_title_recidivism") : t("auth.lockout_title"),
+        );
+        setText(
+          "unlockLockoutCountdown",
+          t("auth.lockout_countdown").replace("{time}", formatCountdown(auth.retry_after_seconds)),
+        );
+      }
+    }
+    if (submitBtn) submitBtn.disabled = lockedOut;
+    if (passwordInput) passwordInput.disabled = lockedOut;
+    if (attemptsHint) {
+      if (lockedOut) {
+        attemptsHint.textContent = "";
+      } else if (safeNumber(auth.attempts_remaining) && safeNumber(auth.max_attempts) && auth.attempts_remaining < auth.max_attempts) {
+        attemptsHint.textContent = t("auth.attempts_left").replace("{count}", String(auth.attempts_remaining));
+        attemptsHint.className = "password-hint is-warn";
+      } else {
+        attemptsHint.textContent = "";
+        attemptsHint.className = "password-hint";
+      }
+    }
+  }
+
   function renderControlStatus(status) {
     if (!status) return;
     state.controlStatus = status;
     const badge = $("controlModeBadge");
+    const setupBtn = $("setupControlBtn");
     const unlockBtn = $("unlockControlBtn");
+    const changeBtn = $("changePasswordBtn");
     const banner = $("controlInterlockBanner");
     const deck = $("controlDeck");
     const budget = $("controlBudgetNote");
+    const auth = status.auth || {};
 
     const writeEnabled = Boolean(status.write_enabled);
-    const unlocked = Boolean(status.unlocked) && Boolean(state.controlToken);
+    const setupRequired = Boolean(writeEnabled && auth.setup_required);
+    const lockedOut = Boolean(writeEnabled && auth.locked_out && auth.retry_after_seconds > 0);
+    const unlocked = Boolean(status.unlocked);
     const interlock = status.interlock_reason;
+    const managedByEnv = Boolean(auth.managed_by_env);
+    const ttlMinutes = Math.max(1, Math.round((status.unlock_ttl_seconds || 300) / 60));
 
     if (badge) {
       if (!writeEnabled) {
         badge.textContent = t("config.readonly");
         delete badge.dataset.mode;
+      } else if (setupRequired) {
+        badge.textContent = t("config.setup_required");
+        badge.dataset.mode = "setup";
+      } else if (lockedOut) {
+        badge.textContent = `${t("config.locked_out")} · ${formatCountdown(auth.retry_after_seconds)}`;
+        badge.dataset.mode = "lockout";
       } else if (unlocked) {
-        const mins = Math.floor((status.expires_in_seconds || 0) / 60);
-        const secs = (status.expires_in_seconds || 0) % 60;
-        badge.textContent = `${t("config.unlocked")} · ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        badge.textContent = `${t("config.unlocked")} · ${formatCountdown(status.expires_in_seconds || 0)}`;
         badge.dataset.mode = "unlocked";
       } else {
         badge.textContent = t("config.locked");
@@ -1379,16 +1616,33 @@
       }
     }
 
+    if (setupBtn) {
+      setupBtn.classList.toggle("hidden", !setupRequired);
+      setupBtn.disabled = !setupRequired || lockedOut;
+    }
+
     if (unlockBtn) {
-      unlockBtn.classList.toggle("hidden", !writeEnabled);
-      unlockBtn.disabled = !writeEnabled || (interlock && interlock !== "write_disabled");
+      unlockBtn.classList.toggle("hidden", !writeEnabled || setupRequired);
+      const telemetryBlocked = Boolean(interlock && interlock !== "write_disabled" && interlock !== "password_not_configured");
+      unlockBtn.disabled = !writeEnabled || setupRequired || (!unlocked && (telemetryBlocked || lockedOut));
       unlockBtn.textContent = unlocked ? t("control.lock") : t("control.unlock");
     }
 
+    if (changeBtn) {
+      changeBtn.classList.toggle("hidden", !writeEnabled || !unlocked || managedByEnv);
+      changeBtn.disabled = !writeEnabled || !unlocked || managedByEnv;
+    }
+
     if (banner) {
-      banner.classList.remove("is-warn", "is-ok");
+      banner.classList.remove("is-warn", "is-ok", "is-error");
       if (!writeEnabled) {
         banner.textContent = t("control.banner_readonly");
+      } else if (setupRequired) {
+        banner.textContent = t("control.banner_setup");
+      } else if (lockedOut) {
+        banner.classList.add("is-error");
+        const tpl = auth.recidivism ? t("control.banner_lockout_recidivism") : t("control.banner_lockout");
+        banner.textContent = tpl.replace("{time}", formatCountdown(auth.retry_after_seconds));
       } else if (interlock) {
         banner.classList.add("is-warn");
         banner.textContent = t("control.banner_interlock");
@@ -1397,7 +1651,7 @@
         banner.textContent = t("control.banner_unlocked");
       } else {
         banner.classList.add("is-warn");
-        banner.textContent = t("control.banner_locked");
+        banner.textContent = t("control.banner_locked").replace("{min}", String(ttlMinutes));
       }
     }
 
@@ -1405,11 +1659,7 @@
     if (deck) {
       deck.classList.toggle("is-disabled", !canEdit);
       deck.querySelectorAll("input, select, button").forEach((el) => {
-        if (el.classList.contains("audit-rollback-btn")) {
-          el.disabled = !canEdit;
-        } else {
-          el.disabled = !canEdit;
-        }
+        el.disabled = !canEdit;
       });
     }
 
@@ -1417,6 +1667,17 @@
       budget.textContent = writeEnabled
         ? `${t("control.budget")}: ${status.writes_last_hour || 0}/${status.max_writes_per_hour || 30}/h`
         : "";
+    }
+
+    const setupTokenRow = $("onboardingSetupTokenRow");
+    if (setupTokenRow) setupTokenRow.classList.toggle("hidden", !auth.requires_setup_token);
+
+    renderUnlockModalAuthState();
+    ensureControlCountdownTimer();
+
+    if (setupRequired && !state.onboardingOpenedOnce && !isOnboardingDismissed()) {
+      state.onboardingOpenedOnce = true;
+      openOnboardingModal(1);
     }
   }
 
@@ -1632,20 +1893,226 @@
     }
   }
 
+  function setOnboardingStep(step) {
+    const step1 = $("onboardingStep1");
+    const form = $("onboardingForm");
+    const pill1 = $("onboardingStepPill1");
+    const pill2 = $("onboardingStepPill2");
+    const showStep2 = step === 2;
+    if (step1) step1.classList.toggle("hidden", showStep2);
+    if (form) form.classList.toggle("hidden", !showStep2);
+    if (pill1) pill1.classList.toggle("is-active", !showStep2);
+    if (pill2) pill2.classList.toggle("is-active", showStep2);
+    if (showStep2 && $("onboardingPassword")) $("onboardingPassword").focus();
+  }
+
+  function openOnboardingModal(step = 1) {
+    const modal = $("onboardingModal");
+    if (!modal) return;
+    const err = $("onboardingError");
+    if (err) { err.textContent = ""; err.classList.add("hidden"); }
+    syncOnboardingAppearanceButtons();
+    setOnboardingStep(step);
+    const auth = (state.controlStatus && state.controlStatus.auth) || {};
+    const setupTokenRow = $("onboardingSetupTokenRow");
+    if (setupTokenRow) setupTokenRow.classList.toggle("hidden", !auth.requires_setup_token);
+    modal.classList.remove("hidden");
+  }
+
+  function closeOnboardingModal({ rememberDismiss = false } = {}) {
+    if (rememberDismiss) dismissOnboarding();
+    const modal = $("onboardingModal");
+    if (modal) modal.classList.add("hidden");
+    ["onboardingPassword", "onboardingPasswordConfirm", "onboardingSetupToken"].forEach((id) => {
+      const el = $(id);
+      if (el) el.value = "";
+    });
+  }
+
+  function updateOnboardingHint() {
+    const hint = $("onboardingStrengthHint");
+    const pw = ($("onboardingPassword") && $("onboardingPassword").value) || "";
+    const confirm = ($("onboardingPasswordConfirm") && $("onboardingPasswordConfirm").value) || "";
+    if (!hint) return;
+    if (confirm && pw !== confirm) {
+      hint.textContent = t("auth.hint_mismatch");
+      hint.className = "password-hint is-warn";
+      return;
+    }
+    if (!pw) {
+      hint.textContent = t("auth.policy_hint");
+      hint.className = "password-hint";
+    } else if (pw.length < 8) {
+      hint.textContent = t("auth.hint_length").replace("{len}", String(pw.length)).replace("{min}", "8");
+      hint.className = "password-hint is-warn";
+    } else {
+      hint.textContent = t("auth.hint_strong").replace("{len}", String(pw.length));
+      hint.className = "password-hint is-ok";
+    }
+  }
+
+  async function submitOnboardingSetup(event) {
+    event.preventDefault();
+    const err = $("onboardingError");
+    const submitBtn = $("onboardingSubmitBtn");
+    const password = ($("onboardingPassword") && $("onboardingPassword").value) || "";
+    const confirm = ($("onboardingPasswordConfirm") && $("onboardingPasswordConfirm").value) || "";
+    const setupToken = ($("onboardingSetupToken") && $("onboardingSetupToken").value) || "";
+    if (err) { err.textContent = ""; err.classList.add("hidden"); }
+    if (password !== confirm) {
+      if (err) { err.textContent = t("auth.error_password_mismatch"); err.classList.remove("hidden"); }
+      return;
+    }
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const resp = await postJson("/api/control/setup", {
+        password,
+        confirm_password: confirm,
+        setup_token: setupToken,
+      });
+      closeOnboardingModal({ rememberDismiss: true });
+      if (resp.status) renderControlStatus(resp.status);
+      if (state.current && state.current.configuration) syncControlForm(state.current.configuration, true);
+      renderAuditList(state.auditEntries);
+    } catch (error) {
+      if (error.code === "auth_locked" && state.controlStatus && state.controlStatus.auth) {
+        Object.assign(state.controlStatus.auth, { locked_out: true, ...error.details });
+        renderControlStatus(state.controlStatus);
+      }
+      if (err) {
+        err.textContent = authErrorMessage(error);
+        err.classList.remove("hidden");
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  }
+
+  function openUnlockModal() {
+    const modal = $("unlockModal");
+    if (!modal) return;
+    const err = $("unlockError");
+    if (err) { err.textContent = ""; err.classList.add("hidden"); }
+    const input = $("unlockPassword");
+    if (input) input.value = "";
+    renderUnlockModalAuthState();
+    modal.classList.remove("hidden");
+    if (input && !input.disabled) input.focus();
+  }
+
+  function closeUnlockModal() {
+    const modal = $("unlockModal");
+    if (modal) modal.classList.add("hidden");
+    const input = $("unlockPassword");
+    if (input) input.value = "";
+  }
+
+  async function submitUnlockForm(event) {
+    event.preventDefault();
+    const err = $("unlockError");
+    const submitBtn = $("unlockSubmitBtn");
+    const input = $("unlockPassword");
+    const password = (input && input.value) || "";
+    if (err) { err.textContent = ""; err.classList.add("hidden"); }
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const resp = await postJson("/api/control/unlock", { password });
+      closeUnlockModal();
+      if (resp.status) renderControlStatus(resp.status);
+      if (state.current && state.current.configuration) syncControlForm(state.current.configuration, true);
+      renderAuditList(state.auditEntries);
+    } catch (error) {
+      if (input) input.value = "";
+      if (state.controlStatus && state.controlStatus.auth) {
+        if (error.code === "auth_locked") {
+          Object.assign(state.controlStatus.auth, { locked_out: true, ...error.details });
+        } else if (error.details && safeNumber(error.details.attempts_remaining)) {
+          state.controlStatus.auth.attempts_remaining = error.details.attempts_remaining;
+        }
+        renderControlStatus(state.controlStatus);
+      }
+      if (err) {
+        err.textContent = authErrorMessage(error);
+        err.classList.remove("hidden");
+      }
+    } finally {
+      renderUnlockModalAuthState();
+    }
+  }
+
+  function openChangePasswordModal() {
+    const modal = $("changePasswordModal");
+    if (!modal) return;
+    const err = $("changePasswordError");
+    if (err) { err.textContent = ""; err.classList.add("hidden"); }
+    ["currentPasswordInput", "newPasswordInput", "confirmNewPasswordInput"].forEach((id) => {
+      const el = $(id);
+      if (el) el.value = "";
+    });
+    modal.classList.remove("hidden");
+    if ($("currentPasswordInput")) $("currentPasswordInput").focus();
+  }
+
+  function closeChangePasswordModal() {
+    const modal = $("changePasswordModal");
+    if (modal) modal.classList.add("hidden");
+    ["currentPasswordInput", "newPasswordInput", "confirmNewPasswordInput"].forEach((id) => {
+      const el = $(id);
+      if (el) el.value = "";
+    });
+  }
+
+  async function submitChangePasswordForm(event) {
+    event.preventDefault();
+    const err = $("changePasswordError");
+    const submitBtn = $("changePasswordSubmitBtn");
+    const currentPassword = ($("currentPasswordInput") && $("currentPasswordInput").value) || "";
+    const newPassword = ($("newPasswordInput") && $("newPasswordInput").value) || "";
+    const confirmPassword = ($("confirmNewPasswordInput") && $("confirmNewPasswordInput").value) || "";
+    if (err) { err.textContent = ""; err.classList.add("hidden"); }
+    if (newPassword !== confirmPassword) {
+      if (err) { err.textContent = t("auth.error_password_mismatch"); err.classList.remove("hidden"); }
+      return;
+    }
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const resp = await postJson("/api/control/change-password", {
+        current_password: currentPassword,
+        new_password: newPassword,
+        confirm_password: confirmPassword,
+      });
+      closeChangePasswordModal();
+      if (resp.status) renderControlStatus(resp.status);
+      window.alert(t("auth.password_updated"));
+    } catch (error) {
+      if (error.code === "auth_locked" && state.controlStatus && state.controlStatus.auth) {
+        Object.assign(state.controlStatus.auth, { locked_out: true, ...error.details });
+        renderControlStatus(state.controlStatus);
+      }
+      if (err) {
+        err.textContent = authErrorMessage(error);
+        err.classList.remove("hidden");
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  }
+
   async function toggleUnlock() {
     if (!state.controlStatus) return;
-    const unlocked = Boolean(state.controlStatus.unlocked) && Boolean(state.controlToken);
+    if (state.controlStatus.auth && state.controlStatus.auth.setup_required) {
+      openOnboardingModal(2);
+      return;
+    }
+    const unlocked = Boolean(state.controlStatus.unlocked);
+    if (!unlocked) {
+      openUnlockModal();
+      return;
+    }
     try {
-      if (unlocked) {
-        const resp = await postJson("/api/control/lock", {});
-        writeControlToken("");
-        if (resp.status) renderControlStatus(resp.status);
-      } else {
-        const resp = await postJson("/api/control/unlock", {});
-        writeControlToken(resp.token);
-        if (resp.status) renderControlStatus(resp.status);
-        if (state.current && state.current.configuration) syncControlForm(state.current.configuration, true);
-      }
+      const resp = await postJson("/api/control/lock", {});
+      if (resp.status) renderControlStatus(resp.status);
+      renderAuditList(state.auditEntries);
     } catch (error) {
       window.alert(`${t("common.error")}: ${error.message}`);
     }
@@ -1654,8 +2121,8 @@
   async function loadControlStatus() {
     try {
       const status = await getJson("/api/control/status");
-      if (!status.unlocked && state.controlToken) writeControlToken("");
       renderControlStatus(status);
+      renderAuditList(state.auditEntries);
     } catch (error) { /* silent */ }
   }
 
@@ -1680,7 +2147,7 @@
     }
     const canEdit = Boolean(
       state.controlStatus && state.controlStatus.write_enabled && state.controlStatus.unlocked
-      && state.controlToken && !state.controlStatus.interlock_reason
+      && !state.controlStatus.interlock_reason
     );
     entries.forEach((entry) => {
       const row = document.createElement("div");
@@ -2368,8 +2835,69 @@
     });
 
     // Safe Control bindings
+    const setupBtn = $("setupControlBtn");
+    if (setupBtn) setupBtn.addEventListener("click", () => openOnboardingModal(1));
+
     const unlockBtn = $("unlockControlBtn");
     if (unlockBtn) unlockBtn.addEventListener("click", toggleUnlock);
+
+    const changePwdBtn = $("changePasswordBtn");
+    if (changePwdBtn) changePwdBtn.addEventListener("click", openChangePasswordModal);
+
+    // Onboarding modal bindings
+    document.querySelectorAll("[data-onboarding-lang]").forEach((btn) => btn.addEventListener("click", () => {
+      state.language = btn.dataset.onboardingLang === "en" ? "en" : "uk";
+      try { localStorage.setItem("must-power-desk-language", state.language); } catch (error) { /* ignore */ }
+      applyLanguage();
+    }));
+    document.querySelectorAll("[data-onboarding-style]").forEach((btn) => btn.addEventListener("click", () => {
+      const choice = btn.dataset.onboardingStyle;
+      if (!VALID_STYLES.includes(choice)) return;
+      state.style = choice;
+      try { localStorage.setItem("must-power-desk-style", state.style); } catch (error) { /* ignore */ }
+      applyAppearance();
+    }));
+    document.querySelectorAll("[data-onboarding-mode]").forEach((btn) => btn.addEventListener("click", () => {
+      const choice = btn.dataset.onboardingMode;
+      if (!VALID_MODES.includes(choice)) return;
+      state.mode = choice;
+      try { localStorage.setItem("must-power-desk-mode", state.mode); } catch (error) { /* ignore */ }
+      applyAppearance();
+    }));
+    if ($("onboardingNextBtn")) $("onboardingNextBtn").addEventListener("click", () => setOnboardingStep(2));
+    if ($("onboardingBackBtn")) $("onboardingBackBtn").addEventListener("click", () => setOnboardingStep(1));
+    if ($("onboardingSkipBtn")) $("onboardingSkipBtn").addEventListener("click", () => closeOnboardingModal({ rememberDismiss: true }));
+    if ($("onboardingCloseBtn")) $("onboardingCloseBtn").addEventListener("click", () => closeOnboardingModal({ rememberDismiss: true }));
+    if ($("onboardingForm")) $("onboardingForm").addEventListener("submit", submitOnboardingSetup);
+    if ($("onboardingPassword")) $("onboardingPassword").addEventListener("input", updateOnboardingHint);
+    if ($("onboardingPasswordConfirm")) $("onboardingPasswordConfirm").addEventListener("input", updateOnboardingHint);
+
+    // Unlock modal bindings
+    if ($("unlockCloseBtn")) $("unlockCloseBtn").addEventListener("click", closeUnlockModal);
+    if ($("unlockCancelBtn")) $("unlockCancelBtn").addEventListener("click", closeUnlockModal);
+    if ($("unlockForm")) $("unlockForm").addEventListener("submit", submitUnlockForm);
+
+    // Change password modal bindings
+    if ($("changePasswordCloseBtn")) $("changePasswordCloseBtn").addEventListener("click", closeChangePasswordModal);
+    if ($("changePasswordCancelBtn")) $("changePasswordCancelBtn").addEventListener("click", closeChangePasswordModal);
+    if ($("changePasswordForm")) $("changePasswordForm").addEventListener("submit", submitChangePasswordForm);
+
+    // Password show/hide toggles
+    document.querySelectorAll("[data-toggle-password]").forEach((btn) => btn.addEventListener("click", () => {
+      const target = $(btn.dataset.togglePassword);
+      if (!target) return;
+      const reveal = target.type === "password";
+      target.type = reveal ? "text" : "password";
+      btn.textContent = t(reveal ? "auth.hide" : "auth.show");
+    }));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if ($("controlModal") && !$("controlModal").classList.contains("hidden")) closeControlModal();
+      else if ($("unlockModal") && !$("unlockModal").classList.contains("hidden")) closeUnlockModal();
+      else if ($("changePasswordModal") && !$("changePasswordModal").classList.contains("hidden")) closeChangePasswordModal();
+      else if ($("onboardingModal") && !$("onboardingModal").classList.contains("hidden")) closeOnboardingModal({ rememberDismiss: true });
+    });
 
     document.querySelectorAll("[data-preset]").forEach((button) => button.addEventListener("click", () => {
       const presetKey = button.dataset.preset;

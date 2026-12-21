@@ -1,3 +1,4 @@
+import http.cookiejar
 import json
 import tempfile
 import threading
@@ -7,6 +8,7 @@ import urllib.request
 from pathlib import Path
 
 from must_dashboard import __version__
+from must_dashboard.auth import ControlAuthManager
 from must_dashboard.config import Settings
 from must_dashboard.control import ControlManager
 from must_dashboard.decode import decode_snapshot
@@ -180,11 +182,14 @@ class HttpTests(unittest.TestCase):
                 latency_ms=10.0,
             )
             poller = FakePoller(snapshot=snap)
-            control = ControlManager(settings, poller, storage)
+            auth = ControlAuthManager(settings, storage, scrypt_params=(1024, 8, 1))
+            control = ControlManager(settings, poller, storage, auth=auth)
             server = DashboardServer(("127.0.0.1", 0), AppContext(settings, storage, poller, control))
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
             url = f"http://127.0.0.1:{server.server_address[1]}"
+            jar = http.cookiejar.CookieJar()
+            opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
             try:
                 with urllib.request.urlopen(f"{url}/api/outages?from=1795687100&to=1795687300", timeout=3) as resp:
                     outages = json.loads(resp.read())
@@ -193,31 +198,93 @@ class HttpTests(unittest.TestCase):
                 # Missing X-Requested-With header must be rejected with 403
                 req_no_csrf = urllib.request.Request(f"{url}/api/control/unlock", data=b"{}", method="POST")
                 with self.assertRaises(urllib.error.HTTPError) as raised:
-                    urllib.request.urlopen(req_no_csrf, timeout=3)
+                    opener.open(req_no_csrf, timeout=3)
                 self.assertEqual(raised.exception.code, 403)
                 raised.exception.close()
 
-                # Unlock -> Preview -> Write -> Audit
-                def post(path, body, token=None):
+                # Cross-site Sec-Fetch-Site must be rejected with 403
+                req_cross = urllib.request.Request(
+                    f"{url}/api/control/unlock",
+                    data=b"{}",
+                    headers={
+                        "Content-Type": "application/json",
+                        "X-Requested-With": "MUSTPowerDesk",
+                        "Sec-Fetch-Site": "cross-site",
+                    },
+                    method="POST",
+                )
+                with self.assertRaises(urllib.error.HTTPError) as raised:
+                    opener.open(req_cross, timeout=3)
+                self.assertEqual(raised.exception.code, 403)
+                raised.exception.close()
+
+                def post(path, body):
                     headers = {"Content-Type": "application/json", "X-Requested-With": "MUSTPowerDesk"}
-                    if token:
-                        headers["X-Control-Token"] = token
                     req = urllib.request.Request(
                         f"{url}{path}",
                         data=json.dumps(body).encode("utf-8"),
                         headers=headers,
                         method="POST",
                     )
-                    with urllib.request.urlopen(req, timeout=3) as r:
-                        return json.loads(r.read())
+                    with opener.open(req, timeout=3) as r:
+                        return json.loads(r.read()), r.headers
 
-                unlocked = post("/api/control/unlock", {})
-                token = unlocked["token"]
-                preview = post("/api/control/preview", {"changes": {"energy_use_mode": 1}})
+                # Onboarding setup sets HttpOnly SameSite=Strict cookie and never exposes raw token in JSON
+                setup_data, setup_headers = post(
+                    "/api/control/setup",
+                    {"password": "solar-passphrase-2026", "confirm_password": "solar-passphrase-2026"},
+                )
+                self.assertTrue(setup_data["configured"])
+                self.assertTrue(setup_data["auto_unlocked"])
+                self.assertNotIn("token", setup_data)
+                set_cookie = setup_headers.get("Set-Cookie", "")
+                self.assertIn("must_control_session=", set_cookie)
+                self.assertIn("HttpOnly", set_cookie)
+                self.assertIn("SameSite=Strict", set_cookie)
+                self.assertIn("Path=/api/control", set_cookie)
+
+                # Lock clears cookie and blocks writes with 403
+                _, lock_headers = post("/api/control/lock", {})
+                self.assertIn("Max-Age=0", lock_headers.get("Set-Cookie", ""))
+                with self.assertRaises(urllib.error.HTTPError) as locked_err:
+                    post("/api/control/write", {"changes": {"energy_use_mode": 1}})
+                self.assertEqual(locked_err.exception.code, 403)
+                locked_err.exception.close()
+
+                # Brute-force: 4x 401 then 5th -> 429 with Retry-After header
+                for _ in range(4):
+                    with self.assertRaises(urllib.error.HTTPError) as bad_err:
+                        post("/api/control/unlock", {"password": "wrong-password"})
+                    self.assertEqual(bad_err.exception.code, 401)
+                    bad_err.exception.close()
+                with self.assertRaises(urllib.error.HTTPError) as limit_err:
+                    post("/api/control/unlock", {"password": "wrong-password"})
+                self.assertEqual(limit_err.exception.code, 429)
+                self.assertEqual(limit_err.exception.headers.get("Retry-After"), "1800")
+                limit_err.exception.close()
+
+                # Clear lockout via recovery helper, then Unlock -> Preview -> Write -> Audit -> Change Password
+                auth.clear_lockouts()
+                unlocked, _ = post("/api/control/unlock", {"password": "solar-passphrase-2026"})
+                self.assertNotIn("token", unlocked)
+                self.assertTrue(unlocked["status"]["unlocked"])
+
+                preview, _ = post("/api/control/preview", {"changes": {"energy_use_mode": 1}})
                 self.assertTrue(preview["has_changes"])
-                written = post("/api/control/write", {"changes": {"energy_use_mode": 1}}, token=token)
+                written, _ = post("/api/control/write", {"changes": {"energy_use_mode": 1}})
                 self.assertEqual(written["written_count"], 1)
                 self.assertEqual(poller.writes, [(20109, 1)])
+
+                changed, change_headers = post(
+                    "/api/control/change-password",
+                    {
+                        "current_password": "solar-passphrase-2026",
+                        "new_password": "new-solar-passphrase-2027",
+                        "confirm_password": "new-solar-passphrase-2027",
+                    },
+                )
+                self.assertNotIn("token", changed)
+                self.assertIn("must_control_session=", change_headers.get("Set-Cookie", ""))
 
                 with urllib.request.urlopen(f"{url}/api/control/audit?limit=10", timeout=3) as resp:
                     audit = json.loads(resp.read())
@@ -258,6 +325,9 @@ class HttpTests(unittest.TestCase):
                     html = response.read().decode("utf-8")
                 self.assertIn('id="styleSwitcher"', html)
                 self.assertIn('id="modeSwitcher"', html)
+                self.assertIn('id="onboardingModal"', html)
+                self.assertIn('id="unlockModal"', html)
+                self.assertIn('id="changePasswordModal"', html)
                 self.assertNotIn(" style=", html)
                 for style in ("classic", "prism", "studio"):
                     self.assertIn(f'data-style-choice="{style}"', html)
@@ -281,6 +351,8 @@ class HttpTests(unittest.TestCase):
                     js = response.read().decode("utf-8")
                 self.assertIn("VALID_STYLES", js)
                 self.assertIn("VALID_MODES", js)
+                self.assertNotIn("must-power-desk-control-token", js)
+                self.assertNotIn("X-Control-Token", js)
                 for combo in (
                     "classic:dark",
                     "classic:light",

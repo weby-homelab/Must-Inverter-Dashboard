@@ -2,6 +2,18 @@
 
 All notable changes to **MUST Power Desk** are documented in this file.
 
+## [v0.4.0] - 2026-12-21
+
+- Added password-protected inverter control (`MUST_ENABLE_WRITE=true` by default; remains locked until password setup and unlock; set `MUST_ENABLE_WRITE=false` for a hard server-side Read-Only mode).
+- Implemented OWASP `scrypt` password hashing (`N=131072, r=8, p=1`, random 16-byte salt, constant-time `hmac.compare_digest`, serialized to prevent memory-amplification DoS) with zero new Python dependencies.
+- Applied NIST SP 800-63B password validation (NFKC normalization, 8–128 chars, passphrase-friendly with spaces/Unicode, common-password blocklist, no artificial composition rules).
+- Added lightweight two-step first-run onboarding wizard in the UI (language + `CLASSIC`/`PRISM`/`STUDIO` × `DARK`/`LIGHT` style selection, followed by atomic one-time password setup with optional `MUST_SETUP_TOKEN`).
+- Added SQLite-persisted progressive brute-force lockout (`auth_lockouts`): 5 consecutive failures per IP (or 15 globally across rotating IPs) within 15 minutes trigger a **30-minute lockout** (`HTTP 429` + `Retry-After`); repeat lockouts within 7 days escalate to a **24-hour lockout**.
+- Migrated control session tokens from browser `sessionStorage` to 256-bit `HttpOnly; SameSite=Strict; Path=/api/control` cookies (stored server-side as SHA-256 digests), added `POST /api/control/setup` and `POST /api/control/change-password`, and strengthened CSRF checks with `Sec-Fetch-Site` and `Referer` fallback.
+- Added local CLI recovery flags in `main.py`: `--reset-control-auth`, `--clear-lockouts`, and `--hash-password`.
+- Fixed documentation, config, systemd unit comment, installer version, Mermaid host label, and test-count drift across `README.md`, `.env.example`, `install.sh`, and `deploy/must-inverter-dashboard.service`.
+- Expanded the test suite to 37 mocked unit and HTTP tests with new `tests/test_auth.py` and full cookie/lockout/CSRF coverage in `tests/test_http.py`.
+
 ## [v0.3.1] - 2026-11-29
 
 - Added two new distinct late-2026 dashboard styles (`PRISM` Spatial Bento Liquid Glass and `STUDIO` Swiss Command Rail & Hairline Instrument) alongside `CLASSIC`, each with independent `DARK` and `LIGHT` modes (6 full combinations).
