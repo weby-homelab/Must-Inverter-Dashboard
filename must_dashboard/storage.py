@@ -114,6 +114,21 @@ class Storage:
                 );
                 CREATE INDEX IF NOT EXISTS idx_config_audit_created_ts
                     ON config_audit(created_ts);
+                CREATE TABLE IF NOT EXISTS control_auth (
+                    id INTEGER PRIMARY KEY CHECK (id = 1),
+                    password_hash TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS auth_lockouts (
+                    scope_key TEXT PRIMARY KEY,
+                    failed_attempts INTEGER NOT NULL DEFAULT 0,
+                    first_failed_ts INTEGER NOT NULL DEFAULT 0,
+                    lockout_count INTEGER NOT NULL DEFAULT 0,
+                    locked_until_ts INTEGER NOT NULL DEFAULT 0,
+                    last_lockout_ts INTEGER NOT NULL DEFAULT 0,
+                    updated_ts INTEGER NOT NULL DEFAULT 0
+                );
                 """
             )
             existing_columns = {
@@ -465,6 +480,119 @@ class Storage:
                 (int(audit_id),),
             ).fetchone()
         return _audit_row_to_dict(row) if row else None
+
+    def get_control_auth(self) -> dict[str, Any] | None:
+        with self._lock, self._connection() as connection:
+            row = connection.execute(
+                "SELECT id, password_hash, created_at, updated_at FROM control_auth WHERE id = 1"
+            ).fetchone()
+        if not row:
+            return None
+        return {
+            "id": int(row["id"]),
+            "password_hash": str(row["password_hash"]),
+            "created_at": str(row["created_at"]),
+            "updated_at": str(row["updated_at"]),
+        }
+
+    def create_control_auth_if_empty(self, password_hash: str, timestamp: str) -> bool:
+        with self._lock, self._connection() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            cursor = connection.execute(
+                """
+                INSERT OR IGNORE INTO control_auth (id, password_hash, created_at, updated_at)
+                VALUES (1, ?, ?, ?)
+                """,
+                (password_hash, timestamp, timestamp),
+            )
+            return cursor.rowcount == 1
+
+    def update_control_auth(self, password_hash: str, timestamp: str) -> None:
+        with self._lock, self._connection() as connection:
+            connection.execute(
+                """
+                INSERT INTO control_auth (id, password_hash, created_at, updated_at)
+                VALUES (1, ?, ?, ?)
+                ON CONFLICT(id) DO UPDATE SET
+                    password_hash = excluded.password_hash,
+                    updated_at = excluded.updated_at
+                """,
+                (password_hash, timestamp, timestamp),
+            )
+
+    def clear_control_auth(self) -> bool:
+        with self._lock, self._connection() as connection:
+            cursor = connection.execute("DELETE FROM control_auth WHERE id = 1")
+            return cursor.rowcount > 0
+
+    def get_auth_lockout(self, scope_key: str) -> dict[str, Any] | None:
+        with self._lock, self._connection() as connection:
+            row = connection.execute(
+                """
+                SELECT scope_key, failed_attempts, first_failed_ts, lockout_count,
+                       locked_until_ts, last_lockout_ts, updated_ts
+                FROM auth_lockouts
+                WHERE scope_key = ?
+                """,
+                (scope_key,),
+            ).fetchone()
+        if not row:
+            return None
+        return {
+            "scope_key": str(row["scope_key"]),
+            "failed_attempts": int(row["failed_attempts"]),
+            "first_failed_ts": int(row["first_failed_ts"]),
+            "lockout_count": int(row["lockout_count"]),
+            "locked_until_ts": int(row["locked_until_ts"]),
+            "last_lockout_ts": int(row["last_lockout_ts"]),
+            "updated_ts": int(row["updated_ts"]),
+        }
+
+    def upsert_auth_lockout(
+        self,
+        scope_key: str,
+        *,
+        failed_attempts: int,
+        first_failed_ts: int,
+        lockout_count: int,
+        locked_until_ts: int,
+        last_lockout_ts: int,
+        updated_ts: int,
+    ) -> None:
+        with self._lock, self._connection() as connection:
+            connection.execute(
+                """
+                INSERT INTO auth_lockouts (
+                    scope_key, failed_attempts, first_failed_ts, lockout_count,
+                    locked_until_ts, last_lockout_ts, updated_ts
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(scope_key) DO UPDATE SET
+                    failed_attempts = excluded.failed_attempts,
+                    first_failed_ts = excluded.first_failed_ts,
+                    lockout_count = excluded.lockout_count,
+                    locked_until_ts = excluded.locked_until_ts,
+                    last_lockout_ts = excluded.last_lockout_ts,
+                    updated_ts = excluded.updated_ts
+                """,
+                (
+                    scope_key,
+                    int(failed_attempts),
+                    int(first_failed_ts),
+                    int(lockout_count),
+                    int(locked_until_ts),
+                    int(last_lockout_ts),
+                    int(updated_ts),
+                ),
+            )
+
+    def clear_auth_lockout(self, scope_key: str) -> None:
+        with self._lock, self._connection() as connection:
+            connection.execute("DELETE FROM auth_lockouts WHERE scope_key = ?", (scope_key,))
+
+    def clear_all_auth_lockouts(self) -> int:
+        with self._lock, self._connection() as connection:
+            cursor = connection.execute("DELETE FROM auth_lockouts")
+            return int(cursor.rowcount)
 
     def outages(
         self,

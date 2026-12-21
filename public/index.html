@@ -308,7 +308,9 @@
             <div><p class="section-kicker" data-i18n="config.kicker">06 / CONFIG &amp; CONTROL</p><h2 data-i18n="config.title">Параметри та керування</h2></div>
             <div class="control-header-actions">
               <span class="read-only-tag" id="controlModeBadge" data-i18n="config.readonly">READ ONLY</span>
+              <button type="button" class="btn-primary hidden" id="setupControlBtn" data-i18n="control.setup">Налаштувати пароль</button>
               <button type="button" class="btn-secondary hidden" id="unlockControlBtn" data-i18n="control.unlock">Розблокувати</button>
+              <button type="button" class="btn-secondary hidden" id="changePasswordBtn" data-i18n="control.change_password">Змінити пароль</button>
             </div>
           </div>
 
@@ -403,7 +405,160 @@
       </section>
     </main>
 
-    <footer class="footer"><span>MUST POWER DESK <b>v0.3.1</b></span><span data-i18n="footer">Local service · Modbus RTU · UTC storage</span></footer>
+    <footer class="footer"><span>MUST POWER DESK <b>v0.4.0</b></span><span data-i18n="footer">Local service · Modbus RTU · UTC storage</span></footer>
+  </div>
+
+  <div class="modal-backdrop hidden" id="onboardingModal" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+    <div class="modal-card modal-card-onboarding">
+      <div class="modal-header">
+        <div>
+          <p class="section-kicker" data-i18n="onboarding.kicker">ПЕРШИЙ ЗАПУСК</p>
+          <h3 id="onboardingTitle" data-i18n="onboarding.title">Ласкаво просимо до MUST Power Desk</h3>
+        </div>
+        <button type="button" class="icon-button" id="onboardingCloseBtn" data-i18n-aria-label="modal.close" aria-label="Закрити">✕</button>
+      </div>
+      <div class="onboarding-steps" aria-hidden="true">
+        <span class="onboarding-step-pill is-active" id="onboardingStepPill1" data-i18n="onboarding.step1">1 · Вигляд</span>
+        <span class="onboarding-step-pill" id="onboardingStepPill2" data-i18n="onboarding.step2">2 · Пароль</span>
+      </div>
+      <div id="onboardingStep1" class="modal-body">
+        <p class="onboarding-intro" data-i18n="onboarding.intro">Оберіть мову та стиль панелі, а потім створіть пароль захисту для керування інвертором. Моніторинг завжди залишається доступним без пароля.</p>
+        <div class="onboarding-prefs">
+          <div class="onboarding-pref-group">
+            <span class="onboarding-pref-label" data-i18n="language.label">Мова</span>
+            <div class="onboarding-choice-row" role="group" data-i18n-aria-label="language.label">
+              <button type="button" class="preset-btn onboarding-lang-btn" data-onboarding-lang="uk" aria-pressed="true">UKR</button>
+              <button type="button" class="preset-btn onboarding-lang-btn" data-onboarding-lang="en" aria-pressed="false">ENG</button>
+            </div>
+          </div>
+          <div class="onboarding-pref-group">
+            <span class="onboarding-pref-label" data-i18n="style.switcher">Стиль інтерфейсу</span>
+            <div class="onboarding-choice-row" role="group" data-i18n-aria-label="style.switcher">
+              <button type="button" class="preset-btn onboarding-style-btn" data-onboarding-style="classic" data-i18n="style.classic">CLASSIC</button>
+              <button type="button" class="preset-btn onboarding-style-btn" data-onboarding-style="prism" data-i18n="style.prism">PRISM</button>
+              <button type="button" class="preset-btn onboarding-style-btn" data-onboarding-style="studio" data-i18n="style.studio">STUDIO</button>
+            </div>
+          </div>
+          <div class="onboarding-pref-group">
+            <span class="onboarding-pref-label" data-i18n="mode.switcher">Колірний режим</span>
+            <div class="onboarding-choice-row" role="group" data-i18n-aria-label="mode.switcher">
+              <button type="button" class="preset-btn onboarding-mode-btn" data-onboarding-mode="dark" data-i18n="mode.dark">DARK</button>
+              <button type="button" class="preset-btn onboarding-mode-btn" data-onboarding-mode="light" data-i18n="mode.light">LIGHT</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="onboardingSkipBtn" data-i18n="onboarding.skip">Пропустити (лише перегляд)</button>
+          <button type="button" class="btn-primary" id="onboardingNextBtn" data-i18n="onboarding.next">Далі · Задати пароль</button>
+        </div>
+      </div>
+      <form id="onboardingForm" class="hidden" autocomplete="off">
+        <div id="onboardingStep2" class="modal-body">
+          <p class="onboarding-intro" data-i18n="onboarding.password_intro">Встановіть пароль для керування інвертором (зберігається як захищений scrypt-хеш). Після 5 невдалих спроб вхід блокується на 30 хв, при рецидиві — на 24 год.</p>
+          <label class="password-field hidden" id="onboardingSetupTokenRow">
+            <span data-i18n="onboarding.setup_token">Setup token (MUST_SETUP_TOKEN)</span>
+            <input id="onboardingSetupToken" type="password" autocomplete="off" data-i18n-placeholder="onboarding.setup_token_placeholder" placeholder="Введіть токен первинного налаштування">
+          </label>
+          <label class="password-field">
+            <span data-i18n="auth.new_password">Новий пароль (від 8 символів)</span>
+            <div class="password-input-wrap">
+              <input id="onboardingPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+              <button type="button" class="password-toggle-btn" data-toggle-password="onboardingPassword" data-i18n="auth.show">Показати</button>
+            </div>
+          </label>
+          <label class="password-field">
+            <span data-i18n="auth.confirm_password">Підтвердьте пароль</span>
+            <div class="password-input-wrap">
+              <input id="onboardingPasswordConfirm" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+              <button type="button" class="password-toggle-btn" data-toggle-password="onboardingPasswordConfirm" data-i18n="auth.show">Показати</button>
+            </div>
+          </label>
+          <p class="password-hint" id="onboardingStrengthHint" data-i18n="auth.policy_hint">Мінімум 8 символів (можна використовувати зручну парольну фразу з пробілами).</p>
+          <p class="modal-error hidden" id="onboardingError"></p>
+          <div class="modal-footer">
+            <button type="button" class="btn-secondary" id="onboardingBackBtn" data-i18n="onboarding.back">Назад</button>
+            <button type="submit" class="btn-primary" id="onboardingSubmitBtn" data-i18n="onboarding.submit">Зберегти та увійти</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="unlockModal" role="dialog" aria-modal="true" aria-labelledby="unlockTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="section-kicker" data-i18n="auth.kicker">CONTROL AUTHENTICATION</p>
+          <h3 id="unlockTitle" data-i18n="auth.unlock_title">Розблокувати керування</h3>
+        </div>
+        <button type="button" class="icon-button" id="unlockCloseBtn" data-i18n-aria-label="modal.close" aria-label="Закрити">✕</button>
+      </div>
+      <form id="unlockForm" autocomplete="off">
+        <div class="modal-body">
+          <p class="onboarding-intro" data-i18n="auth.unlock_intro">Введіть пароль керування, щоб тимчасово дозволити безпечний запис параметрів в інвертор.</p>
+          <div class="lockout-alert hidden" id="unlockLockoutBox" role="alert">
+            <strong id="unlockLockoutTitle"></strong>
+            <span id="unlockLockoutCountdown"></span>
+          </div>
+          <label class="password-field">
+            <span data-i18n="auth.password">Пароль керування</span>
+            <div class="password-input-wrap">
+              <input id="unlockPassword" type="password" autocomplete="current-password" required>
+              <button type="button" class="password-toggle-btn" data-toggle-password="unlockPassword" data-i18n="auth.show">Показати</button>
+            </div>
+          </label>
+          <p class="password-hint" id="unlockAttemptsHint"></p>
+          <p class="modal-error hidden" id="unlockError"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="unlockCancelBtn" data-i18n="modal.cancel">Скасувати</button>
+          <button type="submit" class="btn-primary" id="unlockSubmitBtn" data-i18n="control.unlock">Розблокувати</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="changePasswordModal" role="dialog" aria-modal="true" aria-labelledby="changePasswordTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="section-kicker" data-i18n="auth.kicker">CONTROL AUTHENTICATION</p>
+          <h3 id="changePasswordTitle" data-i18n="auth.change_title">Змінити пароль керування</h3>
+        </div>
+        <button type="button" class="icon-button" id="changePasswordCloseBtn" data-i18n-aria-label="modal.close" aria-label="Закрити">✕</button>
+      </div>
+      <form id="changePasswordForm" autocomplete="off">
+        <div class="modal-body">
+          <label class="password-field">
+            <span data-i18n="auth.current_password">Поточний пароль</span>
+            <div class="password-input-wrap">
+              <input id="currentPasswordInput" type="password" autocomplete="current-password" required>
+              <button type="button" class="password-toggle-btn" data-toggle-password="currentPasswordInput" data-i18n="auth.show">Показати</button>
+            </div>
+          </label>
+          <label class="password-field">
+            <span data-i18n="auth.new_password">Новий пароль (від 8 символів)</span>
+            <div class="password-input-wrap">
+              <input id="newPasswordInput" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+              <button type="button" class="password-toggle-btn" data-toggle-password="newPasswordInput" data-i18n="auth.show">Показати</button>
+            </div>
+          </label>
+          <label class="password-field">
+            <span data-i18n="auth.confirm_password">Підтвердьте новий пароль</span>
+            <div class="password-input-wrap">
+              <input id="confirmNewPasswordInput" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+              <button type="button" class="password-toggle-btn" data-toggle-password="confirmNewPasswordInput" data-i18n="auth.show">Показати</button>
+            </div>
+          </label>
+          <p class="password-hint" data-i18n="auth.policy_hint">Мінімум 8 символів (можна використовувати зручну парольну фразу з пробілами).</p>
+          <p class="modal-error hidden" id="changePasswordError"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="changePasswordCancelBtn" data-i18n="modal.cancel">Скасувати</button>
+          <button type="submit" class="btn-primary" id="changePasswordSubmitBtn" data-i18n="auth.save_password">Оновити пароль</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <div class="modal-backdrop hidden" id="controlModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">

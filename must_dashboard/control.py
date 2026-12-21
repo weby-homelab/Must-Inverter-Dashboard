@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import secrets
 import threading
 import time
 from collections import deque
@@ -8,6 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
 
+from .auth import AuthError, ControlAuthManager
 from .config import Settings
 from .decode import (
     CHARGER_SOURCE_PRIORITIES,
@@ -21,9 +21,30 @@ from .storage import Storage
 class ControlError(RuntimeError):
     """Controlled validation, interlock, rate-limit, or execution error."""
 
-    def __init__(self, message: str, status_code: int = 400) -> None:
+    def __init__(
+        self,
+        message: str,
+        status_code: int = 400,
+        *,
+        code: str | None = None,
+        details: dict[str, Any] | None = None,
+        headers: dict[str, str] | None = None,
+    ) -> None:
         super().__init__(message)
         self.status_code = status_code
+        self.code = code
+        self.details = details or {}
+        self.headers = headers or {}
+
+
+def _from_auth_error(exc: AuthError) -> ControlError:
+    return ControlError(
+        str(exc),
+        exc.status_code,
+        code=exc.code,
+        details=exc.details,
+        headers=exc.headers,
+    )
 
 
 @dataclass(frozen=True)
@@ -336,13 +357,18 @@ def _encode_value(spec: ParameterSpec, value: Any, current_word: int) -> tuple[A
 class ControlManager:
     """Safe, allowlisted, rate-limited control plane for MUST PV1800 configuration."""
 
-    def __init__(self, settings: Settings, poller: Any, storage: Storage) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        poller: Any,
+        storage: Storage,
+        auth: ControlAuthManager | None = None,
+    ) -> None:
         self.settings = settings
         self.poller = poller
         self.storage = storage
+        self.auth = auth or ControlAuthManager(settings, storage)
         self._lock = threading.RLock()
-        self._unlock_token: str | None = None
-        self._unlock_expires_at: float = 0.0
         self._last_write_monotonic: float = 0.0
         self._write_timestamps: deque[float] = deque()
 
@@ -351,20 +377,13 @@ class ControlManager:
         while self._write_timestamps and self._write_timestamps[0] < cutoff:
             self._write_timestamps.popleft()
 
-    def _is_unlocked_locked(self, now: float) -> bool:
-        if not self.settings.enable_write:
-            return False
-        if not self._unlock_token or now >= self._unlock_expires_at:
-            self._unlock_token = None
-            self._unlock_expires_at = 0.0
-            return False
-        return True
-
     def _interlock_reason(self) -> tuple[str | None, dict[str, Any] | None, dict[str, Any]]:
         health = self.poller.health() or {}
         latest = self.poller.latest()
         if not self.settings.enable_write:
             return "write_disabled", latest, health
+        if not self.auth.is_configured():
+            return "password_not_configured", latest, health
         if health.get("status") in {"offline", "stale", "starting"} or latest is None:
             return "telemetry_unavailable", latest, health
         raw = latest.get("raw") or {}
@@ -372,12 +391,12 @@ class ControlManager:
             return "config_unavailable", latest, health
         return None, latest, health
 
-    def status(self) -> dict[str, Any]:
+    def status(self, *, token: str | None = None, client_ip: str = "unknown") -> dict[str, Any]:
         with self._lock:
             now = time.monotonic()
             self._prune_budget(now)
-            unlocked = self._is_unlocked_locked(now)
-            expires_in = max(0, int(round(self._unlock_expires_at - now))) if unlocked else 0
+            unlocked = self.settings.enable_write and self.auth.is_valid_session(token)
+            expires_in = self.auth.session_remaining_seconds(token) if unlocked else 0
             cooldown_rem = 0.0
             if self._last_write_monotonic > 0:
                 cooldown_rem = max(0.0, self.settings.write_cooldown - (now - self._last_write_monotonic))
@@ -394,35 +413,121 @@ class ControlManager:
             "writes_last_hour": writes_last_hour,
             "max_writes_per_hour": self.settings.max_writes_per_hour,
             "interlock_reason": interlock_reason,
+            "auth": self.auth.status(client_ip=client_ip),
             "parameters": {key: spec.to_metadata() for key, spec in PARAMETERS.items()},
             "presets": {key: dict(val["changes"]) for key, val in PRESETS.items()},
         }
 
-    def unlock(self) -> dict[str, Any]:
+    def setup_password(
+        self,
+        password: str,
+        confirm_password: str,
+        *,
+        setup_token: str = "",
+        client_ip: str = "unknown",
+    ) -> dict[str, Any]:
         if not self.settings.enable_write:
-            raise ControlError("Inverter writes are disabled on the server (MUST_ENABLE_WRITE=false)", 403)
-        interlock_reason, _latest, _health = self._interlock_reason()
-        if interlock_reason == "telemetry_unavailable":
-            raise ControlError("Cannot unlock while inverter telemetry is offline or stale", 409)
-        if interlock_reason == "config_unavailable":
-            raise ControlError("Cannot unlock until configuration registers are read", 409)
+            raise ControlError(
+                "Inverter writes are disabled on the server (MUST_ENABLE_WRITE=false)",
+                403,
+                code="write_disabled",
+            )
+        try:
+            self.auth.setup_password(
+                password,
+                confirm_password,
+                setup_token=setup_token,
+                client_ip=client_ip,
+            )
+        except AuthError as exc:
+            raise _from_auth_error(exc) from None
 
-        with self._lock:
-            token = secrets.token_urlsafe(24)
-            self._unlock_token = token
-            self._unlock_expires_at = time.monotonic() + self.settings.write_unlock_ttl
+        interlock_reason, _latest, _health = self._interlock_reason()
+        token: str | None = None
+        expires_in = 0
+        auto_unlocked = False
+        if interlock_reason is None:
+            token, expires_in = self.auth.issue_session()
+            auto_unlocked = True
 
         return {
+            "configured": True,
+            "auto_unlocked": auto_unlocked,
             "token": token,
-            "expires_in_seconds": self.settings.write_unlock_ttl,
-            "status": self.status(),
+            "expires_in_seconds": expires_in,
+            "status": self.status(token=token, client_ip=client_ip),
         }
 
-    def lock(self) -> dict[str, Any]:
-        with self._lock:
-            self._unlock_token = None
-            self._unlock_expires_at = 0.0
-        return {"status": self.status()}
+    def unlock(self, password: str = "", *, client_ip: str = "unknown") -> dict[str, Any]:
+        if not self.settings.enable_write:
+            raise ControlError(
+                "Inverter writes are disabled on the server (MUST_ENABLE_WRITE=false)",
+                403,
+                code="write_disabled",
+            )
+        try:
+            self.auth.verify_and_issue_session(password, client_ip=client_ip, issue=False)
+        except AuthError as exc:
+            raise _from_auth_error(exc) from None
+
+        interlock_reason, _latest, _health = self._interlock_reason()
+        if interlock_reason == "telemetry_unavailable":
+            raise ControlError(
+                "Cannot unlock while inverter telemetry is offline or stale",
+                409,
+                code="telemetry_unavailable",
+            )
+        if interlock_reason == "config_unavailable":
+            raise ControlError(
+                "Cannot unlock until configuration registers are read",
+                409,
+                code="config_unavailable",
+            )
+
+        token, ttl = self.auth.issue_session()
+        return {
+            "token": token,
+            "expires_in_seconds": ttl,
+            "status": self.status(token=token, client_ip=client_ip),
+        }
+
+    def lock(self, *, token: str | None = None) -> dict[str, Any]:
+        try:
+            self.auth.clear_session(token)
+        except AuthError as exc:
+            raise _from_auth_error(exc) from None
+        return {"status": self.status(token=None)}
+
+    def change_password(
+        self,
+        current_password: str,
+        new_password: str,
+        confirm_password: str,
+        *,
+        token: str,
+        client_ip: str = "unknown",
+    ) -> dict[str, Any]:
+        if not self.settings.enable_write:
+            raise ControlError(
+                "Inverter writes are disabled on the server (MUST_ENABLE_WRITE=false)",
+                403,
+                code="write_disabled",
+            )
+        try:
+            new_token, ttl = self.auth.change_password(
+                current_password,
+                new_password,
+                confirm_password,
+                token=token,
+                client_ip=client_ip,
+            )
+        except AuthError as exc:
+            raise _from_auth_error(exc) from None
+        return {
+            "token": new_token,
+            "expires_in_seconds": ttl,
+            "status": self.status(token=new_token, client_ip=client_ip),
+        }
 
     def preview(self, changes: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(changes, dict) or not changes:
@@ -543,8 +648,12 @@ class ControlManager:
 
         with self._lock:
             now = time.monotonic()
-            if not self._is_unlocked_locked(now) or not token or not secrets.compare_digest(token, self._unlock_token or ""):
-                raise ControlError("Control session is locked or expired; unlock before writing", 403)
+            if not self.auth.is_valid_session(token):
+                raise ControlError(
+                    "Control session is locked or expired; unlock before writing",
+                    403,
+                    code="session_locked",
+                )
 
             preview_data = self.preview(changes)
             if preview_data["requires_tier2_confirm"] and not confirm_tier2:

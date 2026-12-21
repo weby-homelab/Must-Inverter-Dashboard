@@ -2,10 +2,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from must_dashboard.auth import ControlAuthManager
 from must_dashboard.config import Settings
 from must_dashboard.control import ControlError, ControlManager
 from must_dashboard.decode import decode_snapshot
 from must_dashboard.storage import Storage
+
+TEST_PASSWORD = "solar-control-passphrase"
 
 
 class MockPoller:
@@ -83,20 +86,52 @@ def make_settings(db_path, *, enable_write=True, write_cooldown=3.0, unlock_ttl=
     )
 
 
+def make_control(storage, poller, *, enable_write=True, write_cooldown=3.0, unlock_ttl=300, setup_pwd=True):
+    settings = make_settings(
+        storage.path,
+        enable_write=enable_write,
+        write_cooldown=write_cooldown,
+        unlock_ttl=unlock_ttl,
+    )
+    auth = ControlAuthManager(settings, storage, scrypt_params=(1024, 8, 1))
+    ctrl = ControlManager(settings, poller, storage, auth=auth)
+    if setup_pwd and enable_write:
+        ctrl.setup_password(TEST_PASSWORD, TEST_PASSWORD, client_ip="127.0.0.1")
+    return ctrl
+
+
 class ControlTests(unittest.TestCase):
     def test_write_disabled_blocks_unlock_and_apply(self):
         with tempfile.TemporaryDirectory() as directory:
             storage = Storage(Path(directory) / "ctrl.sqlite3")
-            ctrl = ControlManager(make_settings(storage.path, enable_write=False), MockPoller(), storage)
+            ctrl = make_control(storage, MockPoller(), enable_write=False)
             self.assertFalse(ctrl.status()["write_enabled"])
             with self.assertRaises(ControlError) as ctx:
-                ctrl.unlock()
+                ctrl.setup_password(TEST_PASSWORD, TEST_PASSWORD, client_ip="127.0.0.1")
             self.assertEqual(ctx.exception.status_code, 403)
+            with self.assertRaises(ControlError) as ctx2:
+                ctrl.unlock(TEST_PASSWORD, client_ip="127.0.0.1")
+            self.assertEqual(ctx2.exception.status_code, 403)
+
+    def test_setup_works_when_starting_and_unlock_requires_password(self):
+        with tempfile.TemporaryDirectory() as directory:
+            storage = Storage(Path(directory) / "ctrl.sqlite3")
+            poller = MockPoller(status="starting")
+            ctrl = make_control(storage, poller, setup_pwd=False)
+            # Unlock before setup must fail with 403
+            with self.assertRaises(ControlError) as ctx:
+                ctrl.unlock(TEST_PASSWORD, client_ip="127.0.0.1")
+            self.assertEqual(ctx.exception.status_code, 403)
+            # Onboarding setup must succeed even while poller is starting
+            res = ctrl.setup_password(TEST_PASSWORD, TEST_PASSWORD, client_ip="127.0.0.1")
+            self.assertTrue(res["configured"])
+            self.assertFalse(res["auto_unlocked"])
+            self.assertIsNone(res["token"])
 
     def test_allowlist_and_tier2_validation(self):
         with tempfile.TemporaryDirectory() as directory:
             storage = Storage(Path(directory) / "ctrl.sqlite3")
-            ctrl = ControlManager(make_settings(storage.path), MockPoller(), storage)
+            ctrl = make_control(storage, MockPoller())
             with self.assertRaises(ControlError):
                 ctrl.preview({"arbitrary_reg": 1})
             with self.assertRaises(ControlError):
@@ -111,8 +146,8 @@ class ControlTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             storage = Storage(Path(directory) / "ctrl.sqlite3")
             poller = MockPoller()
-            ctrl = ControlManager(make_settings(storage.path, write_cooldown=0.0), poller, storage)
-            token = ctrl.unlock()["token"]
+            ctrl = make_control(storage, poller, write_cooldown=0.0)
+            token = ctrl.unlock(TEST_PASSWORD, client_ip="127.0.0.1")["token"]
 
             # Live 20142 is 35 (0b00100011): bit 0 (1), bit 1 (2), bit 5 (32) set.
             # Disable buzz_forbid (clear bit 5) and enable lcd_light_enable (set bit 6 = 64).
@@ -143,8 +178,8 @@ class ControlTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             storage = Storage(Path(directory) / "ctrl.sqlite3")
             poller = MockPoller()
-            ctrl = ControlManager(make_settings(storage.path, write_cooldown=5.0), poller, storage)
-            token = ctrl.unlock()["token"]
+            ctrl = make_control(storage, poller, write_cooldown=5.0)
+            token = ctrl.unlock(TEST_PASSWORD, client_ip="127.0.0.1")["token"]
 
             with self.assertRaises(ControlError) as ctx:
                 ctrl.apply({"float_voltage_v": 27.2}, token=token, client_ip="127.0.0.1", confirm_tier2=False)
@@ -163,8 +198,8 @@ class ControlTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             storage = Storage(Path(directory) / "ctrl.sqlite3")
             poller = MockPoller(status="online")
-            ctrl = ControlManager(make_settings(storage.path), poller, storage)
-            token = ctrl.unlock()["token"]
+            ctrl = make_control(storage, poller)
+            token = ctrl.unlock(TEST_PASSWORD, client_ip="127.0.0.1")["token"]
             poller.status = "offline"
             with self.assertRaises(ControlError) as ctx:
                 ctrl.apply({"energy_use_mode": 1}, token=token, client_ip="127.0.0.1")

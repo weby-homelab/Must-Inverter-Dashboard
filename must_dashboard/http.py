@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import csv
 import io
+import ipaddress
 import json
 import logging
 import mimetypes
@@ -9,6 +10,7 @@ import queue
 import time
 from dataclasses import dataclass
 from http import HTTPStatus
+from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
@@ -22,6 +24,7 @@ from .storage import Storage
 
 LOGGER = logging.getLogger(__name__)
 MAX_POST_BODY_BYTES = 16 * 1024
+SESSION_COOKIE_NAME = "must_control_session"
 
 
 @dataclass(frozen=True)
@@ -81,11 +84,20 @@ class DashboardHandler(BaseHTTPRequestHandler):
                         "write_enabled": False,
                         "unlocked": False,
                         "interlock_reason": "write_disabled",
+                        "auth": {
+                            "configured": False,
+                            "setup_required": False,
+                            "locked_out": False,
+                            "retry_after_seconds": 0,
+                            "attempts_remaining": 0,
+                        },
                         "parameters": {},
                         "presets": {},
                     })
                 else:
-                    self._json_response(control.status())
+                    token = self._extract_control_token()
+                    client_ip = self._client_ip()
+                    self._json_response(control.status(token=token, client_ip=client_ip))
             elif path == "/api/control/audit":
                 self._control_audit(query)
             elif path == "/api/events":
@@ -95,7 +107,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             else:
                 self._json_response({"error": "not found"}, HTTPStatus.NOT_FOUND)
         except ControlError as exc:
-            self._json_response({"error": str(exc)}, HTTPStatus(exc.status_code))
+            self._control_error_response(exc)
         except ValueError as exc:
             self._json_response({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
         except BrokenPipeError:
@@ -113,14 +125,54 @@ class DashboardHandler(BaseHTTPRequestHandler):
             body = self._read_json_body()
             control = self.server.context.control
             if control is None:
-                raise ControlError("Control plane is not configured", 403)
-            token = (self.headers.get("X-Control-Token") or str(body.get("token") or "")).strip()
-            client_ip = self.client_address[0] if self.client_address else "unknown"
+                raise ControlError("Control plane is not configured", 403, code="write_disabled")
+            token = self._extract_control_token()
+            client_ip = self._client_ip()
 
-            if path == "/api/control/unlock":
-                self._json_response(control.unlock())
+            if path == "/api/control/setup":
+                result = control.setup_password(
+                    str(body.get("password") or ""),
+                    str(body.get("confirm_password") or ""),
+                    setup_token=str(body.get("setup_token") or ""),
+                    client_ip=client_ip,
+                )
+                session_token = result.pop("token", None)
+                extra_headers = (
+                    [self._session_cookie_header(session_token, int(result.get("expires_in_seconds") or 0))]
+                    if session_token
+                    else None
+                )
+                self._json_response(result, extra_headers=extra_headers)
+            elif path == "/api/control/unlock":
+                result = control.unlock(
+                    password=str(body.get("password") or ""),
+                    client_ip=client_ip,
+                )
+                session_token = result.pop("token", None)
+                extra_headers = (
+                    [self._session_cookie_header(session_token, int(result.get("expires_in_seconds") or 0))]
+                    if session_token
+                    else None
+                )
+                self._json_response(result, extra_headers=extra_headers)
             elif path == "/api/control/lock":
-                self._json_response(control.lock())
+                result = control.lock(token=token)
+                self._json_response(result, extra_headers=[self._clear_session_cookie_header()])
+            elif path == "/api/control/change-password":
+                result = control.change_password(
+                    str(body.get("current_password") or ""),
+                    str(body.get("new_password") or ""),
+                    str(body.get("confirm_password") or ""),
+                    token=token,
+                    client_ip=client_ip,
+                )
+                session_token = result.pop("token", None)
+                extra_headers = (
+                    [self._session_cookie_header(session_token, int(result.get("expires_in_seconds") or 0))]
+                    if session_token
+                    else None
+                )
+                self._json_response(result, extra_headers=extra_headers)
             elif path == "/api/control/preview":
                 changes = body.get("changes")
                 self._json_response(control.preview(changes))
@@ -165,7 +217,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             else:
                 self._json_response({"error": "not found"}, HTTPStatus.NOT_FOUND)
         except ControlError as exc:
-            self._json_response({"error": str(exc)}, HTTPStatus(exc.status_code))
+            self._control_error_response(exc)
         except ValueError as exc:
             self._json_response({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
         except BrokenPipeError:
@@ -238,19 +290,98 @@ class DashboardHandler(BaseHTTPRequestHandler):
         entries = self.server.context.storage.list_audit(limit=limit)
         self._json_response({"entries": entries})
 
+    def _client_ip(self) -> str:
+        peer_ip = self.client_address[0] if self.client_address else "unknown"
+        if not self.server.context.settings.trust_proxy_headers:
+            return peer_ip
+        try:
+            addr = ipaddress.ip_address(peer_ip)
+            is_trusted_proxy = addr.is_loopback or addr.is_private
+        except ValueError:
+            is_trusted_proxy = False
+        if not is_trusted_proxy:
+            return peer_ip
+        forwarded = (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+        if not forwarded:
+            return peer_ip
+        try:
+            ipaddress.ip_address(forwarded)
+        except ValueError:
+            return peer_ip
+        return forwarded
+
+    def _extract_control_token(self) -> str:
+        raw_cookie = self.headers.get("Cookie")
+        if raw_cookie:
+            jar = SimpleCookie()
+            try:
+                jar.load(raw_cookie)
+                morsel = jar.get(SESSION_COOKIE_NAME)
+                if morsel and morsel.value:
+                    return morsel.value.strip()
+            except CookieError:
+                pass
+        return (self.headers.get("X-Control-Token") or "").strip()
+
+    def _is_https_request(self) -> bool:
+        proto = (self.headers.get("X-Forwarded-Proto") or "").split(",")[0].strip().lower()
+        return proto == "https"
+
+    def _session_cookie_header(self, token: str, max_age: int) -> tuple[str, str]:
+        parts = [
+            f"{SESSION_COOKIE_NAME}={token}",
+            "HttpOnly",
+            "SameSite=Strict",
+            "Path=/api/control",
+            f"Max-Age={max(0, int(max_age))}",
+        ]
+        if self._is_https_request():
+            parts.append("Secure")
+        return ("Set-Cookie", "; ".join(parts))
+
+    def _clear_session_cookie_header(self) -> tuple[str, str]:
+        parts = [
+            f"{SESSION_COOKIE_NAME}=",
+            "HttpOnly",
+            "SameSite=Strict",
+            "Path=/api/control",
+            "Max-Age=0",
+        ]
+        if self._is_https_request():
+            parts.append("Secure")
+        return ("Set-Cookie", "; ".join(parts))
+
+    def _control_error_response(self, exc: ControlError) -> None:
+        payload: dict[str, object] = {"error": str(exc)}
+        if exc.code:
+            payload["code"] = exc.code
+        if exc.details:
+            payload.update(exc.details)
+        extra_headers = list(exc.headers.items()) if exc.headers else None
+        self._json_response(payload, HTTPStatus(exc.status_code), extra_headers=extra_headers)
+
     def _verify_csrf_origin(self) -> None:
         if (self.headers.get("X-Requested-With") or "").strip() != "MUSTPowerDesk":
-            raise ControlError("Missing or invalid X-Requested-With header", 403)
-        origin = (self.headers.get("Origin") or "").strip()
-        if not origin:
-            return
-        parsed_origin = urlparse(origin)
-        if parsed_origin.scheme not in {"http", "https"} or not parsed_origin.netloc:
-            raise ControlError("Invalid Origin header", 403)
+            raise ControlError("Missing or invalid X-Requested-With header", 403, code="csrf_rejected")
+        sec_fetch_site = (self.headers.get("Sec-Fetch-Site") or "").strip().lower()
+        if sec_fetch_site and sec_fetch_site not in {"same-origin", "none"}:
+            raise ControlError("Cross-site POST rejected", 403, code="csrf_rejected")
         host_header = (self.headers.get("Host") or "").strip().lower()
-        origin_host = parsed_origin.netloc.lower()
-        if host_header and origin_host != host_header:
-            raise ControlError("Cross-origin POST rejected", 403)
+        origin = (self.headers.get("Origin") or "").strip()
+        if origin:
+            parsed_origin = urlparse(origin)
+            if parsed_origin.scheme not in {"http", "https"} or not parsed_origin.netloc:
+                raise ControlError("Invalid Origin header", 403, code="csrf_rejected")
+            if host_header and parsed_origin.netloc.lower() != host_header:
+                raise ControlError("Cross-origin POST rejected", 403, code="csrf_rejected")
+            return
+        referer = (self.headers.get("Referer") or "").strip()
+        if referer:
+            parsed_ref = urlparse(referer)
+            if parsed_ref.scheme not in {"http", "https"} or not parsed_ref.netloc:
+                raise ControlError("Invalid Referer header", 403, code="csrf_rejected")
+            if host_header and parsed_ref.netloc.lower() != host_header:
+                raise ControlError("Cross-origin POST rejected", 403, code="csrf_rejected")
 
     def _read_json_body(self) -> dict:
         raw_length = self.headers.get("Content-Length")
@@ -345,10 +476,19 @@ class DashboardHandler(BaseHTTPRequestHandler):
         content_type = mimetypes.guess_type(requested.name)[0] or "application/octet-stream"
         self._send_bytes(payload, content_type=content_type, head_only=head_only)
 
-    def _json_response(self, payload: object, status: HTTPStatus = HTTPStatus.OK, head_only: bool = False) -> None:
+    def _json_response(
+        self,
+        payload: object,
+        status: HTTPStatus = HTTPStatus.OK,
+        head_only: bool = False,
+        extra_headers: list[tuple[str, str]] | None = None,
+    ) -> None:
         data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         self.send_response(status)
         self._security_headers()
+        if extra_headers:
+            for header_name, header_value in extra_headers:
+                self.send_header(header_name, header_value)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(data)))
